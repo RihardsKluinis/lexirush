@@ -1,0 +1,3932 @@
+[
+ {
+  "headword": "你好",
+  "meaning": "hello / hi",
+  "pos": "phrase",
+  "freqRank": 1,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "nǐ hǎo",
+  "example": {
+   "text": "你好，你好吗？",
+   "translation": "Hello, how are you?",
+   "tokens": [
+    {
+     "surface": "你好",
+     "gloss": "hello",
+     "reading": "nǐ hǎo"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "好",
+     "gloss": "well",
+     "reading": "hǎo"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "谢谢",
+  "meaning": "thank you / thanks",
+  "pos": "phrase",
+  "freqRank": 2,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "xiè xie",
+  "example": {
+   "text": "谢谢你！",
+   "translation": "Thank you!",
+   "tokens": [
+    {
+     "surface": "谢谢",
+     "gloss": "thanks",
+     "reading": "xiè xie"
+    },
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "我",
+  "meaning": "I / me",
+  "pos": "pronoun",
+  "freqRank": 3,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "wǒ",
+  "example": {
+   "text": "我是学生。",
+   "translation": "I am a student.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "是",
+     "gloss": "am",
+     "reading": "shì"
+    },
+    {
+     "surface": "学生",
+     "gloss": "student",
+     "reading": "xué sheng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "你",
+  "meaning": "you",
+  "pos": "pronoun",
+  "freqRank": 4,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "nǐ",
+  "example": {
+   "text": "你叫什么名字？",
+   "translation": "What is your name?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "叫",
+     "gloss": "are called",
+     "reading": "jiào"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "名字",
+     "gloss": "name",
+     "reading": "míng zi"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "是",
+  "meaning": "to be",
+  "pos": "verb",
+  "freqRank": 5,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "shì",
+  "example": {
+   "text": "他是我朋友。",
+   "translation": "He is my friend.",
+   "tokens": [
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "朋友",
+     "gloss": "friend",
+     "reading": "péng you"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "不",
+  "meaning": "not / no",
+  "pos": "adverb",
+  "freqRank": 6,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "bù",
+  "example": {
+   "text": "我不喝茶。",
+   "translation": "I don't drink tea.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "不",
+     "gloss": "not",
+     "reading": "bù"
+    },
+    {
+     "surface": "喝",
+     "gloss": "drink",
+     "reading": "hē"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "再见",
+  "meaning": "goodbye",
+  "pos": "phrase",
+  "freqRank": 7,
+  "topics": [
+   "greetings"
+  ],
+  "difficulty": 1,
+  "pinyin": "zài jiàn",
+  "example": {
+   "text": "再见，明天见！",
+   "translation": "Goodbye, see you tomorrow!",
+   "tokens": [
+    {
+     "surface": "再见",
+     "gloss": "goodbye",
+     "reading": "zài jiàn"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "明天",
+     "gloss": "tomorrow",
+     "reading": "míng tiān"
+    },
+    {
+     "surface": "见",
+     "gloss": "see (you)",
+     "reading": "jiàn"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "请",
+  "meaning": "please / to invite",
+  "pos": "verb",
+  "freqRank": 8,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "qǐng",
+  "example": {
+   "text": "请喝茶。",
+   "translation": "Please have some tea.",
+   "tokens": [
+    {
+     "surface": "请",
+     "gloss": "please",
+     "reading": "qǐng"
+    },
+    {
+     "surface": "喝",
+     "gloss": "drink",
+     "reading": "hē"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "对不起",
+  "meaning": "sorry",
+  "pos": "phrase",
+  "freqRank": 9,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "duì bu qǐ",
+  "example": {
+   "text": "对不起，我不知道。",
+   "translation": "Sorry, I don't know.",
+   "tokens": [
+    {
+     "surface": "对不起",
+     "gloss": "sorry",
+     "reading": "duì bu qǐ"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "不",
+     "gloss": "not",
+     "reading": "bù"
+    },
+    {
+     "surface": "知道",
+     "gloss": "know",
+     "reading": "zhī dào"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "没关系",
+  "meaning": "it's OK / never mind",
+  "pos": "phrase",
+  "freqRank": 10,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "méi guān xi",
+  "example": {
+   "text": "没关系，我很好。",
+   "translation": "It's okay, I'm fine.",
+   "tokens": [
+    {
+     "surface": "没关系",
+     "gloss": "it's okay",
+     "reading": "méi guān xi"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "好",
+     "gloss": "fine",
+     "reading": "hǎo"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "不客气",
+  "meaning": "you're welcome",
+  "pos": "phrase",
+  "freqRank": 11,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "bù kè qi",
+  "example": {
+   "text": "不客气，再见！",
+   "translation": "You're welcome, goodbye!",
+   "tokens": [
+    {
+     "surface": "不客气",
+     "gloss": "you're welcome",
+     "reading": "bù kè qi"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "再见",
+     "gloss": "goodbye",
+     "reading": "zài jiàn"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "什么",
+  "meaning": "what",
+  "pos": "pronoun",
+  "freqRank": 12,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "shén me",
+  "example": {
+   "text": "这是什么？",
+   "translation": "What is this?",
+   "tokens": [
+    {
+     "surface": "这",
+     "gloss": "this",
+     "reading": "zhè"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "他",
+  "meaning": "he / him",
+  "pos": "pronoun",
+  "freqRank": 13,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "tā",
+  "example": {
+   "text": "他是我爸爸。",
+   "translation": "He is my dad.",
+   "tokens": [
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "爸爸",
+     "gloss": "dad",
+     "reading": "bà ba"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "她",
+  "meaning": "she / her",
+  "pos": "pronoun",
+  "freqRank": 14,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "tā",
+  "example": {
+   "text": "她是我妈妈。",
+   "translation": "She is my mom.",
+   "tokens": [
+    {
+     "surface": "她",
+     "gloss": "she",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "妈妈",
+     "gloss": "mom",
+     "reading": "mā ma"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "我们",
+  "meaning": "we / us",
+  "pos": "pronoun",
+  "freqRank": 15,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "wǒ men",
+  "example": {
+   "text": "我们去吃饭吧。",
+   "translation": "Let's go eat.",
+   "tokens": [
+    {
+     "surface": "我们",
+     "gloss": "we",
+     "reading": "wǒ men"
+    },
+    {
+     "surface": "去",
+     "gloss": "go",
+     "reading": "qù"
+    },
+    {
+     "surface": "吃饭",
+     "gloss": "eat (a meal)",
+     "reading": "chī fàn"
+    },
+    {
+     "surface": "吧",
+     "gloss": "(suggestion)",
+     "reading": "ba"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "有",
+  "meaning": "to have / there is",
+  "pos": "verb",
+  "freqRank": 17,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "yǒu",
+  "example": {
+   "text": "我有一个朋友。",
+   "translation": "I have a friend.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "有",
+     "gloss": "have",
+     "reading": "yǒu"
+    },
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "个",
+     "gloss": "(measure word)",
+     "reading": "gè"
+    },
+    {
+     "surface": "朋友",
+     "gloss": "friend",
+     "reading": "péng you"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "要",
+  "meaning": "to want / to need",
+  "pos": "verb",
+  "freqRank": 18,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "yào",
+  "example": {
+   "text": "我要一杯茶。",
+   "translation": "I want a cup of tea.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "要",
+     "gloss": "want",
+     "reading": "yào"
+    },
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "杯",
+     "gloss": "cup (of)",
+     "reading": "bēi"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "想",
+  "meaning": "to want to / to think",
+  "pos": "verb",
+  "freqRank": 19,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "xiǎng",
+  "example": {
+   "text": "我想去中国。",
+   "translation": "I want to go to China.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "去",
+     "gloss": "go",
+     "reading": "qù"
+    },
+    {
+     "surface": "中国",
+     "gloss": "China",
+     "reading": "Zhōng guó"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "去",
+  "meaning": "to go",
+  "pos": "verb",
+  "freqRank": 20,
+  "topics": [
+   "daily-actions",
+   "travel"
+  ],
+  "difficulty": 1,
+  "pinyin": "qù",
+  "example": {
+   "text": "你去哪里？",
+   "translation": "Where are you going?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "去",
+     "gloss": "go",
+     "reading": "qù"
+    },
+    {
+     "surface": "哪里",
+     "gloss": "where",
+     "reading": "nǎ lǐ"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "吃",
+  "meaning": "to eat",
+  "pos": "verb",
+  "freqRank": 21,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "chī",
+  "example": {
+   "text": "你吃了吗？",
+   "translation": "Have you eaten?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "吃",
+     "gloss": "eaten",
+     "reading": "chī"
+    },
+    {
+     "surface": "了",
+     "gloss": "(completed)",
+     "reading": "le"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "喝",
+  "meaning": "to drink",
+  "pos": "verb",
+  "freqRank": 22,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "hē",
+  "example": {
+   "text": "你想喝什么？",
+   "translation": "What do you want to drink?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "喝",
+     "gloss": "drink",
+     "reading": "hē"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "水",
+  "meaning": "water",
+  "pos": "noun",
+  "freqRank": 23,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "pinyin": "shuǐ",
+  "example": {
+   "text": "我想喝水。",
+   "translation": "I want to drink water.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "喝",
+     "gloss": "drink",
+     "reading": "hē"
+    },
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "shuǐ"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "这",
+  "meaning": "this",
+  "pos": "pronoun",
+  "freqRank": 24,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "zhè",
+  "example": {
+   "text": "这是我家。",
+   "translation": "This is my home.",
+   "tokens": [
+    {
+     "surface": "这",
+     "gloss": "this",
+     "reading": "zhè"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "那",
+  "meaning": "that",
+  "pos": "pronoun",
+  "freqRank": 25,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "nà",
+  "example": {
+   "text": "那是什么？",
+   "translation": "What is that?",
+   "tokens": [
+    {
+     "surface": "那",
+     "gloss": "that",
+     "reading": "nà"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "说",
+  "meaning": "to speak / to say",
+  "pos": "verb",
+  "freqRank": 26,
+  "topics": [
+   "daily-actions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "shuō",
+  "example": {
+   "text": "你说什么？",
+   "translation": "What did you say?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "说",
+     "gloss": "say",
+     "reading": "shuō"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "买",
+  "meaning": "to buy",
+  "pos": "verb",
+  "freqRank": 27,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "pinyin": "mǎi",
+  "example": {
+   "text": "我想买茶。",
+   "translation": "I want to buy tea.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "买",
+     "gloss": "buy",
+     "reading": "mǎi"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "看",
+  "meaning": "to look at / to watch / to read",
+  "pos": "verb",
+  "freqRank": 28,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "kàn",
+  "example": {
+   "text": "你看，是他！",
+   "translation": "Look, it's him!",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "看",
+     "gloss": "look",
+     "reading": "kàn"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "他",
+     "gloss": "him",
+     "reading": "tā"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "喜欢",
+  "meaning": "to like",
+  "pos": "verb",
+  "freqRank": 29,
+  "topics": [
+   "emotions",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "xǐ huan",
+  "example": {
+   "text": "我喜欢喝茶。",
+   "translation": "I like drinking tea.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "喜欢",
+     "gloss": "like",
+     "reading": "xǐ huan"
+    },
+    {
+     "surface": "喝",
+     "gloss": "drinking",
+     "reading": "hē"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "多少",
+  "meaning": "how much / how many",
+  "pos": "pronoun",
+  "freqRank": 30,
+  "topics": [
+   "shopping",
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "duō shao",
+  "example": {
+   "text": "这个多少钱？",
+   "translation": "How much is this one?",
+   "tokens": [
+    {
+     "surface": "这个",
+     "gloss": "this one",
+     "reading": "zhè ge"
+    },
+    {
+     "surface": "多少",
+     "gloss": "how much",
+     "reading": "duō shao"
+    },
+    {
+     "surface": "钱",
+     "gloss": "money",
+     "reading": "qián"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "钱",
+  "meaning": "money",
+  "pos": "noun",
+  "freqRank": 31,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "pinyin": "qián",
+  "example": {
+   "text": "我没有钱。",
+   "translation": "I don't have money.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "没有",
+     "gloss": "don't have",
+     "reading": "méi yǒu"
+    },
+    {
+     "surface": "钱",
+     "gloss": "money",
+     "reading": "qián"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "哪里",
+  "meaning": "where",
+  "pos": "pronoun",
+  "freqRank": 32,
+  "topics": [
+   "travel",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "nǎ lǐ",
+  "example": {
+   "text": "你家在哪里？",
+   "translation": "Where is your home?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "your",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "在",
+     "gloss": "is at",
+     "reading": "zài"
+    },
+    {
+     "surface": "哪里",
+     "gloss": "where",
+     "reading": "nǎ lǐ"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "谁",
+  "meaning": "who",
+  "pos": "pronoun",
+  "freqRank": 33,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "shéi",
+  "example": {
+   "text": "他是谁？",
+   "translation": "Who is he?",
+   "tokens": [
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "谁",
+     "gloss": "who",
+     "reading": "shéi"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "几",
+  "meaning": "how many / a few",
+  "pos": "pronoun",
+  "freqRank": 34,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "jǐ",
+  "example": {
+   "text": "你有几个？",
+   "translation": "How many do you have?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "有",
+     "gloss": "have",
+     "reading": "yǒu"
+    },
+    {
+     "surface": "几",
+     "gloss": "how many",
+     "reading": "jǐ"
+    },
+    {
+     "surface": "个",
+     "gloss": "(measure word)",
+     "reading": "gè"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "没",
+  "meaning": "not / haven't",
+  "pos": "adverb",
+  "freqRank": 35,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "méi",
+  "example": {
+   "text": "我没吃饭。",
+   "translation": "I haven't eaten.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "没",
+     "gloss": "haven't",
+     "reading": "méi"
+    },
+    {
+     "surface": "吃饭",
+     "gloss": "eaten",
+     "reading": "chī fàn"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "人",
+  "meaning": "person / people",
+  "pos": "noun",
+  "freqRank": 36,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "rén",
+  "example": {
+   "text": "他是好人。",
+   "translation": "He is a good person.",
+   "tokens": [
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "好",
+     "gloss": "good",
+     "reading": "hǎo"
+    },
+    {
+     "surface": "人",
+     "gloss": "person",
+     "reading": "rén"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "叫",
+  "meaning": "to be called / to call",
+  "pos": "verb",
+  "freqRank": 37,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "jiào",
+  "example": {
+   "text": "我叫王明。",
+   "translation": "My name is Wang Ming.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "叫",
+     "gloss": "am called",
+     "reading": "jiào"
+    },
+    {
+     "surface": "王明",
+     "gloss": "Wang Ming (a name)",
+     "reading": "Wáng Míng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "名字",
+  "meaning": "name",
+  "pos": "noun",
+  "freqRank": 38,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "pinyin": "míng zi",
+  "example": {
+   "text": "我的名字是王明。",
+   "translation": "My name is Wang Ming.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "的",
+     "gloss": "('s)",
+     "reading": "de"
+    },
+    {
+     "surface": "名字",
+     "gloss": "name",
+     "reading": "míng zi"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "王明",
+     "gloss": "Wang Ming (a name)",
+     "reading": "Wáng Míng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "请问",
+  "meaning": "excuse me, may I ask",
+  "pos": "phrase",
+  "freqRank": 39,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "qǐng wèn",
+  "example": {
+   "text": "请问，医院在哪里？",
+   "translation": "Excuse me, where is the hospital?",
+   "tokens": [
+    {
+     "surface": "请问",
+     "gloss": "excuse me",
+     "reading": "qǐng wèn"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "医院",
+     "gloss": "hospital",
+     "reading": "yī yuàn"
+    },
+    {
+     "surface": "在",
+     "gloss": "is at",
+     "reading": "zài"
+    },
+    {
+     "surface": "哪里",
+     "gloss": "where",
+     "reading": "nǎ lǐ"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "中文",
+  "meaning": "Chinese (language)",
+  "pos": "noun",
+  "freqRank": 41,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "pinyin": "Zhōng wén",
+  "example": {
+   "text": "我会说中文。",
+   "translation": "I can speak Chinese.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "会",
+     "gloss": "can",
+     "reading": "huì"
+    },
+    {
+     "surface": "说",
+     "gloss": "speak",
+     "reading": "shuō"
+    },
+    {
+     "surface": "中文",
+     "gloss": "Chinese",
+     "reading": "Zhōng wén"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "家",
+  "meaning": "home / family",
+  "pos": "noun",
+  "freqRank": 42,
+  "topics": [
+   "home",
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "jiā",
+  "example": {
+   "text": "我想回家。",
+   "translation": "I want to go home.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "回",
+     "gloss": "return (to)",
+     "reading": "huí"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "朋友",
+  "meaning": "friend",
+  "pos": "noun",
+  "freqRank": 43,
+  "topics": [
+   "family",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "péng you",
+  "example": {
+   "text": "他是我的好朋友。",
+   "translation": "He is my good friend.",
+   "tokens": [
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "的",
+     "gloss": "('s)",
+     "reading": "de"
+    },
+    {
+     "surface": "好",
+     "gloss": "good",
+     "reading": "hǎo"
+    },
+    {
+     "surface": "朋友",
+     "gloss": "friend",
+     "reading": "péng you"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "茶",
+  "meaning": "tea",
+  "pos": "noun",
+  "freqRank": 44,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "pinyin": "chá",
+  "example": {
+   "text": "中国茶很好喝。",
+   "translation": "Chinese tea is very tasty.",
+   "tokens": [
+    {
+     "surface": "中国",
+     "gloss": "Chinese",
+     "reading": "Zhōng guó"
+    },
+    {
+     "surface": "茶",
+     "gloss": "tea",
+     "reading": "chá"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "好喝",
+     "gloss": "tasty (to drink)",
+     "reading": "hǎo hē"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "饭",
+  "meaning": "meal",
+  "pos": "noun",
+  "freqRank": 45,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "pinyin": "fàn",
+  "example": {
+   "text": "饭很好吃。",
+   "translation": "The food is delicious.",
+   "tokens": [
+    {
+     "surface": "饭",
+     "gloss": "food",
+     "reading": "fàn"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "好吃",
+     "gloss": "delicious",
+     "reading": "hǎo chī"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "好吃",
+  "meaning": "delicious / tasty",
+  "pos": "adjective",
+  "freqRank": 46,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "pinyin": "hǎo chī",
+  "example": {
+   "text": "这个很好吃！",
+   "translation": "This is really delicious!",
+   "tokens": [
+    {
+     "surface": "这个",
+     "gloss": "this one",
+     "reading": "zhè ge"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "好吃",
+     "gloss": "delicious",
+     "reading": "hǎo chī"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "大",
+  "meaning": "big / large",
+  "pos": "adjective",
+  "freqRank": 47,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "pinyin": "dà",
+  "example": {
+   "text": "我家很大。",
+   "translation": "My home is very big.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "大",
+     "gloss": "big",
+     "reading": "dà"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "小",
+  "meaning": "small / little",
+  "pos": "adjective",
+  "freqRank": 48,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "pinyin": "xiǎo",
+  "example": {
+   "text": "这个太小了。",
+   "translation": "This one is too small.",
+   "tokens": [
+    {
+     "surface": "这个",
+     "gloss": "this one",
+     "reading": "zhè ge"
+    },
+    {
+     "surface": "太",
+     "gloss": "too",
+     "reading": "tài"
+    },
+    {
+     "surface": "小",
+     "gloss": "small",
+     "reading": "xiǎo"
+    },
+    {
+     "surface": "了",
+     "gloss": "(particle)",
+     "reading": "le"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "现在",
+  "meaning": "now",
+  "pos": "adverb",
+  "freqRank": 49,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "pinyin": "xiàn zài",
+  "example": {
+   "text": "我现在很忙。",
+   "translation": "I am very busy right now.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "现在",
+     "gloss": "now",
+     "reading": "xiàn zài"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "忙",
+     "gloss": "busy",
+     "reading": "máng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "今天",
+  "meaning": "today",
+  "pos": "noun",
+  "freqRank": 50,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "pinyin": "jīn tiān",
+  "example": {
+   "text": "今天你忙吗？",
+   "translation": "Are you busy today?",
+   "tokens": [
+    {
+     "surface": "今天",
+     "gloss": "today",
+     "reading": "jīn tiān"
+    },
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "忙",
+     "gloss": "busy",
+     "reading": "máng"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "明天",
+  "meaning": "tomorrow",
+  "pos": "noun",
+  "freqRank": 51,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "pinyin": "míng tiān",
+  "example": {
+   "text": "我们明天见。",
+   "translation": "See you tomorrow.",
+   "tokens": [
+    {
+     "surface": "我们",
+     "gloss": "we",
+     "reading": "wǒ men"
+    },
+    {
+     "surface": "明天",
+     "gloss": "tomorrow",
+     "reading": "míng tiān"
+    },
+    {
+     "surface": "见",
+     "gloss": "meet",
+     "reading": "jiàn"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "一",
+  "meaning": "one",
+  "pos": "number",
+  "freqRank": 52,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "yī",
+  "example": {
+   "text": "一杯水，谢谢。",
+   "translation": "One glass of water, thanks.",
+   "tokens": [
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "杯",
+     "gloss": "glass (of)",
+     "reading": "bēi"
+    },
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "shuǐ"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "谢谢",
+     "gloss": "thanks",
+     "reading": "xiè xie"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "二",
+  "meaning": "two",
+  "pos": "number",
+  "freqRank": 53,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "èr",
+  "example": {
+   "text": "一，二，三！",
+   "translation": "One, two, three!",
+   "tokens": [
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "二",
+     "gloss": "two",
+     "reading": "èr"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "三",
+     "gloss": "three",
+     "reading": "sān"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "三",
+  "meaning": "three",
+  "pos": "number",
+  "freqRank": 54,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "sān",
+  "example": {
+   "text": "我有三个朋友。",
+   "translation": "I have three friends.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "有",
+     "gloss": "have",
+     "reading": "yǒu"
+    },
+    {
+     "surface": "三",
+     "gloss": "three",
+     "reading": "sān"
+    },
+    {
+     "surface": "个",
+     "gloss": "(measure word)",
+     "reading": "gè"
+    },
+    {
+     "surface": "朋友",
+     "gloss": "friends",
+     "reading": "péng you"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "十",
+  "meaning": "ten",
+  "pos": "number",
+  "freqRank": 55,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "shí",
+  "example": {
+   "text": "我们有十个人。",
+   "translation": "There are ten of us.",
+   "tokens": [
+    {
+     "surface": "我们",
+     "gloss": "we",
+     "reading": "wǒ men"
+    },
+    {
+     "surface": "有",
+     "gloss": "have",
+     "reading": "yǒu"
+    },
+    {
+     "surface": "十",
+     "gloss": "ten",
+     "reading": "shí"
+    },
+    {
+     "surface": "个",
+     "gloss": "(measure word)",
+     "reading": "gè"
+    },
+    {
+     "surface": "人",
+     "gloss": "people",
+     "reading": "rén"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "百",
+  "meaning": "hundred",
+  "pos": "number",
+  "freqRank": 56,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "bǎi",
+  "example": {
+   "text": "这个一百块。",
+   "translation": "This one is one hundred yuan.",
+   "tokens": [
+    {
+     "surface": "这个",
+     "gloss": "this one",
+     "reading": "zhè ge"
+    },
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "百",
+     "gloss": "hundred",
+     "reading": "bǎi"
+    },
+    {
+     "surface": "块",
+     "gloss": "yuan",
+     "reading": "kuài"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "也",
+  "meaning": "also / too",
+  "pos": "adverb",
+  "freqRank": 57,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "yě",
+  "example": {
+   "text": "我也喜欢。",
+   "translation": "I like it too.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "也",
+     "gloss": "also",
+     "reading": "yě"
+    },
+    {
+     "surface": "喜欢",
+     "gloss": "like",
+     "reading": "xǐ huan"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "很",
+  "meaning": "very",
+  "pos": "adverb",
+  "freqRank": 58,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "hěn",
+  "example": {
+   "text": "我很好，谢谢！",
+   "translation": "I am very well, thanks!",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "好",
+     "gloss": "well",
+     "reading": "hǎo"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "谢谢",
+     "gloss": "thanks",
+     "reading": "xiè xie"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "都",
+  "meaning": "all / both",
+  "pos": "adverb",
+  "freqRank": 59,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "dōu",
+  "example": {
+   "text": "我们都是学生。",
+   "translation": "We are all students.",
+   "tokens": [
+    {
+     "surface": "我们",
+     "gloss": "we",
+     "reading": "wǒ men"
+    },
+    {
+     "surface": "都",
+     "gloss": "all",
+     "reading": "dōu"
+    },
+    {
+     "surface": "是",
+     "gloss": "are",
+     "reading": "shì"
+    },
+    {
+     "surface": "学生",
+     "gloss": "students",
+     "reading": "xué sheng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "太",
+  "meaning": "too (excessively)",
+  "pos": "adverb",
+  "freqRank": 60,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "tài",
+  "example": {
+   "text": "太贵了！",
+   "translation": "Too expensive!",
+   "tokens": [
+    {
+     "surface": "太",
+     "gloss": "too",
+     "reading": "tài"
+    },
+    {
+     "surface": "贵",
+     "gloss": "expensive",
+     "reading": "guì"
+    },
+    {
+     "surface": "了",
+     "gloss": "(particle)",
+     "reading": "le"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "和",
+  "meaning": "and / with",
+  "pos": "conjunction",
+  "freqRank": 61,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "hé",
+  "example": {
+   "text": "我和他是朋友。",
+   "translation": "He and I are friends.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "和",
+     "gloss": "and",
+     "reading": "hé"
+    },
+    {
+     "surface": "他",
+     "gloss": "he",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "are",
+     "reading": "shì"
+    },
+    {
+     "surface": "朋友",
+     "gloss": "friends",
+     "reading": "péng you"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "在",
+  "meaning": "to be at / at",
+  "pos": "verb",
+  "freqRank": 62,
+  "topics": [
+   "travel",
+   "home"
+  ],
+  "difficulty": 1,
+  "pinyin": "zài",
+  "example": {
+   "text": "我在家。",
+   "translation": "I am at home.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "在",
+     "gloss": "am at",
+     "reading": "zài"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "会",
+  "meaning": "can / to know how to",
+  "pos": "verb",
+  "freqRank": 63,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "pinyin": "huì",
+  "example": {
+   "text": "你会说中文吗？",
+   "translation": "Can you speak Chinese?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "会",
+     "gloss": "can",
+     "reading": "huì"
+    },
+    {
+     "surface": "说",
+     "gloss": "speak",
+     "reading": "shuō"
+    },
+    {
+     "surface": "中文",
+     "gloss": "Chinese",
+     "reading": "Zhōng wén"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "能",
+  "meaning": "can / to be able to",
+  "pos": "verb",
+  "freqRank": 64,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "néng",
+  "example": {
+   "text": "你能帮我吗？",
+   "translation": "Can you help me?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "能",
+     "gloss": "can",
+     "reading": "néng"
+    },
+    {
+     "surface": "帮",
+     "gloss": "help",
+     "reading": "bāng"
+    },
+    {
+     "surface": "我",
+     "gloss": "me",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "做",
+  "meaning": "to do / to make",
+  "pos": "verb",
+  "freqRank": 65,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "zuò",
+  "example": {
+   "text": "你做什么工作？",
+   "translation": "What work do you do?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "做",
+     "gloss": "do",
+     "reading": "zuò"
+    },
+    {
+     "surface": "什么",
+     "gloss": "what",
+     "reading": "shén me"
+    },
+    {
+     "surface": "工作",
+     "gloss": "work",
+     "reading": "gōng zuò"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "来",
+  "meaning": "to come",
+  "pos": "verb",
+  "freqRank": 66,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "lái",
+  "example": {
+   "text": "你来我家吧。",
+   "translation": "Come to my place.",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "来",
+     "gloss": "come (to)",
+     "reading": "lái"
+    },
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "吧",
+     "gloss": "(suggestion)",
+     "reading": "ba"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "给",
+  "meaning": "to give",
+  "pos": "verb",
+  "freqRank": 67,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "pinyin": "gěi",
+  "example": {
+   "text": "请给我一杯水。",
+   "translation": "Please give me a glass of water.",
+   "tokens": [
+    {
+     "surface": "请",
+     "gloss": "please",
+     "reading": "qǐng"
+    },
+    {
+     "surface": "给",
+     "gloss": "give",
+     "reading": "gěi"
+    },
+    {
+     "surface": "我",
+     "gloss": "me",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "杯",
+     "gloss": "glass (of)",
+     "reading": "bēi"
+    },
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "shuǐ"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "知道",
+  "meaning": "to know",
+  "pos": "verb",
+  "freqRank": 68,
+  "topics": [
+   "school",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "zhī dào",
+  "example": {
+   "text": "我不知道。",
+   "translation": "I don't know.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "不",
+     "gloss": "not",
+     "reading": "bù"
+    },
+    {
+     "surface": "知道",
+     "gloss": "know",
+     "reading": "zhī dào"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "懂",
+  "meaning": "to understand",
+  "pos": "verb",
+  "freqRank": 69,
+  "topics": [
+   "school",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "dǒng",
+  "example": {
+   "text": "对不起，我不懂。",
+   "translation": "Sorry, I don't understand.",
+   "tokens": [
+    {
+     "surface": "对不起",
+     "gloss": "sorry",
+     "reading": "duì bu qǐ"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "不",
+     "gloss": "not",
+     "reading": "bù"
+    },
+    {
+     "surface": "懂",
+     "gloss": "understand",
+     "reading": "dǒng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "学",
+  "meaning": "to learn",
+  "pos": "verb",
+  "freqRank": 70,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "pinyin": "xué",
+  "example": {
+   "text": "我在学中文。",
+   "translation": "I am learning Chinese.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "在",
+     "gloss": "(am ...-ing)",
+     "reading": "zài"
+    },
+    {
+     "surface": "学",
+     "gloss": "learning",
+     "reading": "xué"
+    },
+    {
+     "surface": "中文",
+     "gloss": "Chinese",
+     "reading": "Zhōng wén"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "学生",
+  "meaning": "student",
+  "pos": "noun",
+  "freqRank": 71,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "pinyin": "xué sheng",
+  "example": {
+   "text": "他们都是学生。",
+   "translation": "They are all students.",
+   "tokens": [
+    {
+     "surface": "他们",
+     "gloss": "they",
+     "reading": "tā men"
+    },
+    {
+     "surface": "都",
+     "gloss": "all",
+     "reading": "dōu"
+    },
+    {
+     "surface": "是",
+     "gloss": "are",
+     "reading": "shì"
+    },
+    {
+     "surface": "学生",
+     "gloss": "students",
+     "reading": "xué sheng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "老师",
+  "meaning": "teacher",
+  "pos": "noun",
+  "freqRank": 72,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "pinyin": "lǎo shī",
+  "example": {
+   "text": "她是中文老师。",
+   "translation": "She is a Chinese teacher.",
+   "tokens": [
+    {
+     "surface": "她",
+     "gloss": "she",
+     "reading": "tā"
+    },
+    {
+     "surface": "是",
+     "gloss": "is",
+     "reading": "shì"
+    },
+    {
+     "surface": "中文",
+     "gloss": "Chinese",
+     "reading": "Zhōng wén"
+    },
+    {
+     "surface": "老师",
+     "gloss": "teacher",
+     "reading": "lǎo shī"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "工作",
+  "meaning": "work / job",
+  "pos": "noun",
+  "freqRank": 73,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "pinyin": "gōng zuò",
+  "example": {
+   "text": "我喜欢我的工作。",
+   "translation": "I like my job.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "喜欢",
+     "gloss": "like",
+     "reading": "xǐ huan"
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "的",
+     "gloss": "('s)",
+     "reading": "de"
+    },
+    {
+     "surface": "工作",
+     "gloss": "job",
+     "reading": "gōng zuò"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "忙",
+  "meaning": "busy",
+  "pos": "adjective",
+  "freqRank": 74,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "pinyin": "máng",
+  "example": {
+   "text": "我今天很忙。",
+   "translation": "I am very busy today.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "今天",
+     "gloss": "today",
+     "reading": "jīn tiān"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "忙",
+     "gloss": "busy",
+     "reading": "máng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "累",
+  "meaning": "tired",
+  "pos": "adjective",
+  "freqRank": 75,
+  "topics": [
+   "health",
+   "emotions"
+  ],
+  "difficulty": 1,
+  "pinyin": "lèi",
+  "example": {
+   "text": "我很累，想睡觉。",
+   "translation": "I am very tired and want to sleep.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "累",
+     "gloss": "tired",
+     "reading": "lèi"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "睡觉",
+     "gloss": "sleep",
+     "reading": "shuì jiào"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "医生",
+  "meaning": "doctor",
+  "pos": "noun",
+  "freqRank": 76,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "pinyin": "yī shēng",
+  "example": {
+   "text": "我想看医生。",
+   "translation": "I want to see a doctor.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "看",
+     "gloss": "see",
+     "reading": "kàn"
+    },
+    {
+     "surface": "医生",
+     "gloss": "doctor",
+     "reading": "yī shēng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "舒服",
+  "meaning": "comfortable / feeling well",
+  "pos": "adjective",
+  "freqRank": 78,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "pinyin": "shū fu",
+  "example": {
+   "text": "我不舒服。",
+   "translation": "I don't feel well.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "不",
+     "gloss": "not",
+     "reading": "bù"
+    },
+    {
+     "surface": "舒服",
+     "gloss": "feeling well",
+     "reading": "shū fu"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "疼",
+  "meaning": "painful / sore",
+  "pos": "adjective",
+  "freqRank": 79,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "pinyin": "téng",
+  "example": {
+   "text": "我头疼。",
+   "translation": "My head hurts.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "头",
+     "gloss": "head",
+     "reading": "tóu"
+    },
+    {
+     "surface": "疼",
+     "gloss": "hurts",
+     "reading": "téng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "妈妈",
+  "meaning": "mom / mother",
+  "pos": "noun",
+  "freqRank": 80,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "mā ma",
+  "example": {
+   "text": "我妈妈很忙。",
+   "translation": "My mom is very busy.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "妈妈",
+     "gloss": "mom",
+     "reading": "mā ma"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "忙",
+     "gloss": "busy",
+     "reading": "máng"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "爸爸",
+  "meaning": "dad / father",
+  "pos": "noun",
+  "freqRank": 81,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "bà ba",
+  "example": {
+   "text": "爸爸在工作。",
+   "translation": "Dad is working.",
+   "tokens": [
+    {
+     "surface": "爸爸",
+     "gloss": "dad",
+     "reading": "bà ba"
+    },
+    {
+     "surface": "在",
+     "gloss": "(is ...-ing)",
+     "reading": "zài"
+    },
+    {
+     "surface": "工作",
+     "gloss": "working",
+     "reading": "gōng zuò"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "儿子",
+  "meaning": "son",
+  "pos": "noun",
+  "freqRank": 82,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "ér zi",
+  "example": {
+   "text": "我儿子三岁。",
+   "translation": "My son is three years old.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "儿子",
+     "gloss": "son",
+     "reading": "ér zi"
+    },
+    {
+     "surface": "三",
+     "gloss": "three",
+     "reading": "sān"
+    },
+    {
+     "surface": "岁",
+     "gloss": "years old",
+     "reading": "suì"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "女儿",
+  "meaning": "daughter",
+  "pos": "noun",
+  "freqRank": 83,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "nǚ ér",
+  "example": {
+   "text": "我女儿很漂亮。",
+   "translation": "My daughter is very pretty.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "my",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "女儿",
+     "gloss": "daughter",
+     "reading": "nǚ ér"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "漂亮",
+     "gloss": "pretty",
+     "reading": "piào liang"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "岁",
+  "meaning": "years old",
+  "pos": "noun",
+  "freqRank": 84,
+  "topics": [
+   "introductions",
+   "numbers"
+  ],
+  "difficulty": 1,
+  "pinyin": "suì",
+  "example": {
+   "text": "你儿子几岁？",
+   "translation": "How old is your son?",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "your",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "儿子",
+     "gloss": "son",
+     "reading": "ér zi"
+    },
+    {
+     "surface": "几",
+     "gloss": "how many",
+     "reading": "jǐ"
+    },
+    {
+     "surface": "岁",
+     "gloss": "years old",
+     "reading": "suì"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "点",
+  "meaning": "o'clock / point",
+  "pos": "noun",
+  "freqRank": 85,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "pinyin": "diǎn",
+  "example": {
+   "text": "现在几点？",
+   "translation": "What time is it now?",
+   "tokens": [
+    {
+     "surface": "现在",
+     "gloss": "now",
+     "reading": "xiàn zài"
+    },
+    {
+     "surface": "几",
+     "gloss": "what (number)",
+     "reading": "jǐ"
+    },
+    {
+     "surface": "点",
+     "gloss": "o'clock",
+     "reading": "diǎn"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "爱",
+  "meaning": "to love",
+  "pos": "verb",
+  "freqRank": 86,
+  "topics": [
+   "emotions",
+   "family"
+  ],
+  "difficulty": 1,
+  "pinyin": "ài",
+  "example": {
+   "text": "我爱你。",
+   "translation": "I love you.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "爱",
+     "gloss": "love",
+     "reading": "ài"
+    },
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "高兴",
+  "meaning": "glad / pleased",
+  "pos": "adjective",
+  "freqRank": 87,
+  "topics": [
+   "emotions"
+  ],
+  "difficulty": 1,
+  "pinyin": "gāo xìng",
+  "example": {
+   "text": "认识你很高兴！",
+   "translation": "Nice to meet you!",
+   "tokens": [
+    {
+     "surface": "认识",
+     "gloss": "to meet",
+     "reading": "rèn shi"
+    },
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "高兴",
+     "gloss": "glad",
+     "reading": "gāo xìng"
+    },
+    {
+     "surface": "！",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "漂亮",
+  "meaning": "pretty / beautiful",
+  "pos": "adjective",
+  "freqRank": 88,
+  "topics": [
+   "emotions"
+  ],
+  "difficulty": 1,
+  "pinyin": "piào liang",
+  "example": {
+   "text": "你的家很漂亮。",
+   "translation": "Your home is very beautiful.",
+   "tokens": [
+    {
+     "surface": "你",
+     "gloss": "you",
+     "reading": "nǐ"
+    },
+    {
+     "surface": "的",
+     "gloss": "('s)",
+     "reading": "de"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "jiā"
+    },
+    {
+     "surface": "很",
+     "gloss": "very",
+     "reading": "hěn"
+    },
+    {
+     "surface": "漂亮",
+     "gloss": "beautiful",
+     "reading": "piào liang"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "对",
+  "meaning": "right / correct",
+  "pos": "adjective",
+  "freqRank": 89,
+  "topics": [
+   "school",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "duì",
+  "example": {
+   "text": "对，我知道。",
+   "translation": "Right, I know.",
+   "tokens": [
+    {
+     "surface": "对",
+     "gloss": "right",
+     "reading": "duì"
+    },
+    {
+     "surface": "，",
+     "gloss": ""
+    },
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "知道",
+     "gloss": "know",
+     "reading": "zhī dào"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "贵",
+  "meaning": "expensive",
+  "pos": "adjective",
+  "freqRank": 90,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "pinyin": "guì",
+  "example": {
+   "text": "这个贵吗？",
+   "translation": "Is this one expensive?",
+   "tokens": [
+    {
+     "surface": "这个",
+     "gloss": "this one",
+     "reading": "zhè ge"
+    },
+    {
+     "surface": "贵",
+     "gloss": "expensive",
+     "reading": "guì"
+    },
+    {
+     "surface": "吗",
+     "gloss": "(question)",
+     "reading": "ma"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "东西",
+  "meaning": "thing / stuff",
+  "pos": "noun",
+  "freqRank": 91,
+  "topics": [
+   "shopping",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "dōng xi",
+  "example": {
+   "text": "我想买东西。",
+   "translation": "I want to buy some things.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "想",
+     "gloss": "want to",
+     "reading": "xiǎng"
+    },
+    {
+     "surface": "买",
+     "gloss": "buy",
+     "reading": "mǎi"
+    },
+    {
+     "surface": "东西",
+     "gloss": "things",
+     "reading": "dōng xi"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "手机",
+  "meaning": "cell phone",
+  "pos": "noun",
+  "freqRank": 93,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "pinyin": "shǒu jī",
+  "example": {
+   "text": "我的手机呢？",
+   "translation": "Where is my phone?",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "的",
+     "gloss": "('s)",
+     "reading": "de"
+    },
+    {
+     "surface": "手机",
+     "gloss": "phone",
+     "reading": "shǒu jī"
+    },
+    {
+     "surface": "呢",
+     "gloss": "(where is...?)",
+     "reading": "ne"
+    },
+    {
+     "surface": "？",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "咖啡",
+  "meaning": "coffee",
+  "pos": "noun",
+  "freqRank": 94,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "pinyin": "kā fēi",
+  "example": {
+   "text": "我要一杯咖啡。",
+   "translation": "I want a cup of coffee.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "要",
+     "gloss": "want",
+     "reading": "yào"
+    },
+    {
+     "surface": "一",
+     "gloss": "one",
+     "reading": "yī"
+    },
+    {
+     "surface": "杯",
+     "gloss": "cup (of)",
+     "reading": "bēi"
+    },
+    {
+     "surface": "咖啡",
+     "gloss": "coffee",
+     "reading": "kā fēi"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ },
+ {
+  "headword": "睡觉",
+  "meaning": "to sleep",
+  "pos": "verb",
+  "freqRank": 95,
+  "topics": [
+   "daily-actions",
+   "health"
+  ],
+  "difficulty": 1,
+  "pinyin": "shuì jiào",
+  "example": {
+   "text": "我要去睡觉了。",
+   "translation": "I am going to bed.",
+   "tokens": [
+    {
+     "surface": "我",
+     "gloss": "I",
+     "reading": "wǒ"
+    },
+    {
+     "surface": "要",
+     "gloss": "am going to",
+     "reading": "yào"
+    },
+    {
+     "surface": "去",
+     "gloss": "go",
+     "reading": "qù"
+    },
+    {
+     "surface": "睡觉",
+     "gloss": "sleep",
+     "reading": "shuì jiào"
+    },
+    {
+     "surface": "了",
+     "gloss": "(change of state)",
+     "reading": "le"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by HSK 1 and CC-CEDICT",
+  "license": "CC-CEDICT: CC BY-SA 4.0; original example sentences"
+ }
+]

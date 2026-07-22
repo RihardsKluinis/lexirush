@@ -1,0 +1,4122 @@
+[
+ {
+  "headword": "こんにちは",
+  "meaning": "hello / good afternoon",
+  "pos": "phrase",
+  "freqRank": 1,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "こんにちは",
+  "romaji": "konnichiwa",
+  "example": {
+   "text": "こんにちは、お元気ですか。",
+   "translation": "Hello, how are you?",
+   "tokens": [
+    {
+     "surface": "こんにちは",
+     "gloss": "hello",
+     "reading": "こんにちは"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "お元気",
+     "gloss": "well / in good health (polite)",
+     "reading": "おげんき"
+    },
+    {
+     "surface": "です",
+     "gloss": "are (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "はい",
+  "meaning": "yes",
+  "pos": "interjection",
+  "freqRank": 3,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "はい",
+  "romaji": "hai",
+  "example": {
+   "text": "はい、そうです。",
+   "translation": "Yes, that's right.",
+   "tokens": [
+    {
+     "surface": "はい",
+     "gloss": "yes",
+     "reading": "はい"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "そう",
+     "gloss": "so / that way",
+     "reading": "そう"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "いいえ",
+  "meaning": "no",
+  "pos": "interjection",
+  "freqRank": 4,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "いいえ",
+  "romaji": "iie",
+  "example": {
+   "text": "いいえ、それは違います。",
+   "translation": "No, that's not right.",
+   "tokens": [
+    {
+     "surface": "いいえ",
+     "gloss": "no",
+     "reading": "いいえ"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "それ",
+     "gloss": "that",
+     "reading": "それ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "違います",
+     "gloss": "is wrong / is different (polite)",
+     "reading": "ちがいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "すみません",
+  "meaning": "excuse me / sorry",
+  "pos": "phrase",
+  "freqRank": 5,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "すみません",
+  "romaji": "sumimasen",
+  "example": {
+   "text": "すみません、駅はどこですか。",
+   "translation": "Excuse me, where is the station?",
+   "tokens": [
+    {
+     "surface": "すみません",
+     "gloss": "excuse me",
+     "reading": "すみません"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "駅",
+     "gloss": "station",
+     "reading": "えき"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "どこ",
+     "gloss": "where",
+     "reading": "どこ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "お願いします",
+  "meaning": "please",
+  "pos": "phrase",
+  "freqRank": 6,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "おねがいします",
+  "romaji": "onegai shimasu",
+  "example": {
+   "text": "水をお願いします。",
+   "translation": "Water, please.",
+   "tokens": [
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "みず"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "お願いします",
+     "gloss": "please (I request it)",
+     "reading": "おねがいします"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "私",
+  "meaning": "I / me",
+  "pos": "pronoun",
+  "freqRank": 7,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "わたし",
+  "romaji": "watashi",
+  "example": {
+   "text": "私は田中です。",
+   "translation": "I am Tanaka.",
+   "tokens": [
+    {
+     "surface": "私",
+     "gloss": "I",
+     "reading": "わたし"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "田中",
+     "gloss": "Tanaka (family name)",
+     "reading": "たなか"
+    },
+    {
+     "surface": "です",
+     "gloss": "am (polite copula)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "何",
+  "meaning": "what",
+  "pos": "pronoun",
+  "freqRank": 8,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "なに",
+  "romaji": "nani",
+  "example": {
+   "text": "それは何ですか。",
+   "translation": "What is that?",
+   "tokens": [
+    {
+     "surface": "それ",
+     "gloss": "that",
+     "reading": "それ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "何",
+     "gloss": "what",
+     "reading": "なん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "こんばんは",
+  "meaning": "good evening",
+  "pos": "phrase",
+  "freqRank": 10,
+  "topics": [
+   "greetings"
+  ],
+  "difficulty": 1,
+  "kana": "こんばんは",
+  "romaji": "konbanwa",
+  "example": {
+   "text": "みなさん、こんばんは。私は田中です。",
+   "translation": "Good evening, everyone. I am Tanaka.",
+   "tokens": [
+    {
+     "surface": "みなさん",
+     "gloss": "everyone",
+     "reading": "みなさん"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "こんばんは",
+     "gloss": "good evening",
+     "reading": "こんばんは"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    },
+    {
+     "surface": "私",
+     "gloss": "I",
+     "reading": "わたし"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "田中",
+     "gloss": "Tanaka (family name)",
+     "reading": "たなか"
+    },
+    {
+     "surface": "です",
+     "gloss": "am (polite copula)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "さようなら",
+  "meaning": "goodbye",
+  "pos": "phrase",
+  "freqRank": 11,
+  "topics": [
+   "greetings"
+  ],
+  "difficulty": 1,
+  "kana": "さようなら",
+  "romaji": "sayounara",
+  "example": {
+   "text": "みなさん、さようなら。また明日。",
+   "translation": "Goodbye, everyone. See you tomorrow.",
+   "tokens": [
+    {
+     "surface": "みなさん",
+     "gloss": "everyone",
+     "reading": "みなさん"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "さようなら",
+     "gloss": "goodbye",
+     "reading": "さようなら"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    },
+    {
+     "surface": "また",
+     "gloss": "again",
+     "reading": "また"
+    },
+    {
+     "surface": "明日",
+     "gloss": "tomorrow",
+     "reading": "あした"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "これ",
+  "meaning": "this",
+  "pos": "pronoun",
+  "freqRank": 12,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "これ",
+  "romaji": "kore",
+  "example": {
+   "text": "これをください。",
+   "translation": "This one, please.",
+   "tokens": [
+    {
+     "surface": "これ",
+     "gloss": "this",
+     "reading": "これ"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "ください",
+     "gloss": "please give me",
+     "reading": "ください"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "それ",
+  "meaning": "that",
+  "pos": "pronoun",
+  "freqRank": 13,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "それ",
+  "romaji": "sore",
+  "example": {
+   "text": "それは私の本です。",
+   "translation": "That is my book.",
+   "tokens": [
+    {
+     "surface": "それ",
+     "gloss": "that",
+     "reading": "それ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "私",
+     "gloss": "I / my",
+     "reading": "わたし"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "本",
+     "gloss": "book",
+     "reading": "ほん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "分かる",
+  "meaning": "to understand",
+  "pos": "verb",
+  "freqRank": 14,
+  "topics": [
+   "school",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "わかる",
+  "romaji": "wakaru",
+  "example": {
+   "text": "日本語が分かります。",
+   "translation": "I understand Japanese.",
+   "tokens": [
+    {
+     "surface": "日本語",
+     "gloss": "Japanese language",
+     "reading": "にほんご"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "分かります",
+     "gloss": "understand (polite)",
+     "reading": "わかります"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "食べる",
+  "meaning": "to eat",
+  "pos": "verb",
+  "freqRank": 15,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "たべる",
+  "romaji": "taberu",
+  "example": {
+   "text": "朝ご飯を食べます。",
+   "translation": "I eat breakfast.",
+   "tokens": [
+    {
+     "surface": "朝ご飯",
+     "gloss": "breakfast",
+     "reading": "あさごはん"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "食べます",
+     "gloss": "eat (polite)",
+     "reading": "たべます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "飲む",
+  "meaning": "to drink",
+  "pos": "verb",
+  "freqRank": 16,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "のむ",
+  "romaji": "nomu",
+  "example": {
+   "text": "毎朝、牛乳を飲みます。",
+   "translation": "I drink milk every morning.",
+   "tokens": [
+    {
+     "surface": "毎朝",
+     "gloss": "every morning",
+     "reading": "まいあさ"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "牛乳",
+     "gloss": "milk",
+     "reading": "ぎゅうにゅう"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "飲みます",
+     "gloss": "drink (polite)",
+     "reading": "のみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "水",
+  "meaning": "water",
+  "pos": "noun",
+  "freqRank": 17,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "kana": "みず",
+  "romaji": "mizu",
+  "example": {
+   "text": "冷たい水を飲みます。",
+   "translation": "I drink cold water.",
+   "tokens": [
+    {
+     "surface": "冷たい",
+     "gloss": "cold (to the touch)",
+     "reading": "つめたい"
+    },
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "みず"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "飲みます",
+     "gloss": "drink (polite)",
+     "reading": "のみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "行く",
+  "meaning": "to go",
+  "pos": "verb",
+  "freqRank": 18,
+  "topics": [
+   "daily-actions",
+   "travel"
+  ],
+  "difficulty": 1,
+  "kana": "いく",
+  "romaji": "iku",
+  "example": {
+   "text": "明日、東京に行きます。",
+   "translation": "I will go to Tokyo tomorrow.",
+   "tokens": [
+    {
+     "surface": "明日",
+     "gloss": "tomorrow",
+     "reading": "あした"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "東京",
+     "gloss": "Tokyo",
+     "reading": "とうきょう"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "行きます",
+     "gloss": "go (polite)",
+     "reading": "いきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "どこ",
+  "meaning": "where",
+  "pos": "pronoun",
+  "freqRank": 19,
+  "topics": [
+   "travel",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "どこ",
+  "romaji": "doko",
+  "example": {
+   "text": "トイレはどこですか。",
+   "translation": "Where is the toilet?",
+   "tokens": [
+    {
+     "surface": "トイレ",
+     "gloss": "toilet",
+     "reading": "といれ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "どこ",
+     "gloss": "where",
+     "reading": "どこ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "トイレ",
+  "meaning": "toilet / restroom",
+  "pos": "noun",
+  "freqRank": 20,
+  "topics": [
+   "travel",
+   "home"
+  ],
+  "difficulty": 1,
+  "kana": "といれ",
+  "romaji": "toire",
+  "example": {
+   "text": "トイレはあそこです。",
+   "translation": "The toilet is over there.",
+   "tokens": [
+    {
+     "surface": "トイレ",
+     "gloss": "toilet",
+     "reading": "といれ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "あそこ",
+     "gloss": "over there",
+     "reading": "あそこ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "ください",
+  "meaning": "please give me",
+  "pos": "phrase",
+  "freqRank": 21,
+  "topics": [
+   "shopping",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "ください",
+  "romaji": "kudasai",
+  "example": {
+   "text": "お水をください。",
+   "translation": "Please give me some water.",
+   "tokens": [
+    {
+     "surface": "お水",
+     "gloss": "water (polite)",
+     "reading": "おみず"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "ください",
+     "gloss": "please give me",
+     "reading": "ください"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "いくら",
+  "meaning": "how much",
+  "pos": "noun",
+  "freqRank": 22,
+  "topics": [
+   "shopping",
+   "numbers"
+  ],
+  "difficulty": 1,
+  "kana": "いくら",
+  "romaji": "ikura",
+  "example": {
+   "text": "これはいくらですか。",
+   "translation": "How much is this?",
+   "tokens": [
+    {
+     "surface": "これ",
+     "gloss": "this",
+     "reading": "これ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "いくら",
+     "gloss": "how much",
+     "reading": "いくら"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "ある",
+  "meaning": "to exist (things)",
+  "pos": "verb",
+  "freqRank": 23,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "ある",
+  "romaji": "aru",
+  "example": {
+   "text": "机の上に本があります。",
+   "translation": "There is a book on the desk.",
+   "tokens": [
+    {
+     "surface": "机",
+     "gloss": "desk",
+     "reading": "つくえ"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "上",
+     "gloss": "top / on",
+     "reading": "うえ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at / on (location)",
+     "reading": "に"
+    },
+    {
+     "surface": "本",
+     "gloss": "book",
+     "reading": "ほん"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "あります",
+     "gloss": "there is (polite)",
+     "reading": "あります"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "いる",
+  "meaning": "to exist (people)",
+  "pos": "verb",
+  "freqRank": 24,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "いる",
+  "romaji": "iru",
+  "example": {
+   "text": "家に母がいます。",
+   "translation": "My mother is at home.",
+   "tokens": [
+    {
+     "surface": "家",
+     "gloss": "house / home",
+     "reading": "いえ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at / in (location)",
+     "reading": "に"
+    },
+    {
+     "surface": "母",
+     "gloss": "mother",
+     "reading": "はは"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "います",
+     "gloss": "is (polite; people/animals)",
+     "reading": "います"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "見る",
+  "meaning": "to see / to watch",
+  "pos": "verb",
+  "freqRank": 25,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "みる",
+  "romaji": "miru",
+  "example": {
+   "text": "毎晩テレビを見ます。",
+   "translation": "I watch TV every evening.",
+   "tokens": [
+    {
+     "surface": "毎晩",
+     "gloss": "every evening",
+     "reading": "まいばん"
+    },
+    {
+     "surface": "テレビ",
+     "gloss": "TV",
+     "reading": "てれび"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "見ます",
+     "gloss": "watch (polite)",
+     "reading": "みます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "来る",
+  "meaning": "to come",
+  "pos": "verb",
+  "freqRank": 26,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "くる",
+  "romaji": "kuru",
+  "example": {
+   "text": "友達が家に来ます。",
+   "translation": "A friend is coming to my house.",
+   "tokens": [
+    {
+     "surface": "友達",
+     "gloss": "friend",
+     "reading": "ともだち"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "家",
+     "gloss": "house / home",
+     "reading": "いえ"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "来ます",
+     "gloss": "come (polite)",
+     "reading": "きます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "する",
+  "meaning": "to do",
+  "pos": "verb",
+  "freqRank": 27,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "kana": "する",
+  "romaji": "suru",
+  "example": {
+   "text": "日曜日にテニスをします。",
+   "translation": "I play tennis on Sundays.",
+   "tokens": [
+    {
+     "surface": "日曜日",
+     "gloss": "Sunday",
+     "reading": "にちようび"
+    },
+    {
+     "surface": "に",
+     "gloss": "on (time)",
+     "reading": "に"
+    },
+    {
+     "surface": "テニス",
+     "gloss": "tennis",
+     "reading": "てにす"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "します",
+     "gloss": "do (polite)",
+     "reading": "します"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "日本",
+  "meaning": "Japan",
+  "pos": "noun",
+  "freqRank": 28,
+  "topics": [
+   "travel"
+  ],
+  "difficulty": 1,
+  "kana": "にほん",
+  "romaji": "nihon",
+  "example": {
+   "text": "私は日本に住んでいます。",
+   "translation": "I live in Japan.",
+   "tokens": [
+    {
+     "surface": "私",
+     "gloss": "I",
+     "reading": "わたし"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "日本",
+     "gloss": "Japan",
+     "reading": "にほん"
+    },
+    {
+     "surface": "に",
+     "gloss": "in (location)",
+     "reading": "に"
+    },
+    {
+     "surface": "住んでいます",
+     "gloss": "live / reside (polite)",
+     "reading": "すんでいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "日本語",
+  "meaning": "Japanese (language)",
+  "pos": "noun",
+  "freqRank": 29,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "にほんご",
+  "romaji": "nihongo",
+  "example": {
+   "text": "日本語を勉強しています。",
+   "translation": "I am studying Japanese.",
+   "tokens": [
+    {
+     "surface": "日本語",
+     "gloss": "Japanese language",
+     "reading": "にほんご"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "勉強しています",
+     "gloss": "am studying (polite)",
+     "reading": "べんきょうしています"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "人",
+  "meaning": "person",
+  "pos": "noun",
+  "freqRank": 30,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "ひと",
+  "romaji": "hito",
+  "example": {
+   "text": "あの人は先生です。",
+   "translation": "That person is a teacher.",
+   "tokens": [
+    {
+     "surface": "あの",
+     "gloss": "that ... over there",
+     "reading": "あの"
+    },
+    {
+     "surface": "人",
+     "gloss": "person",
+     "reading": "ひと"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "先生",
+     "gloss": "teacher",
+     "reading": "せんせい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "名前",
+  "meaning": "name",
+  "pos": "noun",
+  "freqRank": 31,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "なまえ",
+  "romaji": "namae",
+  "example": {
+   "text": "お名前は何ですか。",
+   "translation": "What is your name?",
+   "tokens": [
+    {
+     "surface": "お名前",
+     "gloss": "name (polite)",
+     "reading": "おなまえ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "何",
+     "gloss": "what",
+     "reading": "なん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "はじめまして",
+  "meaning": "nice to meet you",
+  "pos": "phrase",
+  "freqRank": 32,
+  "topics": [
+   "greetings",
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "はじめまして",
+  "romaji": "hajimemashite",
+  "example": {
+   "text": "はじめまして、田中です。",
+   "translation": "Nice to meet you, I am Tanaka.",
+   "tokens": [
+    {
+     "surface": "はじめまして",
+     "gloss": "nice to meet you",
+     "reading": "はじめまして"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "田中",
+     "gloss": "Tanaka (family name)",
+     "reading": "たなか"
+    },
+    {
+     "surface": "です",
+     "gloss": "am (polite copula)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "あなた",
+  "meaning": "you",
+  "pos": "pronoun",
+  "freqRank": 33,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "あなた",
+  "romaji": "anata",
+  "example": {
+   "text": "これはあなたの本ですか。",
+   "translation": "Is this your book?",
+   "tokens": [
+    {
+     "surface": "これ",
+     "gloss": "this",
+     "reading": "これ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "あなた",
+     "gloss": "you",
+     "reading": "あなた"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "本",
+     "gloss": "book",
+     "reading": "ほん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "今日",
+  "meaning": "today",
+  "pos": "noun",
+  "freqRank": 34,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "きょう",
+  "romaji": "kyou",
+  "example": {
+   "text": "今日は月曜日です。",
+   "translation": "Today is Monday.",
+   "tokens": [
+    {
+     "surface": "今日",
+     "gloss": "today",
+     "reading": "きょう"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "月曜日",
+     "gloss": "Monday",
+     "reading": "げつようび"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "明日",
+  "meaning": "tomorrow",
+  "pos": "noun",
+  "freqRank": 35,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "あした",
+  "romaji": "ashita",
+  "example": {
+   "text": "明日は休みです。",
+   "translation": "Tomorrow is a day off.",
+   "tokens": [
+    {
+     "surface": "明日",
+     "gloss": "tomorrow",
+     "reading": "あした"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "休み",
+     "gloss": "day off / rest",
+     "reading": "やすみ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "昨日",
+  "meaning": "yesterday",
+  "pos": "noun",
+  "freqRank": 36,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "きのう",
+  "romaji": "kinou",
+  "example": {
+   "text": "昨日、映画を見ました。",
+   "translation": "I watched a movie yesterday.",
+   "tokens": [
+    {
+     "surface": "昨日",
+     "gloss": "yesterday",
+     "reading": "きのう"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "映画",
+     "gloss": "movie",
+     "reading": "えいが"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "見ました",
+     "gloss": "watched (polite past)",
+     "reading": "みました"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "今",
+  "meaning": "now",
+  "pos": "noun",
+  "freqRank": 37,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "いま",
+  "romaji": "ima",
+  "example": {
+   "text": "今、何時ですか。",
+   "translation": "What time is it now?",
+   "tokens": [
+    {
+     "surface": "今",
+     "gloss": "now",
+     "reading": "いま"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "何時",
+     "gloss": "what time",
+     "reading": "なんじ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "時間",
+  "meaning": "time / hour",
+  "pos": "noun",
+  "freqRank": 38,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "じかん",
+  "romaji": "jikan",
+  "example": {
+   "text": "時間がありません。",
+   "translation": "There is no time.",
+   "tokens": [
+    {
+     "surface": "時間",
+     "gloss": "time",
+     "reading": "じかん"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "ありません",
+     "gloss": "there is not (polite)",
+     "reading": "ありません"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "何時",
+  "meaning": "what time",
+  "pos": "noun",
+  "freqRank": 39,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "なんじ",
+  "romaji": "nanji",
+  "example": {
+   "text": "学校は何時からですか。",
+   "translation": "What time does school start?",
+   "tokens": [
+    {
+     "surface": "学校",
+     "gloss": "school",
+     "reading": "がっこう"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "何時",
+     "gloss": "what time",
+     "reading": "なんじ"
+    },
+    {
+     "surface": "から",
+     "gloss": "from",
+     "reading": "から"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "いつ",
+  "meaning": "when",
+  "pos": "pronoun",
+  "freqRank": 40,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "いつ",
+  "romaji": "itsu",
+  "example": {
+   "text": "誕生日はいつですか。",
+   "translation": "When is your birthday?",
+   "tokens": [
+    {
+     "surface": "誕生日",
+     "gloss": "birthday",
+     "reading": "たんじょうび"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "いつ",
+     "gloss": "when",
+     "reading": "いつ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "誰",
+  "meaning": "who",
+  "pos": "pronoun",
+  "freqRank": 41,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "kana": "だれ",
+  "romaji": "dare",
+  "example": {
+   "text": "あの人は誰ですか。",
+   "translation": "Who is that person?",
+   "tokens": [
+    {
+     "surface": "あの",
+     "gloss": "that ... over there",
+     "reading": "あの"
+    },
+    {
+     "surface": "人",
+     "gloss": "person",
+     "reading": "ひと"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "誰",
+     "gloss": "who",
+     "reading": "だれ"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "いい",
+  "meaning": "good / fine",
+  "pos": "adjective",
+  "freqRank": 42,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "いい",
+  "romaji": "ii",
+  "example": {
+   "text": "今日は天気がいいです。",
+   "translation": "The weather is nice today.",
+   "tokens": [
+    {
+     "surface": "今日",
+     "gloss": "today",
+     "reading": "きょう"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "天気",
+     "gloss": "weather",
+     "reading": "てんき"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "いい",
+     "gloss": "good / nice",
+     "reading": "いい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "おいしい",
+  "meaning": "delicious",
+  "pos": "adjective",
+  "freqRank": 43,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "kana": "おいしい",
+  "romaji": "oishii",
+  "example": {
+   "text": "日本のご飯はおいしいです。",
+   "translation": "Japanese food is delicious.",
+   "tokens": [
+    {
+     "surface": "日本",
+     "gloss": "Japan",
+     "reading": "にほん"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "ご飯",
+     "gloss": "food / rice",
+     "reading": "ごはん"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "おいしい",
+     "gloss": "delicious",
+     "reading": "おいしい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "好き",
+  "meaning": "liked / favorite",
+  "pos": "adjective",
+  "freqRank": 44,
+  "topics": [
+   "emotions"
+  ],
+  "difficulty": 1,
+  "kana": "すき",
+  "romaji": "suki",
+  "example": {
+   "text": "私はすしが好きです。",
+   "translation": "I like sushi.",
+   "tokens": [
+    {
+     "surface": "私",
+     "gloss": "I",
+     "reading": "わたし"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "すし",
+     "gloss": "sushi",
+     "reading": "すし"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "好き",
+     "gloss": "liked / like",
+     "reading": "すき"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "大きい",
+  "meaning": "big",
+  "pos": "adjective",
+  "freqRank": 45,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "kana": "おおきい",
+  "romaji": "ookii",
+  "example": {
+   "text": "この家は大きいです。",
+   "translation": "This house is big.",
+   "tokens": [
+    {
+     "surface": "この",
+     "gloss": "this ...",
+     "reading": "この"
+    },
+    {
+     "surface": "家",
+     "gloss": "house",
+     "reading": "いえ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "大きい",
+     "gloss": "big",
+     "reading": "おおきい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "小さい",
+  "meaning": "small",
+  "pos": "adjective",
+  "freqRank": 46,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "kana": "ちいさい",
+  "romaji": "chiisai",
+  "example": {
+   "text": "私の部屋は小さいです。",
+   "translation": "My room is small.",
+   "tokens": [
+    {
+     "surface": "私",
+     "gloss": "I / my",
+     "reading": "わたし"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "部屋",
+     "gloss": "room",
+     "reading": "へや"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "小さい",
+     "gloss": "small",
+     "reading": "ちいさい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "高い",
+  "meaning": "expensive / tall",
+  "pos": "adjective",
+  "freqRank": 47,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "kana": "たかい",
+  "romaji": "takai",
+  "example": {
+   "text": "このかばんは高いです。",
+   "translation": "This bag is expensive.",
+   "tokens": [
+    {
+     "surface": "この",
+     "gloss": "this ...",
+     "reading": "この"
+    },
+    {
+     "surface": "かばん",
+     "gloss": "bag",
+     "reading": "かばん"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "高い",
+     "gloss": "expensive",
+     "reading": "たかい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "安い",
+  "meaning": "cheap",
+  "pos": "adjective",
+  "freqRank": 48,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "kana": "やすい",
+  "romaji": "yasui",
+  "example": {
+   "text": "このシャツは安いです。",
+   "translation": "This shirt is cheap.",
+   "tokens": [
+    {
+     "surface": "この",
+     "gloss": "this ...",
+     "reading": "この"
+    },
+    {
+     "surface": "シャツ",
+     "gloss": "shirt",
+     "reading": "しゃつ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "安い",
+     "gloss": "cheap",
+     "reading": "やすい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "元気",
+  "meaning": "healthy / energetic",
+  "pos": "adjective",
+  "freqRank": 49,
+  "topics": [
+   "health",
+   "emotions"
+  ],
+  "difficulty": 1,
+  "kana": "げんき",
+  "romaji": "genki",
+  "example": {
+   "text": "お元気ですか。",
+   "translation": "How are you?",
+   "tokens": [
+    {
+     "surface": "お元気",
+     "gloss": "well / healthy (polite)",
+     "reading": "おげんき"
+    },
+    {
+     "surface": "です",
+     "gloss": "are (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "大丈夫",
+  "meaning": "okay / all right",
+  "pos": "adjective",
+  "freqRank": 50,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "だいじょうぶ",
+  "romaji": "daijoubu",
+  "example": {
+   "text": "大丈夫ですか。",
+   "translation": "Are you okay?",
+   "tokens": [
+    {
+     "surface": "大丈夫",
+     "gloss": "okay / all right",
+     "reading": "だいじょうぶ"
+    },
+    {
+     "surface": "です",
+     "gloss": "are (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "か",
+     "gloss": "question marker",
+     "reading": "か"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "一",
+  "meaning": "one",
+  "pos": "number",
+  "freqRank": 51,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "kana": "いち",
+  "romaji": "ichi",
+  "example": {
+   "text": "一時に昼ご飯を食べます。",
+   "translation": "I eat lunch at one o'clock.",
+   "tokens": [
+    {
+     "surface": "一時",
+     "gloss": "one o'clock",
+     "reading": "いちじ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at (time)",
+     "reading": "に"
+    },
+    {
+     "surface": "昼ご飯",
+     "gloss": "lunch",
+     "reading": "ひるごはん"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "食べます",
+     "gloss": "eat (polite)",
+     "reading": "たべます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "二",
+  "meaning": "two",
+  "pos": "number",
+  "freqRank": 52,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "kana": "に",
+  "romaji": "ni",
+  "example": {
+   "text": "二時に会いましょう。",
+   "translation": "Let's meet at two o'clock.",
+   "tokens": [
+    {
+     "surface": "二時",
+     "gloss": "two o'clock",
+     "reading": "にじ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at (time)",
+     "reading": "に"
+    },
+    {
+     "surface": "会いましょう",
+     "gloss": "let's meet (polite)",
+     "reading": "あいましょう"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "三",
+  "meaning": "three",
+  "pos": "number",
+  "freqRank": 53,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "kana": "さん",
+  "romaji": "san",
+  "example": {
+   "text": "家族は三人です。",
+   "translation": "There are three people in my family.",
+   "tokens": [
+    {
+     "surface": "家族",
+     "gloss": "family",
+     "reading": "かぞく"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "三人",
+     "gloss": "three people",
+     "reading": "さんにん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "十",
+  "meaning": "ten",
+  "pos": "number",
+  "freqRank": 54,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "kana": "じゅう",
+  "romaji": "juu",
+  "example": {
+   "text": "りんごを十個買います。",
+   "translation": "I will buy ten apples.",
+   "tokens": [
+    {
+     "surface": "りんご",
+     "gloss": "apple",
+     "reading": "りんご"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "十個",
+     "gloss": "ten (items)",
+     "reading": "じゅっこ"
+    },
+    {
+     "surface": "買います",
+     "gloss": "buy (polite)",
+     "reading": "かいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "家",
+  "meaning": "house / home",
+  "pos": "noun",
+  "freqRank": 55,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "kana": "いえ",
+  "romaji": "ie",
+  "example": {
+   "text": "家は駅の近くです。",
+   "translation": "My house is near the station.",
+   "tokens": [
+    {
+     "surface": "家",
+     "gloss": "house",
+     "reading": "いえ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "駅",
+     "gloss": "station",
+     "reading": "えき"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "近く",
+     "gloss": "near / vicinity",
+     "reading": "ちかく"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "家族",
+  "meaning": "family",
+  "pos": "noun",
+  "freqRank": 56,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "kana": "かぞく",
+  "romaji": "kazoku",
+  "example": {
+   "text": "家族は東京にいます。",
+   "translation": "My family is in Tokyo.",
+   "tokens": [
+    {
+     "surface": "家族",
+     "gloss": "family",
+     "reading": "かぞく"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "東京",
+     "gloss": "Tokyo",
+     "reading": "とうきょう"
+    },
+    {
+     "surface": "に",
+     "gloss": "in (location)",
+     "reading": "に"
+    },
+    {
+     "surface": "います",
+     "gloss": "is (polite; people/animals)",
+     "reading": "います"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "母",
+  "meaning": "mother",
+  "pos": "noun",
+  "freqRank": 57,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "kana": "はは",
+  "romaji": "haha",
+  "example": {
+   "text": "母は料理が上手です。",
+   "translation": "My mother is good at cooking.",
+   "tokens": [
+    {
+     "surface": "母",
+     "gloss": "mother",
+     "reading": "はは"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "料理",
+     "gloss": "cooking",
+     "reading": "りょうり"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "上手",
+     "gloss": "good at / skilled",
+     "reading": "じょうず"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "父",
+  "meaning": "father",
+  "pos": "noun",
+  "freqRank": 58,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "kana": "ちち",
+  "romaji": "chichi",
+  "example": {
+   "text": "父は会社員です。",
+   "translation": "My father is a company employee.",
+   "tokens": [
+    {
+     "surface": "父",
+     "gloss": "father",
+     "reading": "ちち"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "会社員",
+     "gloss": "company employee",
+     "reading": "かいしゃいん"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "友達",
+  "meaning": "friend",
+  "pos": "noun",
+  "freqRank": 59,
+  "topics": [
+   "family",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "ともだち",
+  "romaji": "tomodachi",
+  "example": {
+   "text": "友達と話します。",
+   "translation": "I talk with my friend.",
+   "tokens": [
+    {
+     "surface": "友達",
+     "gloss": "friend",
+     "reading": "ともだち"
+    },
+    {
+     "surface": "と",
+     "gloss": "with",
+     "reading": "と"
+    },
+    {
+     "surface": "話します",
+     "gloss": "talk (polite)",
+     "reading": "はなします"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "先生",
+  "meaning": "teacher",
+  "pos": "noun",
+  "freqRank": 60,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "せんせい",
+  "romaji": "sensei",
+  "example": {
+   "text": "先生に聞きます。",
+   "translation": "I will ask the teacher.",
+   "tokens": [
+    {
+     "surface": "先生",
+     "gloss": "teacher",
+     "reading": "せんせい"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (a person)",
+     "reading": "に"
+    },
+    {
+     "surface": "聞きます",
+     "gloss": "ask (polite)",
+     "reading": "ききます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "学生",
+  "meaning": "student",
+  "pos": "noun",
+  "freqRank": 61,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "がくせい",
+  "romaji": "gakusei",
+  "example": {
+   "text": "私は大学の学生です。",
+   "translation": "I am a university student.",
+   "tokens": [
+    {
+     "surface": "私",
+     "gloss": "I",
+     "reading": "わたし"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "大学",
+     "gloss": "university",
+     "reading": "だいがく"
+    },
+    {
+     "surface": "の",
+     "gloss": "possessive particle",
+     "reading": "の"
+    },
+    {
+     "surface": "学生",
+     "gloss": "student",
+     "reading": "がくせい"
+    },
+    {
+     "surface": "です",
+     "gloss": "am (polite copula)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "学校",
+  "meaning": "school",
+  "pos": "noun",
+  "freqRank": 62,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "がっこう",
+  "romaji": "gakkou",
+  "example": {
+   "text": "毎日学校に行きます。",
+   "translation": "I go to school every day.",
+   "tokens": [
+    {
+     "surface": "毎日",
+     "gloss": "every day",
+     "reading": "まいにち"
+    },
+    {
+     "surface": "学校",
+     "gloss": "school",
+     "reading": "がっこう"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "行きます",
+     "gloss": "go (polite)",
+     "reading": "いきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "会社",
+  "meaning": "company / office",
+  "pos": "noun",
+  "freqRank": 63,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "kana": "かいしゃ",
+  "romaji": "kaisha",
+  "example": {
+   "text": "会社は九時からです。",
+   "translation": "Work starts at nine.",
+   "tokens": [
+    {
+     "surface": "会社",
+     "gloss": "company / office",
+     "reading": "かいしゃ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "九時",
+     "gloss": "nine o'clock",
+     "reading": "くじ"
+    },
+    {
+     "surface": "から",
+     "gloss": "from",
+     "reading": "から"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "仕事",
+  "meaning": "work / job",
+  "pos": "noun",
+  "freqRank": 64,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "kana": "しごと",
+  "romaji": "shigoto",
+  "example": {
+   "text": "仕事は楽しいです。",
+   "translation": "My work is fun.",
+   "tokens": [
+    {
+     "surface": "仕事",
+     "gloss": "work / job",
+     "reading": "しごと"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "楽しい",
+     "gloss": "fun / enjoyable",
+     "reading": "たのしい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "本",
+  "meaning": "book",
+  "pos": "noun",
+  "freqRank": 65,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "ほん",
+  "romaji": "hon",
+  "example": {
+   "text": "夜、本を読みます。",
+   "translation": "I read books at night.",
+   "tokens": [
+    {
+     "surface": "夜",
+     "gloss": "night",
+     "reading": "よる"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "本",
+     "gloss": "book",
+     "reading": "ほん"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "読みます",
+     "gloss": "read (polite)",
+     "reading": "よみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "読む",
+  "meaning": "to read",
+  "pos": "verb",
+  "freqRank": 66,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "よむ",
+  "romaji": "yomu",
+  "example": {
+   "text": "毎朝、新聞を読みます。",
+   "translation": "I read the newspaper every morning.",
+   "tokens": [
+    {
+     "surface": "毎朝",
+     "gloss": "every morning",
+     "reading": "まいあさ"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "新聞",
+     "gloss": "newspaper",
+     "reading": "しんぶん"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "読みます",
+     "gloss": "read (polite)",
+     "reading": "よみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "書く",
+  "meaning": "to write",
+  "pos": "verb",
+  "freqRank": 67,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "kana": "かく",
+  "romaji": "kaku",
+  "example": {
+   "text": "ここに名前を書きます。",
+   "translation": "I write my name here.",
+   "tokens": [
+    {
+     "surface": "ここ",
+     "gloss": "here",
+     "reading": "ここ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at / on (location)",
+     "reading": "に"
+    },
+    {
+     "surface": "名前",
+     "gloss": "name",
+     "reading": "なまえ"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "書きます",
+     "gloss": "write (polite)",
+     "reading": "かきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "聞く",
+  "meaning": "to listen / to ask",
+  "pos": "verb",
+  "freqRank": 68,
+  "topics": [
+   "daily-actions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "きく",
+  "romaji": "kiku",
+  "example": {
+   "text": "音楽を聞きます。",
+   "translation": "I listen to music.",
+   "tokens": [
+    {
+     "surface": "音楽",
+     "gloss": "music",
+     "reading": "おんがく"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "聞きます",
+     "gloss": "listen (polite)",
+     "reading": "ききます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "話す",
+  "meaning": "to speak",
+  "pos": "verb",
+  "freqRank": 69,
+  "topics": [
+   "daily-actions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "はなす",
+  "romaji": "hanasu",
+  "example": {
+   "text": "日本語を少し話します。",
+   "translation": "I speak a little Japanese.",
+   "tokens": [
+    {
+     "surface": "日本語",
+     "gloss": "Japanese language",
+     "reading": "にほんご"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "少し",
+     "gloss": "a little",
+     "reading": "すこし"
+    },
+    {
+     "surface": "話します",
+     "gloss": "speak (polite)",
+     "reading": "はなします"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "会う",
+  "meaning": "to meet",
+  "pos": "verb",
+  "freqRank": 70,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "あう",
+  "romaji": "au",
+  "example": {
+   "text": "明日、友達に会います。",
+   "translation": "I will meet my friend tomorrow.",
+   "tokens": [
+    {
+     "surface": "明日",
+     "gloss": "tomorrow",
+     "reading": "あした"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "友達",
+     "gloss": "friend",
+     "reading": "ともだち"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (a person)",
+     "reading": "に"
+    },
+    {
+     "surface": "会います",
+     "gloss": "meet (polite)",
+     "reading": "あいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "買う",
+  "meaning": "to buy",
+  "pos": "verb",
+  "freqRank": 71,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "kana": "かう",
+  "romaji": "kau",
+  "example": {
+   "text": "店でパンを買います。",
+   "translation": "I buy bread at the shop.",
+   "tokens": [
+    {
+     "surface": "店",
+     "gloss": "shop",
+     "reading": "みせ"
+    },
+    {
+     "surface": "で",
+     "gloss": "at (place of action)",
+     "reading": "で"
+    },
+    {
+     "surface": "パン",
+     "gloss": "bread",
+     "reading": "ぱん"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "買います",
+     "gloss": "buy (polite)",
+     "reading": "かいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "お金",
+  "meaning": "money",
+  "pos": "noun",
+  "freqRank": 72,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "kana": "おかね",
+  "romaji": "okane",
+  "example": {
+   "text": "お金がありません。",
+   "translation": "I have no money.",
+   "tokens": [
+    {
+     "surface": "お金",
+     "gloss": "money",
+     "reading": "おかね"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "ありません",
+     "gloss": "there is not / do not have (polite)",
+     "reading": "ありません"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "店",
+  "meaning": "shop / store",
+  "pos": "noun",
+  "freqRank": 73,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "kana": "みせ",
+  "romaji": "mise",
+  "example": {
+   "text": "あの店でお茶を買います。",
+   "translation": "I buy tea at that shop.",
+   "tokens": [
+    {
+     "surface": "あの",
+     "gloss": "that ... over there",
+     "reading": "あの"
+    },
+    {
+     "surface": "店",
+     "gloss": "shop",
+     "reading": "みせ"
+    },
+    {
+     "surface": "で",
+     "gloss": "at (place of action)",
+     "reading": "で"
+    },
+    {
+     "surface": "お茶",
+     "gloss": "tea",
+     "reading": "おちゃ"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "買います",
+     "gloss": "buy (polite)",
+     "reading": "かいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "駅",
+  "meaning": "station",
+  "pos": "noun",
+  "freqRank": 74,
+  "topics": [
+   "travel"
+  ],
+  "difficulty": 1,
+  "kana": "えき",
+  "romaji": "eki",
+  "example": {
+   "text": "駅まで歩きます。",
+   "translation": "I walk to the station.",
+   "tokens": [
+    {
+     "surface": "駅",
+     "gloss": "station",
+     "reading": "えき"
+    },
+    {
+     "surface": "まで",
+     "gloss": "to / as far as",
+     "reading": "まで"
+    },
+    {
+     "surface": "歩きます",
+     "gloss": "walk (polite)",
+     "reading": "あるきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "電車",
+  "meaning": "train",
+  "pos": "noun",
+  "freqRank": 75,
+  "topics": [
+   "travel"
+  ],
+  "difficulty": 1,
+  "kana": "でんしゃ",
+  "romaji": "densha",
+  "example": {
+   "text": "電車に乗ります。",
+   "translation": "I get on the train.",
+   "tokens": [
+    {
+     "surface": "電車",
+     "gloss": "train",
+     "reading": "でんしゃ"
+    },
+    {
+     "surface": "に",
+     "gloss": "on (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "乗ります",
+     "gloss": "get on / ride (polite)",
+     "reading": "のります"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "ご飯",
+  "meaning": "cooked rice / meal",
+  "pos": "noun",
+  "freqRank": 76,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "kana": "ごはん",
+  "romaji": "gohan",
+  "example": {
+   "text": "ご飯とみそ汁を食べます。",
+   "translation": "I eat rice and miso soup.",
+   "tokens": [
+    {
+     "surface": "ご飯",
+     "gloss": "rice",
+     "reading": "ごはん"
+    },
+    {
+     "surface": "と",
+     "gloss": "and",
+     "reading": "と"
+    },
+    {
+     "surface": "みそ汁",
+     "gloss": "miso soup",
+     "reading": "みそしる"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "食べます",
+     "gloss": "eat (polite)",
+     "reading": "たべます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "お茶",
+  "meaning": "tea",
+  "pos": "noun",
+  "freqRank": 77,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "kana": "おちゃ",
+  "romaji": "ocha",
+  "example": {
+   "text": "熱いお茶を飲みます。",
+   "translation": "I drink hot tea.",
+   "tokens": [
+    {
+     "surface": "熱い",
+     "gloss": "hot",
+     "reading": "あつい"
+    },
+    {
+     "surface": "お茶",
+     "gloss": "tea",
+     "reading": "おちゃ"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "飲みます",
+     "gloss": "drink (polite)",
+     "reading": "のみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "朝",
+  "meaning": "morning",
+  "pos": "noun",
+  "freqRank": 78,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "あさ",
+  "romaji": "asa",
+  "example": {
+   "text": "朝は忙しいです。",
+   "translation": "Mornings are busy.",
+   "tokens": [
+    {
+     "surface": "朝",
+     "gloss": "morning",
+     "reading": "あさ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "忙しい",
+     "gloss": "busy",
+     "reading": "いそがしい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "夜",
+  "meaning": "night / evening",
+  "pos": "noun",
+  "freqRank": 79,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "よる",
+  "romaji": "yoru",
+  "example": {
+   "text": "夜、日本語を勉強します。",
+   "translation": "I study Japanese at night.",
+   "tokens": [
+    {
+     "surface": "夜",
+     "gloss": "night",
+     "reading": "よる"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "日本語",
+     "gloss": "Japanese language",
+     "reading": "にほんご"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "勉強します",
+     "gloss": "study (polite)",
+     "reading": "べんきょうします"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "毎日",
+  "meaning": "every day",
+  "pos": "adverb",
+  "freqRank": 80,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "まいにち",
+  "romaji": "mainichi",
+  "example": {
+   "text": "毎日、水をたくさん飲みます。",
+   "translation": "I drink a lot of water every day.",
+   "tokens": [
+    {
+     "surface": "毎日",
+     "gloss": "every day",
+     "reading": "まいにち"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "水",
+     "gloss": "water",
+     "reading": "みず"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "たくさん",
+     "gloss": "a lot",
+     "reading": "たくさん"
+    },
+    {
+     "surface": "飲みます",
+     "gloss": "drink (polite)",
+     "reading": "のみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "寝る",
+  "meaning": "to sleep",
+  "pos": "verb",
+  "freqRank": 81,
+  "topics": [
+   "daily-actions",
+   "health"
+  ],
+  "difficulty": 1,
+  "kana": "ねる",
+  "romaji": "neru",
+  "example": {
+   "text": "毎晩十一時に寝ます。",
+   "translation": "I go to bed at eleven every night.",
+   "tokens": [
+    {
+     "surface": "毎晩",
+     "gloss": "every night",
+     "reading": "まいばん"
+    },
+    {
+     "surface": "十一時",
+     "gloss": "eleven o'clock",
+     "reading": "じゅういちじ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at (time)",
+     "reading": "に"
+    },
+    {
+     "surface": "寝ます",
+     "gloss": "go to bed (polite)",
+     "reading": "ねます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "起きる",
+  "meaning": "to get up / to wake up",
+  "pos": "verb",
+  "freqRank": 82,
+  "topics": [
+   "daily-actions",
+   "time"
+  ],
+  "difficulty": 1,
+  "kana": "おきる",
+  "romaji": "okiru",
+  "example": {
+   "text": "毎朝六時に起きます。",
+   "translation": "I get up at six every morning.",
+   "tokens": [
+    {
+     "surface": "毎朝",
+     "gloss": "every morning",
+     "reading": "まいあさ"
+    },
+    {
+     "surface": "六時",
+     "gloss": "six o'clock",
+     "reading": "ろくじ"
+    },
+    {
+     "surface": "に",
+     "gloss": "at (time)",
+     "reading": "に"
+    },
+    {
+     "surface": "起きます",
+     "gloss": "get up (polite)",
+     "reading": "おきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "帰る",
+  "meaning": "to go home",
+  "pos": "verb",
+  "freqRank": 83,
+  "topics": [
+   "daily-actions",
+   "home"
+  ],
+  "difficulty": 1,
+  "kana": "かえる",
+  "romaji": "kaeru",
+  "example": {
+   "text": "今から家に帰ります。",
+   "translation": "I am going home now.",
+   "tokens": [
+    {
+     "surface": "今",
+     "gloss": "now",
+     "reading": "いま"
+    },
+    {
+     "surface": "から",
+     "gloss": "from",
+     "reading": "から"
+    },
+    {
+     "surface": "家",
+     "gloss": "home",
+     "reading": "いえ"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "帰ります",
+     "gloss": "go home (polite)",
+     "reading": "かえります"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "病院",
+  "meaning": "hospital",
+  "pos": "noun",
+  "freqRank": 84,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "kana": "びょういん",
+  "romaji": "byouin",
+  "example": {
+   "text": "明日、病院に行きます。",
+   "translation": "I will go to the hospital tomorrow.",
+   "tokens": [
+    {
+     "surface": "明日",
+     "gloss": "tomorrow",
+     "reading": "あした"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "病院",
+     "gloss": "hospital",
+     "reading": "びょういん"
+    },
+    {
+     "surface": "に",
+     "gloss": "to (direction)",
+     "reading": "に"
+    },
+    {
+     "surface": "行きます",
+     "gloss": "go (polite)",
+     "reading": "いきます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "薬",
+  "meaning": "medicine",
+  "pos": "noun",
+  "freqRank": 85,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "kana": "くすり",
+  "romaji": "kusuri",
+  "example": {
+   "text": "毎日、薬を飲みます。",
+   "translation": "I take medicine every day.",
+   "tokens": [
+    {
+     "surface": "毎日",
+     "gloss": "every day",
+     "reading": "まいにち"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "薬",
+     "gloss": "medicine",
+     "reading": "くすり"
+    },
+    {
+     "surface": "を",
+     "gloss": "object marker",
+     "reading": "を"
+    },
+    {
+     "surface": "飲みます",
+     "gloss": "take / drink (polite)",
+     "reading": "のみます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "痛い",
+  "meaning": "painful",
+  "pos": "adjective",
+  "freqRank": 86,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "kana": "いたい",
+  "romaji": "itai",
+  "example": {
+   "text": "頭が痛いです。",
+   "translation": "My head hurts.",
+   "tokens": [
+    {
+     "surface": "頭",
+     "gloss": "head",
+     "reading": "あたま"
+    },
+    {
+     "surface": "が",
+     "gloss": "subject marker",
+     "reading": "が"
+    },
+    {
+     "surface": "痛い",
+     "gloss": "painful / hurting",
+     "reading": "いたい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "とても",
+  "meaning": "very",
+  "pos": "adverb",
+  "freqRank": 87,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "とても",
+  "romaji": "totemo",
+  "example": {
+   "text": "このお茶はとてもおいしいです。",
+   "translation": "This tea is very delicious.",
+   "tokens": [
+    {
+     "surface": "この",
+     "gloss": "this ...",
+     "reading": "この"
+    },
+    {
+     "surface": "お茶",
+     "gloss": "tea",
+     "reading": "おちゃ"
+    },
+    {
+     "surface": "は",
+     "gloss": "topic marker",
+     "reading": "は"
+    },
+    {
+     "surface": "とても",
+     "gloss": "very",
+     "reading": "とても"
+    },
+    {
+     "surface": "おいしい",
+     "gloss": "delicious",
+     "reading": "おいしい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "ちょっと",
+  "meaning": "a little / a moment",
+  "pos": "adverb",
+  "freqRank": 88,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "ちょっと",
+  "romaji": "chotto",
+  "example": {
+   "text": "すみません、ちょっと待ってください。",
+   "translation": "Excuse me, please wait a moment.",
+   "tokens": [
+    {
+     "surface": "すみません",
+     "gloss": "excuse me",
+     "reading": "すみません"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "ちょっと",
+     "gloss": "a little / a moment",
+     "reading": "ちょっと"
+    },
+    {
+     "surface": "待ってください",
+     "gloss": "please wait",
+     "reading": "まってください"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ },
+ {
+  "headword": "でも",
+  "meaning": "but / however",
+  "pos": "conjunction",
+  "freqRank": 89,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "kana": "でも",
+  "romaji": "demo",
+  "example": {
+   "text": "高いです。でも、買います。",
+   "translation": "It is expensive. But I will buy it.",
+   "tokens": [
+    {
+     "surface": "高い",
+     "gloss": "expensive",
+     "reading": "たかい"
+    },
+    {
+     "surface": "です",
+     "gloss": "is (polite)",
+     "reading": "です"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    },
+    {
+     "surface": "でも",
+     "gloss": "but",
+     "reading": "でも"
+    },
+    {
+     "surface": "、",
+     "gloss": ""
+    },
+    {
+     "surface": "買います",
+     "gloss": "buy (polite)",
+     "reading": "かいます"
+    },
+    {
+     "surface": "。",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; informed by JLPT N5 lists and JMdict (EDRDG)",
+  "license": "JMdict: CC BY-SA 4.0 (EDRDG); original example sentences"
+ }
+]

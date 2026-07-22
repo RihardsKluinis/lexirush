@@ -1,0 +1,10 @@
+# Normalize text files to LF in the repository (checked out native on Windows)
+* text=auto eol=lf
+
+# Treat binary assets as binary so git never mangles them
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

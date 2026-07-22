@@ -1,0 +1,590 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   LexiRush design tokens · PIXEL NIGHT edition
+   Deep-purple starfield · hot pink · mint · gold · chunky bevels
+   (variable names kept from v1 so components stay stable:
+    --void = page bg · --ink = text · --glass = panel surface)
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* foundation */
+  --void: #150d28; /* night purple */
+  --void-2: #1c1236;
+  --void-3: #241a4a;
+  --ink: #fdf2ff;
+  --ink-dim: rgba(253, 242, 255, 0.72);
+  --ink-faint: rgba(253, 242, 255, 0.5);
+  --outline: #0a0518; /* pixel border near-black */
+
+  /* panel surfaces */
+  --glass: #241a4a;
+  --glass-strong: #2c2158;
+  --glass-border: var(--outline);
+  --glass-border-soft: rgba(10, 5, 24, 0.6);
+
+  /* brand */
+  --brand-a: #ff6bc1; /* hot pink */
+  --brand-b: #ffd24a; /* gold */
+  --brand-c: #7ce8c3; /* mint */
+
+  /* pixel block colors */
+  --block-pink: #ff9ad5;
+  --block-yellow: #ffd24a;
+  --block-blue: #7cb8ff;
+  --block-coral: #ff5d5d;
+  --block-lilac: #c39bff;
+  --block-mint: #7ce8c3;
+
+  /* language accents + pastel fills */
+  --fr-a: #7cb8ff;
+  --fr-b: #7ce8c3;
+  --fr-pastel: #7cb8ff;
+  --ja-a: #ff6bc1;
+  --ja-b: #c39bff;
+  --ja-pastel: #ff9ad5;
+  --zh-a: #ffd24a;
+  --zh-b: #ff5d5d;
+  --zh-pastel: #ffd24a;
+
+  /* feedback */
+  --good: #7ce8a0;
+  --bad: #ff5d5d;
+  --warn: #ffd24a;
+
+  --acc-a: var(--brand-a);
+  --acc-b: var(--brand-b);
+  --acc-pastel: var(--block-pink);
+
+  /* dark text used on bright pixel blocks */
+  --ink-on-block: #1a0b24;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-void-2: var(--void-2);
+  --color-void-3: var(--void-3);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-glass: var(--glass);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-border: var(--glass-border);
+  --color-brand-a: var(--brand-a);
+  --color-brand-b: var(--brand-b);
+  --color-brand-c: var(--brand-c);
+  --color-fr-a: var(--fr-a);
+  --color-fr-b: var(--fr-b);
+  --color-ja-a: var(--ja-a);
+  --color-ja-b: var(--ja-b);
+  --color-zh-a: var(--zh-a);
+  --color-zh-b: var(--zh-b);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+
+  --font-display: var(--font-display), "Courier New", monospace;
+  --font-body: var(--font-body), "Courier New", monospace;
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/* per-language accent remapping */
+.lang-fr {
+  --acc-a: var(--fr-a);
+  --acc-b: var(--fr-b);
+  --acc-pastel: var(--fr-pastel);
+}
+.lang-ja {
+  --acc-a: var(--ja-a);
+  --acc-b: var(--ja-b);
+  --acc-pastel: var(--ja-pastel);
+}
+.lang-zh {
+  --acc-a: var(--zh-a);
+  --acc-b: var(--zh-b);
+  --acc-pastel: var(--zh-pastel);
+}
+
+/* pixels have corners. all of them. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html {
+  background: var(--void);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body), monospace;
+  font-size: 17px;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* subtle CRT scanlines over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.028) 0px,
+    rgba(255, 255, 255, 0.028) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+img,
+canvas,
+svg {
+  image-rendering: pixelated;
+}
+
+/* CJK stacks — DotGothic16 gives Japanese real pixel glyphs */
+.font-ja {
+  font-family: var(--font-pixel-ja), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+.font-zh {
+  font-family: var(--font-pixel-ja), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+::selection {
+  background: var(--brand-a);
+  color: var(--ink-on-block);
+}
+
+/* ── pixel panels (class names kept from earlier eras) ──────── */
+.glass {
+  background: var(--glass);
+  border: 3px solid var(--outline);
+  box-shadow:
+    0 5px 0 0 var(--outline),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.09),
+    inset -2px -2px 0 0 rgba(10, 5, 24, 0.5);
+}
+
+.glass-bright {
+  background: var(--acc-pastel);
+  border: 3px solid var(--outline);
+  color: var(--ink-on-block);
+  --ink: var(--ink-on-block);
+  --ink-dim: rgba(26, 11, 36, 0.78);
+  --ink-faint: rgba(26, 11, 36, 0.58);
+  --brand-a: #8a1b5e;
+  box-shadow:
+    0 5px 0 0 var(--outline),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 0 rgba(10, 5, 24, 0.25);
+}
+
+/* the one loud panel among quiet siblings */
+.card-accent {
+  background: var(--brand-a);
+  border: 3px solid var(--outline);
+  color: var(--ink-on-block);
+  --ink: var(--ink-on-block);
+  --ink-dim: rgba(26, 11, 36, 0.78);
+  --ink-faint: rgba(26, 11, 36, 0.58);
+  box-shadow:
+    0 5px 0 0 var(--outline),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.4),
+    inset -2px -2px 0 0 rgba(10, 5, 24, 0.3);
+}
+
+/* bright block fills — dark ink scoped in via the vars */
+.block-pink,
+.block-yellow,
+.block-blue,
+.block-coral,
+.block-lilac,
+.block-mint {
+  color: var(--ink-on-block);
+  --ink: var(--ink-on-block);
+  --ink-dim: rgba(26, 11, 36, 0.78);
+  --ink-faint: rgba(26, 11, 36, 0.58);
+  --brand-a: #8a1b5e;
+}
+.block-pink {
+  background: var(--block-pink);
+}
+.block-yellow {
+  background: var(--block-yellow);
+}
+.block-blue {
+  background: var(--block-blue);
+}
+.block-coral {
+  background: var(--block-coral);
+}
+.block-lilac {
+  background: var(--block-lilac);
+}
+.block-mint {
+  background: var(--block-mint);
+}
+
+/* sticker emphasis: bigger drop + pink rim */
+.edge-glow {
+  box-shadow:
+    0 5px 0 0 var(--outline),
+    0 0 0 2px var(--brand-a),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* legacy 1.5px borders from the retro era become chunky pixel borders */
+[class*="border-[1.5px]"] {
+  border-width: 3px;
+}
+
+/* faint tint for chips/inners on panels */
+.tint {
+  background: rgba(255, 255, 255, 0.07);
+}
+.tint-strong {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ── typography ─────────────────────────────────────────────── */
+.display,
+.display-italic {
+  font-family: var(--font-display), monospace;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.text-gradient,
+.text-gradient-brand {
+  background: none;
+  color: var(--brand-a);
+}
+
+/* pixel text pop (PERFECT!, +2x, etc.) */
+.pop-text {
+  font-family: var(--font-display), monospace;
+  color: var(--brand-b);
+  text-shadow:
+    2px 2px 0 var(--outline),
+    -2px 2px 0 var(--outline),
+    2px -2px 0 var(--outline),
+    -2px -2px 0 var(--outline);
+}
+
+/* ── focus / accessibility ──────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--brand-b);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── scrollbars ─────────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-a) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--brand-a);
+  border: 2px solid var(--outline);
+}
+
+/* ── tactile press: the button physically sits down ─────────── */
+.pressable {
+  transition:
+    transform 90ms steps(2, end),
+    box-shadow 90ms steps(2, end),
+    background 140ms steps(3, end),
+    color 140ms steps(3, end);
+}
+.pressable:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 0 var(--outline),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+/* skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.06) 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s steps(12) infinite;
+  border: 3px solid var(--outline);
+}
+
+/* ── pixel motion helpers ───────────────────────────────────── */
+@keyframes px-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.px-bounce {
+  animation: px-bounce 1.1s steps(2, end) infinite;
+}
+
+@keyframes px-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes px-drift {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(calc(100vw + 140px));
+  }
+}
+
+@keyframes px-march {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.px-march {
+  animation: px-march 0.5s steps(2, end) infinite;
+}
+
+@keyframes px-pop {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46px) scale(1.25);
+    opacity: 0;
+  }
+}
+.px-pop {
+  animation: px-pop 0.8s steps(6, end) forwards;
+}
+
+@keyframes px-fall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220px);
+    opacity: 0;
+  }
+}
+.px-fall {
+  animation: px-fall 0.7s steps(8, end) forwards;
+}
+
+/* ── arcade juice ───────────────────────────────────────────── */
+
+/* quick horizontal jolt on wrong answers */
+@keyframes px-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.px-shake {
+  animation: px-shake 0.16s steps(2, end) 2;
+}
+
+/* FEVER MODE — pulsing pink/gold rim */
+@keyframes fever-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 5px 0 0 var(--outline),
+      0 0 0 3px var(--brand-a);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 0 var(--outline),
+      0 0 0 3px var(--brand-b);
+  }
+}
+.fever-glow {
+  animation: fever-glow 0.45s steps(2, end) infinite;
+}
+
+/* pulsing landing guide on the gliding tower slab */
+.glide-pulse {
+  animation: px-twinkle 0.85s steps(2, end) infinite;
+}
+
+/* mole rising out of its hole */
+@keyframes px-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.px-rise {
+  animation: px-rise 0.14s steps(3, end) both;
+}
+
+/* big floating score number */
+@keyframes px-float {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(-10px) scale(1.35);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-72px) scale(1);
+    opacity: 0;
+  }
+}
+.px-float {
+  animation: px-float 0.9s steps(8, end) forwards;
+}
+
+/* pixel particle flying out (direction via --dx/--dy) */
+@keyframes px-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.35);
+    opacity: 0;
+  }
+}
+.px-burst {
+  animation: px-burst 0.55s steps(6, end) forwards;
+}
+
+/* whole-screen jolt — reserved for real mistakes */
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-7px, 3px);
+  }
+  40% {
+    transform: translate(6px, -4px);
+  }
+  60% {
+    transform: translate(-5px, -3px);
+  }
+  80% {
+    transform: translate(4px, 3px);
+  }
+}
+.screen-shake {
+  animation: screen-shake 0.3s steps(5, end);
+}
+
+/* fever backdrop pulse */
+@keyframes hype-pulse {
+  0%,
+  100% {
+    background: color-mix(in oklab, var(--brand-a) 20%, transparent);
+  }
+  50% {
+    background: color-mix(in oklab, var(--brand-b) 20%, transparent);
+  }
+}
+.hype-pulse {
+  animation: hype-pulse 0.5s steps(2, end) infinite;
+}
+
+/* score value bumps when it changes (re-key the element) */
+@keyframes score-bump {
+  0% {
+    transform: scale(1.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.score-bump {
+  display: inline-block;
+  animation: score-bump 0.25s steps(3, end);
+}
+
+/* cycling neon text for streak banners */
+@keyframes hype-text {
+  0%,
+  100% {
+    color: var(--brand-a);
+  }
+  33% {
+    color: var(--brand-b);
+  }
+  66% {
+    color: var(--brand-c);
+  }
+}
+.hype-text {
+  animation: hype-text 0.6s steps(3) infinite;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* safe-area padding for the pixel tab dock */
+.pb-dock {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}

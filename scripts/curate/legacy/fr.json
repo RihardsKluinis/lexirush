@@ -1,0 +1,4116 @@
+[
+ {
+  "headword": "bonjour",
+  "meaning": "hello / good day",
+  "pos": "interjection",
+  "freqRank": 1,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/bɔ̃.ʒuʁ/",
+  "example": {
+   "text": "Bonjour, comment ça va ?",
+   "translation": "Hello, how are you?",
+   "tokens": [
+    {
+     "surface": "Bonjour",
+     "gloss": "hello"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "comment",
+     "gloss": "how"
+    },
+    {
+     "surface": "ça",
+     "gloss": "it"
+    },
+    {
+     "surface": "va",
+     "gloss": "goes"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "merci",
+  "meaning": "thank you",
+  "pos": "interjection",
+  "freqRank": 2,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/mɛʁ.si/",
+  "example": {
+   "text": "Merci beaucoup, monsieur.",
+   "translation": "Thank you very much, sir.",
+   "tokens": [
+    {
+     "surface": "Merci",
+     "gloss": "thank you"
+    },
+    {
+     "surface": "beaucoup",
+     "gloss": "very much"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "monsieur",
+     "gloss": "sir"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "oui",
+  "meaning": "yes",
+  "pos": "interjection",
+  "freqRank": 3,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/wi/",
+  "example": {
+   "text": "Oui, je veux bien.",
+   "translation": "Yes, I'd love to.",
+   "tokens": [
+    {
+     "surface": "Oui",
+     "gloss": "yes"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "bien",
+     "gloss": "gladly"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "non",
+  "meaning": "no",
+  "pos": "interjection",
+  "freqRank": 4,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/nɔ̃/",
+  "example": {
+   "text": "Non merci, ça va.",
+   "translation": "No thanks, I'm fine.",
+   "tokens": [
+    {
+     "surface": "Non",
+     "gloss": "no"
+    },
+    {
+     "surface": "merci",
+     "gloss": "thanks"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "ça",
+     "gloss": "it"
+    },
+    {
+     "surface": "va",
+     "gloss": "goes (is fine)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "s'il vous plaît",
+  "meaning": "please",
+  "pos": "phrase",
+  "freqRank": 5,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/sil vu plɛ/",
+  "example": {
+   "text": "Un café, s'il vous plaît.",
+   "translation": "A coffee, please.",
+   "tokens": [
+    {
+     "surface": "Un",
+     "gloss": "a"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "s'il vous plaît",
+     "gloss": "please"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "au revoir",
+  "meaning": "goodbye",
+  "pos": "phrase",
+  "freqRank": 6,
+  "topics": [
+   "greetings"
+  ],
+  "difficulty": 1,
+  "ipa": "/o ʁə.vwaʁ/",
+  "example": {
+   "text": "Au revoir, à demain !",
+   "translation": "Goodbye, see you tomorrow!",
+   "tokens": [
+    {
+     "surface": "Au revoir",
+     "gloss": "goodbye"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "à",
+     "gloss": "until"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": "!",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "excusez-moi",
+  "meaning": "excuse me",
+  "pos": "phrase",
+  "freqRank": 7,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ɛk.sky.ze mwa/",
+  "example": {
+   "text": "Excusez-moi, vous parlez anglais ?",
+   "translation": "Excuse me, do you speak English?",
+   "tokens": [
+    {
+     "surface": "Excusez-moi",
+     "gloss": "excuse me"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "vous",
+     "gloss": "you (formal)"
+    },
+    {
+     "surface": "parlez",
+     "gloss": "speak"
+    },
+    {
+     "surface": "anglais",
+     "gloss": "English"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "pardon",
+  "meaning": "sorry",
+  "pos": "interjection",
+  "freqRank": 8,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/paʁ.dɔ̃/",
+  "example": {
+   "text": "Pardon, je ne comprends pas.",
+   "translation": "Sorry, I don't understand.",
+   "tokens": [
+    {
+     "surface": "Pardon",
+     "gloss": "sorry"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "je",
+     "gloss": "I"
+    },
+    {
+     "surface": "ne",
+     "gloss": "not (part 1)"
+    },
+    {
+     "surface": "comprends",
+     "gloss": "understand"
+    },
+    {
+     "surface": "pas",
+     "gloss": "not (part 2)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "je",
+  "meaning": "I",
+  "pos": "pronoun",
+  "freqRank": 9,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "ipa": "/ʒə/",
+  "example": {
+   "text": "Je parle un peu français.",
+   "translation": "I speak a little French.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "parle",
+     "gloss": "speak"
+    },
+    {
+     "surface": "un peu",
+     "gloss": "a little"
+    },
+    {
+     "surface": "français",
+     "gloss": "French"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "vous",
+  "meaning": "you (formal / plural)",
+  "pos": "pronoun",
+  "freqRank": 10,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/vu/",
+  "example": {
+   "text": "Vous voulez un café ?",
+   "translation": "Would you like a coffee?",
+   "tokens": [
+    {
+     "surface": "Vous",
+     "gloss": "you (formal)"
+    },
+    {
+     "surface": "voulez",
+     "gloss": "want"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "tu",
+  "meaning": "you (informal)",
+  "pos": "pronoun",
+  "freqRank": 11,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ty/",
+  "example": {
+   "text": "Tu viens avec moi ?",
+   "translation": "Are you coming with me?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you (informal)"
+    },
+    {
+     "surface": "viens",
+     "gloss": "come"
+    },
+    {
+     "surface": "avec",
+     "gloss": "with"
+    },
+    {
+     "surface": "moi",
+     "gloss": "me"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "être",
+  "meaning": "to be",
+  "pos": "verb",
+  "freqRank": 12,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/ɛtʁ/",
+  "example": {
+   "text": "Je suis très content.",
+   "translation": "I am very happy.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "suis",
+     "gloss": "am"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "content",
+     "gloss": "happy"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "avoir",
+  "meaning": "to have",
+  "pos": "verb",
+  "freqRank": 13,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/a.vwaʁ/",
+  "example": {
+   "text": "Tu as de l'argent ?",
+   "translation": "Do you have any money?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "as",
+     "gloss": "have"
+    },
+    {
+     "surface": "de l'",
+     "gloss": "some"
+    },
+    {
+     "surface": "argent",
+     "gloss": "money"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "aller",
+  "meaning": "to go",
+  "pos": "verb",
+  "freqRank": 14,
+  "topics": [
+   "daily-actions",
+   "travel"
+  ],
+  "difficulty": 1,
+  "ipa": "/a.le/",
+  "example": {
+   "text": "Je vais à la maison.",
+   "translation": "I'm going home.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "vais",
+     "gloss": "go"
+    },
+    {
+     "surface": "à",
+     "gloss": "to"
+    },
+    {
+     "surface": "la",
+     "gloss": "the"
+    },
+    {
+     "surface": "maison",
+     "gloss": "house (home)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "c'est",
+  "meaning": "it is / this is",
+  "pos": "phrase",
+  "freqRank": 15,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/sɛ/",
+  "example": {
+   "text": "C'est un bon café.",
+   "translation": "It's a good coffee.",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "bon",
+     "gloss": "good"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "je m'appelle",
+  "meaning": "my name is",
+  "pos": "phrase",
+  "freqRank": 16,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "ipa": "/ʒə ma.pɛl/",
+  "example": {
+   "text": "Bonjour, je m'appelle Marie.",
+   "translation": "Hello, my name is Marie.",
+   "tokens": [
+    {
+     "surface": "Bonjour",
+     "gloss": "hello"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "je m'appelle",
+     "gloss": "my name is"
+    },
+    {
+     "surface": "Marie",
+     "gloss": "Marie"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "ça va",
+  "meaning": "how's it going",
+  "pos": "phrase",
+  "freqRank": 17,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/sa va/",
+  "example": {
+   "text": "Ça va bien, merci.",
+   "translation": "I'm doing well, thanks.",
+   "tokens": [
+    {
+     "surface": "Ça",
+     "gloss": "it"
+    },
+    {
+     "surface": "va",
+     "gloss": "goes"
+    },
+    {
+     "surface": "bien",
+     "gloss": "well"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "merci",
+     "gloss": "thanks"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "salut",
+  "meaning": "hi (informal)",
+  "pos": "interjection",
+  "freqRank": 18,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/sa.ly/",
+  "example": {
+   "text": "Salut, tu vas bien ?",
+   "translation": "Hi, are you doing well?",
+   "tokens": [
+    {
+     "surface": "Salut",
+     "gloss": "hi"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "vas",
+     "gloss": "go (are)"
+    },
+    {
+     "surface": "bien",
+     "gloss": "well"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "bonsoir",
+  "meaning": "good evening",
+  "pos": "interjection",
+  "freqRank": 19,
+  "topics": [
+   "greetings"
+  ],
+  "difficulty": 1,
+  "ipa": "/bɔ̃.swaʁ/",
+  "example": {
+   "text": "Bonsoir, madame Martin.",
+   "translation": "Good evening, Mrs. Martin.",
+   "tokens": [
+    {
+     "surface": "Bonsoir",
+     "gloss": "good evening"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "madame",
+     "gloss": "Mrs."
+    },
+    {
+     "surface": "Martin",
+     "gloss": "Martin"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "de rien",
+  "meaning": "you're welcome",
+  "pos": "phrase",
+  "freqRank": 20,
+  "topics": [
+   "greetings",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/də ʁjɛ̃/",
+  "example": {
+   "text": "De rien, madame.",
+   "translation": "You're welcome, ma'am.",
+   "tokens": [
+    {
+     "surface": "De rien",
+     "gloss": "you're welcome"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "madame",
+     "gloss": "ma'am"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "je voudrais",
+  "meaning": "I would like",
+  "pos": "phrase",
+  "freqRank": 21,
+  "topics": [
+   "food",
+   "shopping",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ʒə vu.dʁɛ/",
+  "example": {
+   "text": "Je voudrais de l'eau, s'il vous plaît.",
+   "translation": "I would like some water, please.",
+   "tokens": [
+    {
+     "surface": "Je voudrais",
+     "gloss": "I would like"
+    },
+    {
+     "surface": "de l'",
+     "gloss": "some"
+    },
+    {
+     "surface": "eau",
+     "gloss": "water"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "s'il vous plaît",
+     "gloss": "please"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "vouloir",
+  "meaning": "to want",
+  "pos": "verb",
+  "freqRank": 22,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/vu.lwaʁ/",
+  "example": {
+   "text": "Tu veux manger maintenant ?",
+   "translation": "Do you want to eat now?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "manger",
+     "gloss": "to eat"
+    },
+    {
+     "surface": "maintenant",
+     "gloss": "now"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "pouvoir",
+  "meaning": "can / to be able to",
+  "pos": "verb",
+  "freqRank": 23,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/pu.vwaʁ/",
+  "example": {
+   "text": "Je peux venir demain.",
+   "translation": "I can come tomorrow.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "peux",
+     "gloss": "can"
+    },
+    {
+     "surface": "venir",
+     "gloss": "come"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "faire",
+  "meaning": "to do / to make",
+  "pos": "verb",
+  "freqRank": 24,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/fɛʁ/",
+  "example": {
+   "text": "Je fais du café.",
+   "translation": "I'm making some coffee.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "fais",
+     "gloss": "make"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "parler",
+  "meaning": "to speak",
+  "pos": "verb",
+  "freqRank": 25,
+  "topics": [
+   "conversation",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/paʁ.le/",
+  "example": {
+   "text": "Vous parlez très bien français.",
+   "translation": "You speak French very well.",
+   "tokens": [
+    {
+     "surface": "Vous",
+     "gloss": "you"
+    },
+    {
+     "surface": "parlez",
+     "gloss": "speak"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "bien",
+     "gloss": "well"
+    },
+    {
+     "surface": "français",
+     "gloss": "French"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "manger",
+  "meaning": "to eat",
+  "pos": "verb",
+  "freqRank": 26,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/mɑ̃.ʒe/",
+  "example": {
+   "text": "On mange à la maison ?",
+   "translation": "Shall we eat at home?",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "mange",
+     "gloss": "eat"
+    },
+    {
+     "surface": "à",
+     "gloss": "at"
+    },
+    {
+     "surface": "la",
+     "gloss": "the"
+    },
+    {
+     "surface": "maison",
+     "gloss": "house (home)"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "boire",
+  "meaning": "to drink",
+  "pos": "verb",
+  "freqRank": 27,
+  "topics": [
+   "food",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/bwaʁ/",
+  "example": {
+   "text": "Tu bois un café avec moi ?",
+   "translation": "Will you have a coffee with me?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "bois",
+     "gloss": "drink"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": "avec",
+     "gloss": "with"
+    },
+    {
+     "surface": "moi",
+     "gloss": "me"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "l'eau",
+  "meaning": "water",
+  "pos": "noun",
+  "freqRank": 28,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "ipa": "/lo/",
+  "example": {
+   "text": "L'eau est très froide.",
+   "translation": "The water is very cold.",
+   "tokens": [
+    {
+     "surface": "L'",
+     "gloss": "the"
+    },
+    {
+     "surface": "eau",
+     "gloss": "water"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "froide",
+     "gloss": "cold (feminine)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "le café",
+  "meaning": "coffee",
+  "pos": "noun",
+  "freqRank": 29,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "ipa": "/lə ka.fe/",
+  "example": {
+   "text": "Le café est chaud.",
+   "translation": "The coffee is hot.",
+   "tokens": [
+    {
+     "surface": "Le",
+     "gloss": "the"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "chaud",
+     "gloss": "hot"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "le pain",
+  "meaning": "bread",
+  "pos": "noun",
+  "freqRank": 30,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "ipa": "/lə pɛ̃/",
+  "example": {
+   "text": "J'achète du pain pour demain.",
+   "translation": "I'm buying bread for tomorrow.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "achète",
+     "gloss": "buy"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "pour",
+     "gloss": "for"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "il",
+  "meaning": "he",
+  "pos": "pronoun",
+  "freqRank": 31,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "ipa": "/il/",
+  "example": {
+   "text": "Il travaille à Paris.",
+   "translation": "He works in Paris.",
+   "tokens": [
+    {
+     "surface": "Il",
+     "gloss": "he"
+    },
+    {
+     "surface": "travaille",
+     "gloss": "works"
+    },
+    {
+     "surface": "à",
+     "gloss": "in"
+    },
+    {
+     "surface": "Paris",
+     "gloss": "Paris"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "elle",
+  "meaning": "she",
+  "pos": "pronoun",
+  "freqRank": 32,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "ipa": "/ɛl/",
+  "example": {
+   "text": "Elle habite avec sa mère.",
+   "translation": "She lives with her mother.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "habite",
+     "gloss": "lives"
+    },
+    {
+     "surface": "avec",
+     "gloss": "with"
+    },
+    {
+     "surface": "sa",
+     "gloss": "her"
+    },
+    {
+     "surface": "mère",
+     "gloss": "mother"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "nous",
+  "meaning": "we",
+  "pos": "pronoun",
+  "freqRank": 33,
+  "topics": [
+   "introductions"
+  ],
+  "difficulty": 1,
+  "ipa": "/nu/",
+  "example": {
+   "text": "Nous allons à l'école.",
+   "translation": "We are going to school.",
+   "tokens": [
+    {
+     "surface": "Nous",
+     "gloss": "we"
+    },
+    {
+     "surface": "allons",
+     "gloss": "go"
+    },
+    {
+     "surface": "à",
+     "gloss": "to"
+    },
+    {
+     "surface": "l'",
+     "gloss": "the"
+    },
+    {
+     "surface": "école",
+     "gloss": "school"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "on",
+  "meaning": "we (casual)",
+  "pos": "pronoun",
+  "freqRank": 34,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ɔ̃/",
+  "example": {
+   "text": "On va au café ?",
+   "translation": "Shall we go to the café?",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "va",
+     "gloss": "go"
+    },
+    {
+     "surface": "au",
+     "gloss": "to the"
+    },
+    {
+     "surface": "café",
+     "gloss": "café"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "moi",
+  "meaning": "me",
+  "pos": "pronoun",
+  "freqRank": 35,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/mwa/",
+  "example": {
+   "text": "Moi, je veux du pain.",
+   "translation": "Me, I want some bread.",
+   "tokens": [
+    {
+     "surface": "Moi",
+     "gloss": "me (as for me)"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "ça",
+  "meaning": "that / it",
+  "pos": "pronoun",
+  "freqRank": 36,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/sa/",
+  "example": {
+   "text": "Ça coûte combien ?",
+   "translation": "How much does that cost?",
+   "tokens": [
+    {
+     "surface": "Ça",
+     "gloss": "that"
+    },
+    {
+     "surface": "coûte",
+     "gloss": "costs"
+    },
+    {
+     "surface": "combien",
+     "gloss": "how much"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "et",
+  "meaning": "and",
+  "pos": "conjunction",
+  "freqRank": 37,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/e/",
+  "example": {
+   "text": "Je veux du pain et du café.",
+   "translation": "I want some bread and some coffee.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "et",
+     "gloss": "and"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "mais",
+  "meaning": "but",
+  "pos": "conjunction",
+  "freqRank": 38,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/mɛ/",
+  "example": {
+   "text": "Je veux venir, mais je travaille.",
+   "translation": "I want to come, but I'm working.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "venir",
+     "gloss": "to come"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "mais",
+     "gloss": "but"
+    },
+    {
+     "surface": "je",
+     "gloss": "I"
+    },
+    {
+     "surface": "travaille",
+     "gloss": "work"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "ou",
+  "meaning": "or",
+  "pos": "conjunction",
+  "freqRank": 39,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/u/",
+  "example": {
+   "text": "Tu veux du café ou du thé ?",
+   "translation": "Do you want coffee or tea?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": "ou",
+     "gloss": "or"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "thé",
+     "gloss": "tea"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "parce que",
+  "meaning": "because",
+  "pos": "conjunction",
+  "freqRank": 40,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/paʁs.kə/",
+  "example": {
+   "text": "Je mange parce que j'ai faim.",
+   "translation": "I'm eating because I'm hungry.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "mange",
+     "gloss": "eat"
+    },
+    {
+     "surface": "parce que",
+     "gloss": "because"
+    },
+    {
+     "surface": "j'",
+     "gloss": "I"
+    },
+    {
+     "surface": "ai",
+     "gloss": "have"
+    },
+    {
+     "surface": "faim",
+     "gloss": "hunger"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "où",
+  "meaning": "where",
+  "pos": "adverb",
+  "freqRank": 41,
+  "topics": [
+   "travel",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/u/",
+  "example": {
+   "text": "Tu habites où ?",
+   "translation": "Where do you live?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "habites",
+     "gloss": "live"
+    },
+    {
+     "surface": "où",
+     "gloss": "where"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "quand",
+  "meaning": "when",
+  "pos": "adverb",
+  "freqRank": 42,
+  "topics": [
+   "time",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/kɑ̃/",
+  "example": {
+   "text": "Tu viens quand ?",
+   "translation": "When are you coming?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "viens",
+     "gloss": "come"
+    },
+    {
+     "surface": "quand",
+     "gloss": "when"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "comment",
+  "meaning": "how",
+  "pos": "adverb",
+  "freqRank": 43,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/kɔ.mɑ̃/",
+  "example": {
+   "text": "Comment tu t'appelles ?",
+   "translation": "What's your name?",
+   "tokens": [
+    {
+     "surface": "Comment",
+     "gloss": "how"
+    },
+    {
+     "surface": "tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "t'appelles",
+     "gloss": "call yourself"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "pourquoi",
+  "meaning": "why",
+  "pos": "adverb",
+  "freqRank": 44,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/puʁ.kwa/",
+  "example": {
+   "text": "Pourquoi tu ne viens pas ?",
+   "translation": "Why aren't you coming?",
+   "tokens": [
+    {
+     "surface": "Pourquoi",
+     "gloss": "why"
+    },
+    {
+     "surface": "tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "ne",
+     "gloss": "not (part 1)"
+    },
+    {
+     "surface": "viens",
+     "gloss": "come"
+    },
+    {
+     "surface": "pas",
+     "gloss": "not (part 2)"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "qui",
+  "meaning": "who",
+  "pos": "pronoun",
+  "freqRank": 45,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ki/",
+  "example": {
+   "text": "Qui est ce monsieur ?",
+   "translation": "Who is that gentleman?",
+   "tokens": [
+    {
+     "surface": "Qui",
+     "gloss": "who"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "ce",
+     "gloss": "that"
+    },
+    {
+     "surface": "monsieur",
+     "gloss": "gentleman"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "quoi",
+  "meaning": "what",
+  "pos": "pronoun",
+  "freqRank": 46,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/kwa/",
+  "example": {
+   "text": "C'est quoi, ça ?",
+   "translation": "What is that?",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "quoi",
+     "gloss": "what"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "ça",
+     "gloss": "that"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "combien",
+  "meaning": "how much",
+  "pos": "adverb",
+  "freqRank": 47,
+  "topics": [
+   "shopping",
+   "numbers",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/kɔ̃.bjɛ̃/",
+  "example": {
+   "text": "C'est combien, le pain ?",
+   "translation": "How much is the bread?",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "combien",
+     "gloss": "how much"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "le",
+     "gloss": "the"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "bien",
+  "meaning": "well",
+  "pos": "adverb",
+  "freqRank": 48,
+  "topics": [
+   "conversation",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/bjɛ̃/",
+  "example": {
+   "text": "Je comprends bien maintenant.",
+   "translation": "I understand well now.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "comprends",
+     "gloss": "understand"
+    },
+    {
+     "surface": "bien",
+     "gloss": "well"
+    },
+    {
+     "surface": "maintenant",
+     "gloss": "now"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "très",
+  "meaning": "very",
+  "pos": "adverb",
+  "freqRank": 49,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/tʁɛ/",
+  "example": {
+   "text": "Elle est très fatiguée.",
+   "translation": "She is very tired.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "fatiguée",
+     "gloss": "tired (feminine)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "beaucoup",
+  "meaning": "a lot",
+  "pos": "adverb",
+  "freqRank": 50,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/bo.ku/",
+  "example": {
+   "text": "J'aime beaucoup ce café.",
+   "translation": "I really like this café.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "aime",
+     "gloss": "like"
+    },
+    {
+     "surface": "beaucoup",
+     "gloss": "a lot"
+    },
+    {
+     "surface": "ce",
+     "gloss": "this"
+    },
+    {
+     "surface": "café",
+     "gloss": "café"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "aujourd'hui",
+  "meaning": "today",
+  "pos": "adverb",
+  "freqRank": 51,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "ipa": "/o.ʒuʁ.dɥi/",
+  "example": {
+   "text": "Je travaille aujourd'hui.",
+   "translation": "I'm working today.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "travaille",
+     "gloss": "work"
+    },
+    {
+     "surface": "aujourd'hui",
+     "gloss": "today"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "demain",
+  "meaning": "tomorrow",
+  "pos": "adverb",
+  "freqRank": 52,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "ipa": "/də.mɛ̃/",
+  "example": {
+   "text": "On va à l'école demain.",
+   "translation": "We're going to school tomorrow.",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "va",
+     "gloss": "go"
+    },
+    {
+     "surface": "à",
+     "gloss": "to"
+    },
+    {
+     "surface": "l'",
+     "gloss": "the"
+    },
+    {
+     "surface": "école",
+     "gloss": "school"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "maintenant",
+  "meaning": "now",
+  "pos": "adverb",
+  "freqRank": 53,
+  "topics": [
+   "time"
+  ],
+  "difficulty": 1,
+  "ipa": "/mɛ̃t.nɑ̃/",
+  "example": {
+   "text": "Je veux manger maintenant.",
+   "translation": "I want to eat now.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "manger",
+     "gloss": "to eat"
+    },
+    {
+     "surface": "maintenant",
+     "gloss": "now"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "ici",
+  "meaning": "here",
+  "pos": "adverb",
+  "freqRank": 54,
+  "topics": [
+   "travel",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/i.si/",
+  "example": {
+   "text": "Les toilettes sont ici.",
+   "translation": "The restroom is here.",
+   "tokens": [
+    {
+     "surface": "Les",
+     "gloss": "the"
+    },
+    {
+     "surface": "toilettes",
+     "gloss": "toilets"
+    },
+    {
+     "surface": "sont",
+     "gloss": "are"
+    },
+    {
+     "surface": "ici",
+     "gloss": "here"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "aussi",
+  "meaning": "also / too",
+  "pos": "adverb",
+  "freqRank": 55,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/o.si/",
+  "example": {
+   "text": "Moi aussi, je suis fatigué.",
+   "translation": "Me too, I'm tired.",
+   "tokens": [
+    {
+     "surface": "Moi",
+     "gloss": "me"
+    },
+    {
+     "surface": "aussi",
+     "gloss": "too"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "je",
+     "gloss": "I"
+    },
+    {
+     "surface": "suis",
+     "gloss": "am"
+    },
+    {
+     "surface": "fatigué",
+     "gloss": "tired"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "un peu",
+  "meaning": "a little",
+  "pos": "adverb",
+  "freqRank": 56,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/œ̃ pø/",
+  "example": {
+   "text": "Tu veux un peu de pain ?",
+   "translation": "Do you want a little bread?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "un peu de",
+     "gloss": "a little bit of"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "bon",
+  "meaning": "good",
+  "pos": "adjective",
+  "freqRank": 57,
+  "topics": [
+   "food",
+   "emotions"
+  ],
+  "difficulty": 1,
+  "ipa": "/bɔ̃/",
+  "example": {
+   "text": "Ce pain est très bon.",
+   "translation": "This bread is very good.",
+   "tokens": [
+    {
+     "surface": "Ce",
+     "gloss": "this"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "bon",
+     "gloss": "good"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "grand",
+  "meaning": "big / tall",
+  "pos": "adjective",
+  "freqRank": 58,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "ipa": "/ɡʁɑ̃/",
+  "example": {
+   "text": "Mon père est très grand.",
+   "translation": "My father is very tall.",
+   "tokens": [
+    {
+     "surface": "Mon",
+     "gloss": "my"
+    },
+    {
+     "surface": "père",
+     "gloss": "father"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "grand",
+     "gloss": "tall"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "petit",
+  "meaning": "small",
+  "pos": "adjective",
+  "freqRank": 59,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "ipa": "/pə.ti/",
+  "example": {
+   "text": "C'est un petit café.",
+   "translation": "It's a small café.",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "petit",
+     "gloss": "small"
+    },
+    {
+     "surface": "café",
+     "gloss": "café"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "chaud",
+  "meaning": "hot / warm",
+  "pos": "adjective",
+  "freqRank": 60,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "ipa": "/ʃo/",
+  "example": {
+   "text": "Attention, c'est chaud !",
+   "translation": "Careful, it's hot!",
+   "tokens": [
+    {
+     "surface": "Attention",
+     "gloss": "careful"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "c'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "chaud",
+     "gloss": "hot"
+    },
+    {
+     "surface": "!",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "froid",
+  "meaning": "cold",
+  "pos": "adjective",
+  "freqRank": 61,
+  "topics": [
+   "food"
+  ],
+  "difficulty": 1,
+  "ipa": "/fʁwa/",
+  "example": {
+   "text": "Il fait froid aujourd'hui.",
+   "translation": "It's cold today.",
+   "tokens": [
+    {
+     "surface": "Il",
+     "gloss": "it"
+    },
+    {
+     "surface": "fait",
+     "gloss": "makes (is)"
+    },
+    {
+     "surface": "froid",
+     "gloss": "cold"
+    },
+    {
+     "surface": "aujourd'hui",
+     "gloss": "today"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "fatigué",
+  "meaning": "tired",
+  "pos": "adjective",
+  "freqRank": 62,
+  "topics": [
+   "health",
+   "emotions"
+  ],
+  "difficulty": 1,
+  "ipa": "/fa.ti.ɡe/",
+  "example": {
+   "text": "Je suis fatigué ce soir.",
+   "translation": "I'm tired this evening.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "suis",
+     "gloss": "am"
+    },
+    {
+     "surface": "fatigué",
+     "gloss": "tired"
+    },
+    {
+     "surface": "ce",
+     "gloss": "this"
+    },
+    {
+     "surface": "soir",
+     "gloss": "evening"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "content",
+  "meaning": "happy / glad",
+  "pos": "adjective",
+  "freqRank": 63,
+  "topics": [
+   "emotions"
+  ],
+  "difficulty": 1,
+  "ipa": "/kɔ̃.tɑ̃/",
+  "example": {
+   "text": "Elle est très contente.",
+   "translation": "She is very happy.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "très",
+     "gloss": "very"
+    },
+    {
+     "surface": "contente",
+     "gloss": "happy (feminine)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "cher",
+  "meaning": "expensive",
+  "pos": "adjective",
+  "freqRank": 64,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "ipa": "/ʃɛʁ/",
+  "example": {
+   "text": "C'est trop cher pour moi.",
+   "translation": "It's too expensive for me.",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "trop",
+     "gloss": "too"
+    },
+    {
+     "surface": "cher",
+     "gloss": "expensive"
+    },
+    {
+     "surface": "pour",
+     "gloss": "for"
+    },
+    {
+     "surface": "moi",
+     "gloss": "me"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "malade",
+  "meaning": "sick",
+  "pos": "adjective",
+  "freqRank": 65,
+  "topics": [
+   "health"
+  ],
+  "difficulty": 1,
+  "ipa": "/ma.lad/",
+  "example": {
+   "text": "Mon enfant est malade.",
+   "translation": "My child is sick.",
+   "tokens": [
+    {
+     "surface": "Mon",
+     "gloss": "my"
+    },
+    {
+     "surface": "enfant",
+     "gloss": "child"
+    },
+    {
+     "surface": "est",
+     "gloss": "is"
+    },
+    {
+     "surface": "malade",
+     "gloss": "sick"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "aimer",
+  "meaning": "to love / to like",
+  "pos": "verb",
+  "freqRank": 66,
+  "topics": [
+   "emotions",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/e.me/",
+  "example": {
+   "text": "J'aime ma famille.",
+   "translation": "I love my family.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "aime",
+     "gloss": "love"
+    },
+    {
+     "surface": "ma",
+     "gloss": "my"
+    },
+    {
+     "surface": "famille",
+     "gloss": "family"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "venir",
+  "meaning": "to come",
+  "pos": "verb",
+  "freqRank": 67,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/və.niʁ/",
+  "example": {
+   "text": "Elle vient demain avec nous.",
+   "translation": "She's coming tomorrow with us.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "vient",
+     "gloss": "comes"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": "avec",
+     "gloss": "with"
+    },
+    {
+     "surface": "nous",
+     "gloss": "us"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "voir",
+  "meaning": "to see",
+  "pos": "verb",
+  "freqRank": 68,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/vwaʁ/",
+  "example": {
+   "text": "Je veux voir ma mère.",
+   "translation": "I want to see my mother.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "veux",
+     "gloss": "want"
+    },
+    {
+     "surface": "voir",
+     "gloss": "to see"
+    },
+    {
+     "surface": "ma",
+     "gloss": "my"
+    },
+    {
+     "surface": "mère",
+     "gloss": "mother"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "prendre",
+  "meaning": "to take",
+  "pos": "verb",
+  "freqRank": 69,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/pʁɑ̃dʁ/",
+  "example": {
+   "text": "On prend le train demain.",
+   "translation": "We're taking the train tomorrow.",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "prend",
+     "gloss": "take"
+    },
+    {
+     "surface": "le",
+     "gloss": "the"
+    },
+    {
+     "surface": "train",
+     "gloss": "train"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "savoir",
+  "meaning": "to know (a fact)",
+  "pos": "verb",
+  "freqRank": 70,
+  "topics": [
+   "school",
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/sa.vwaʁ/",
+  "example": {
+   "text": "Je ne sais pas.",
+   "translation": "I don't know.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "ne",
+     "gloss": "not (part 1)"
+    },
+    {
+     "surface": "sais",
+     "gloss": "know"
+    },
+    {
+     "surface": "pas",
+     "gloss": "not (part 2)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "comprendre",
+  "meaning": "to understand",
+  "pos": "verb",
+  "freqRank": 71,
+  "topics": [
+   "school",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/kɔ̃.pʁɑ̃dʁ/",
+  "example": {
+   "text": "Vous comprenez le français ?",
+   "translation": "Do you understand French?",
+   "tokens": [
+    {
+     "surface": "Vous",
+     "gloss": "you"
+    },
+    {
+     "surface": "comprenez",
+     "gloss": "understand"
+    },
+    {
+     "surface": "le",
+     "gloss": "the"
+    },
+    {
+     "surface": "français",
+     "gloss": "French"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "donner",
+  "meaning": "to give",
+  "pos": "verb",
+  "freqRank": 72,
+  "topics": [
+   "daily-actions"
+  ],
+  "difficulty": 1,
+  "ipa": "/dɔ.ne/",
+  "example": {
+   "text": "Elle donne de l'eau à son enfant.",
+   "translation": "She gives water to her child.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "donne",
+     "gloss": "gives"
+    },
+    {
+     "surface": "de l'",
+     "gloss": "some"
+    },
+    {
+     "surface": "eau",
+     "gloss": "water"
+    },
+    {
+     "surface": "à",
+     "gloss": "to"
+    },
+    {
+     "surface": "son",
+     "gloss": "her"
+    },
+    {
+     "surface": "enfant",
+     "gloss": "child"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "acheter",
+  "meaning": "to buy",
+  "pos": "verb",
+  "freqRank": 73,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "ipa": "/aʃ.te/",
+  "example": {
+   "text": "On achète du pain demain.",
+   "translation": "We'll buy bread tomorrow.",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "achète",
+     "gloss": "buy"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "habiter",
+  "meaning": "to live (somewhere)",
+  "pos": "verb",
+  "freqRank": 74,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "ipa": "/a.bi.te/",
+  "example": {
+   "text": "J'habite dans une petite maison.",
+   "translation": "I live in a small house.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "habite",
+     "gloss": "live"
+    },
+    {
+     "surface": "dans",
+     "gloss": "in"
+    },
+    {
+     "surface": "une",
+     "gloss": "a"
+    },
+    {
+     "surface": "petite",
+     "gloss": "small (feminine)"
+    },
+    {
+     "surface": "maison",
+     "gloss": "house"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "travailler",
+  "meaning": "to work",
+  "pos": "verb",
+  "freqRank": 75,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "ipa": "/tʁa.va.je/",
+  "example": {
+   "text": "Elle travaille beaucoup aujourd'hui.",
+   "translation": "She's working a lot today.",
+   "tokens": [
+    {
+     "surface": "Elle",
+     "gloss": "she"
+    },
+    {
+     "surface": "travaille",
+     "gloss": "works"
+    },
+    {
+     "surface": "beaucoup",
+     "gloss": "a lot"
+    },
+    {
+     "surface": "aujourd'hui",
+     "gloss": "today"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "la maison",
+  "meaning": "house / home",
+  "pos": "noun",
+  "freqRank": 76,
+  "topics": [
+   "home"
+  ],
+  "difficulty": 1,
+  "ipa": "/la mɛ.zɔ̃/",
+  "example": {
+   "text": "Je suis à la maison.",
+   "translation": "I'm at home.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "suis",
+     "gloss": "am"
+    },
+    {
+     "surface": "à",
+     "gloss": "at"
+    },
+    {
+     "surface": "la",
+     "gloss": "the"
+    },
+    {
+     "surface": "maison",
+     "gloss": "house (home)"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "l'ami",
+  "meaning": "friend",
+  "pos": "noun",
+  "freqRank": 77,
+  "topics": [
+   "family",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/la.mi/",
+  "example": {
+   "text": "C'est mon ami Paul.",
+   "translation": "This is my friend Paul.",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "this is"
+    },
+    {
+     "surface": "mon",
+     "gloss": "my"
+    },
+    {
+     "surface": "ami",
+     "gloss": "friend"
+    },
+    {
+     "surface": "Paul",
+     "gloss": "Paul"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "la famille",
+  "meaning": "family",
+  "pos": "noun",
+  "freqRank": 78,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "ipa": "/la fa.mij/",
+  "example": {
+   "text": "Ma famille habite ici.",
+   "translation": "My family lives here.",
+   "tokens": [
+    {
+     "surface": "Ma",
+     "gloss": "my"
+    },
+    {
+     "surface": "famille",
+     "gloss": "family"
+    },
+    {
+     "surface": "habite",
+     "gloss": "lives"
+    },
+    {
+     "surface": "ici",
+     "gloss": "here"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "la mère",
+  "meaning": "mother",
+  "pos": "noun",
+  "freqRank": 79,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "ipa": "/la mɛʁ/",
+  "example": {
+   "text": "Sa mère travaille à l'école.",
+   "translation": "His mother works at the school.",
+   "tokens": [
+    {
+     "surface": "Sa",
+     "gloss": "his (or her)"
+    },
+    {
+     "surface": "mère",
+     "gloss": "mother"
+    },
+    {
+     "surface": "travaille",
+     "gloss": "works"
+    },
+    {
+     "surface": "à",
+     "gloss": "at"
+    },
+    {
+     "surface": "l'",
+     "gloss": "the"
+    },
+    {
+     "surface": "école",
+     "gloss": "school"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "le père",
+  "meaning": "father",
+  "pos": "noun",
+  "freqRank": 80,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "ipa": "/lə pɛʁ/",
+  "example": {
+   "text": "Mon père boit un café.",
+   "translation": "My father is drinking a coffee.",
+   "tokens": [
+    {
+     "surface": "Mon",
+     "gloss": "my"
+    },
+    {
+     "surface": "père",
+     "gloss": "father"
+    },
+    {
+     "surface": "boit",
+     "gloss": "drinks"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "l'enfant",
+  "meaning": "child",
+  "pos": "noun",
+  "freqRank": 81,
+  "topics": [
+   "family"
+  ],
+  "difficulty": 1,
+  "ipa": "/lɑ̃.fɑ̃/",
+  "example": {
+   "text": "L'enfant mange du pain.",
+   "translation": "The child is eating bread.",
+   "tokens": [
+    {
+     "surface": "L'",
+     "gloss": "the"
+    },
+    {
+     "surface": "enfant",
+     "gloss": "child"
+    },
+    {
+     "surface": "mange",
+     "gloss": "eats"
+    },
+    {
+     "surface": "du",
+     "gloss": "some"
+    },
+    {
+     "surface": "pain",
+     "gloss": "bread"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "monsieur",
+  "meaning": "sir / Mr.",
+  "pos": "noun",
+  "freqRank": 82,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/mə.sjø/",
+  "example": {
+   "text": "Bonjour monsieur, vous allez bien ?",
+   "translation": "Hello sir, are you well?",
+   "tokens": [
+    {
+     "surface": "Bonjour",
+     "gloss": "hello"
+    },
+    {
+     "surface": "monsieur",
+     "gloss": "sir"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "vous",
+     "gloss": "you (formal)"
+    },
+    {
+     "surface": "allez",
+     "gloss": "go (are)"
+    },
+    {
+     "surface": "bien",
+     "gloss": "well"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "madame",
+  "meaning": "ma'am / Mrs.",
+  "pos": "noun",
+  "freqRank": 83,
+  "topics": [
+   "introductions",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/ma.dam/",
+  "example": {
+   "text": "Merci beaucoup, madame.",
+   "translation": "Thank you very much, ma'am.",
+   "tokens": [
+    {
+     "surface": "Merci",
+     "gloss": "thank you"
+    },
+    {
+     "surface": "beaucoup",
+     "gloss": "very much"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "madame",
+     "gloss": "ma'am"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "le travail",
+  "meaning": "work / job",
+  "pos": "noun",
+  "freqRank": 84,
+  "topics": [
+   "work"
+  ],
+  "difficulty": 1,
+  "ipa": "/lə tʁa.vaj/",
+  "example": {
+   "text": "J'aime mon travail.",
+   "translation": "I like my job.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "aime",
+     "gloss": "like"
+    },
+    {
+     "surface": "mon",
+     "gloss": "my"
+    },
+    {
+     "surface": "travail",
+     "gloss": "job"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "l'école",
+  "meaning": "school",
+  "pos": "noun",
+  "freqRank": 85,
+  "topics": [
+   "school"
+  ],
+  "difficulty": 1,
+  "ipa": "/le.kɔl/",
+  "example": {
+   "text": "Les enfants sont à l'école.",
+   "translation": "The children are at school.",
+   "tokens": [
+    {
+     "surface": "Les",
+     "gloss": "the"
+    },
+    {
+     "surface": "enfants",
+     "gloss": "children"
+    },
+    {
+     "surface": "sont",
+     "gloss": "are"
+    },
+    {
+     "surface": "à",
+     "gloss": "at"
+    },
+    {
+     "surface": "l'",
+     "gloss": "the"
+    },
+    {
+     "surface": "école",
+     "gloss": "school"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "l'argent",
+  "meaning": "money",
+  "pos": "noun",
+  "freqRank": 86,
+  "topics": [
+   "shopping"
+  ],
+  "difficulty": 1,
+  "ipa": "/laʁ.ʒɑ̃/",
+  "example": {
+   "text": "Je n'ai pas d'argent.",
+   "translation": "I don't have any money.",
+   "tokens": [
+    {
+     "surface": "Je",
+     "gloss": "I"
+    },
+    {
+     "surface": "n'",
+     "gloss": "not (part 1)"
+    },
+    {
+     "surface": "ai",
+     "gloss": "have"
+    },
+    {
+     "surface": "pas",
+     "gloss": "not (part 2)"
+    },
+    {
+     "surface": "d'",
+     "gloss": "any"
+    },
+    {
+     "surface": "argent",
+     "gloss": "money"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "le train",
+  "meaning": "train",
+  "pos": "noun",
+  "freqRank": 87,
+  "topics": [
+   "travel"
+  ],
+  "difficulty": 1,
+  "ipa": "/lə tʁɛ̃/",
+  "example": {
+   "text": "Le train arrive maintenant.",
+   "translation": "The train is arriving now.",
+   "tokens": [
+    {
+     "surface": "Le",
+     "gloss": "the"
+    },
+    {
+     "surface": "train",
+     "gloss": "train"
+    },
+    {
+     "surface": "arrive",
+     "gloss": "arrives"
+    },
+    {
+     "surface": "maintenant",
+     "gloss": "now"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "les toilettes",
+  "meaning": "toilet / restroom",
+  "pos": "noun",
+  "freqRank": 88,
+  "topics": [
+   "travel",
+   "home"
+  ],
+  "difficulty": 1,
+  "ipa": "/le twa.lɛt/",
+  "example": {
+   "text": "Où sont les toilettes ?",
+   "translation": "Where is the restroom?",
+   "tokens": [
+    {
+     "surface": "Où",
+     "gloss": "where"
+    },
+    {
+     "surface": "sont",
+     "gloss": "are"
+    },
+    {
+     "surface": "les",
+     "gloss": "the"
+    },
+    {
+     "surface": "toilettes",
+     "gloss": "toilets"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "avec",
+  "meaning": "with",
+  "pos": "preposition",
+  "freqRank": 89,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/a.vɛk/",
+  "example": {
+   "text": "Tu manges avec nous ?",
+   "translation": "Are you eating with us?",
+   "tokens": [
+    {
+     "surface": "Tu",
+     "gloss": "you"
+    },
+    {
+     "surface": "manges",
+     "gloss": "eat"
+    },
+    {
+     "surface": "avec",
+     "gloss": "with"
+    },
+    {
+     "surface": "nous",
+     "gloss": "us"
+    },
+    {
+     "surface": "?",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "pour",
+  "meaning": "for",
+  "pos": "preposition",
+  "freqRank": 90,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/puʁ/",
+  "example": {
+   "text": "C'est pour vous, madame.",
+   "translation": "It's for you, ma'am.",
+   "tokens": [
+    {
+     "surface": "C'est",
+     "gloss": "it is"
+    },
+    {
+     "surface": "pour",
+     "gloss": "for"
+    },
+    {
+     "surface": "vous",
+     "gloss": "you"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "madame",
+     "gloss": "ma'am"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "dans",
+  "meaning": "in / inside",
+  "pos": "preposition",
+  "freqRank": 91,
+  "topics": [
+   "home",
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/dɑ̃/",
+  "example": {
+   "text": "On mange dans le train.",
+   "translation": "We're eating on the train.",
+   "tokens": [
+    {
+     "surface": "On",
+     "gloss": "we"
+    },
+    {
+     "surface": "mange",
+     "gloss": "eat"
+    },
+    {
+     "surface": "dans",
+     "gloss": "in"
+    },
+    {
+     "surface": "le",
+     "gloss": "the"
+    },
+    {
+     "surface": "train",
+     "gloss": "train"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "il y a",
+  "meaning": "there is / there are",
+  "pos": "phrase",
+  "freqRank": 92,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/i.lja/",
+  "example": {
+   "text": "Il y a un train à cinq heures.",
+   "translation": "There is a train at five o'clock.",
+   "tokens": [
+    {
+     "surface": "Il y a",
+     "gloss": "there is"
+    },
+    {
+     "surface": "un",
+     "gloss": "a"
+    },
+    {
+     "surface": "train",
+     "gloss": "train"
+    },
+    {
+     "surface": "à",
+     "gloss": "at"
+    },
+    {
+     "surface": "cinq",
+     "gloss": "five"
+    },
+    {
+     "surface": "heures",
+     "gloss": "o'clock"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "d'accord",
+  "meaning": "okay / agreed",
+  "pos": "phrase",
+  "freqRank": 93,
+  "topics": [
+   "conversation"
+  ],
+  "difficulty": 1,
+  "ipa": "/da.kɔʁ/",
+  "example": {
+   "text": "D'accord, à demain !",
+   "translation": "Okay, see you tomorrow!",
+   "tokens": [
+    {
+     "surface": "D'accord",
+     "gloss": "okay"
+    },
+    {
+     "surface": ",",
+     "gloss": ""
+    },
+    {
+     "surface": "à",
+     "gloss": "until"
+    },
+    {
+     "surface": "demain",
+     "gloss": "tomorrow"
+    },
+    {
+     "surface": "!",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "un",
+  "meaning": "one",
+  "pos": "number",
+  "freqRank": 94,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "ipa": "/œ̃/",
+  "example": {
+   "text": "J'ai un frère et une sœur.",
+   "translation": "I have one brother and one sister.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "ai",
+     "gloss": "have"
+    },
+    {
+     "surface": "un",
+     "gloss": "one"
+    },
+    {
+     "surface": "frère",
+     "gloss": "brother"
+    },
+    {
+     "surface": "et",
+     "gloss": "and"
+    },
+    {
+     "surface": "une",
+     "gloss": "one (feminine)"
+    },
+    {
+     "surface": "sœur",
+     "gloss": "sister"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "deux",
+  "meaning": "two",
+  "pos": "number",
+  "freqRank": 95,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "ipa": "/dø/",
+  "example": {
+   "text": "Nous avons deux enfants.",
+   "translation": "We have two children.",
+   "tokens": [
+    {
+     "surface": "Nous",
+     "gloss": "we"
+    },
+    {
+     "surface": "avons",
+     "gloss": "have"
+    },
+    {
+     "surface": "deux",
+     "gloss": "two"
+    },
+    {
+     "surface": "enfants",
+     "gloss": "children"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "trois",
+  "meaning": "three",
+  "pos": "number",
+  "freqRank": 96,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "ipa": "/tʁwa/",
+  "example": {
+   "text": "Le café coûte trois euros.",
+   "translation": "The coffee costs three euros.",
+   "tokens": [
+    {
+     "surface": "Le",
+     "gloss": "the"
+    },
+    {
+     "surface": "café",
+     "gloss": "coffee"
+    },
+    {
+     "surface": "coûte",
+     "gloss": "costs"
+    },
+    {
+     "surface": "trois",
+     "gloss": "three"
+    },
+    {
+     "surface": "euros",
+     "gloss": "euros"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "quatre",
+  "meaning": "four",
+  "pos": "number",
+  "freqRank": 97,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "ipa": "/katʁ/",
+  "example": {
+   "text": "Il y a quatre trains aujourd'hui.",
+   "translation": "There are four trains today.",
+   "tokens": [
+    {
+     "surface": "Il y a",
+     "gloss": "there are"
+    },
+    {
+     "surface": "quatre",
+     "gloss": "four"
+    },
+    {
+     "surface": "trains",
+     "gloss": "trains"
+    },
+    {
+     "surface": "aujourd'hui",
+     "gloss": "today"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ },
+ {
+  "headword": "cinq",
+  "meaning": "five",
+  "pos": "number",
+  "freqRank": 98,
+  "topics": [
+   "numbers"
+  ],
+  "difficulty": 1,
+  "ipa": "/sɛ̃k/",
+  "example": {
+   "text": "J'ai cinq euros.",
+   "translation": "I have five euros.",
+   "tokens": [
+    {
+     "surface": "J'",
+     "gloss": "I"
+    },
+    {
+     "surface": "ai",
+     "gloss": "have"
+    },
+    {
+     "surface": "cinq",
+     "gloss": "five"
+    },
+    {
+     "surface": "euros",
+     "gloss": "euros"
+    },
+    {
+     "surface": ".",
+     "gloss": ""
+    }
+   ]
+  },
+  "source": "Curated; frequency informed by OpenSubtitles (hermitdave/FrequencyWords); definitions cross-checked with Wiktionary",
+  "license": "CC BY-SA 4.0 (frequency list); original example sentences"
+ }
+]
