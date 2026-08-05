@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
@@ -55,7 +56,15 @@ interface Fx {
 
 const TOKEN_COLORS = ["#ff9ad5", "#ffd24a", "#7cb8ff", "#c39bff", "#7ce8c3", "#ff8c69"];
 
-export default function WordNinja() {
+export default function WordNinjaPage() {
+  return (
+    <Suspense fallback={null}>
+      <WordNinja />
+    </Suspense>
+  );
+}
+
+function WordNinja() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -88,6 +97,8 @@ export default function WordNinja() {
   const [fx, setFx] = useState<Fx[]>([]);
   const [shake, setShake] = useState(false);
   const [redFlash, setRedFlash] = useState(false);
+  const challenge = useLevelChallenge("ninja");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const bladeRef = useRef<SVGPolylineElement>(null);
@@ -156,12 +167,22 @@ export default function WordNinja() {
     setSlicedCount(0);
     setShake(false);
     setRedFlash(false);
+    setChResult(null);
     const first = pool[Math.floor(Math.random() * pool.length)];
     setTarget(first);
     setTargetKey((k) => k + 1);
     setTargetSeconds(TARGET_MS / 1000);
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      sfx.fanfare();
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   const spawnToken = useCallback(() => {
     const field = fieldRef.current;
@@ -348,6 +369,7 @@ export default function WordNinja() {
         detail: `${slicedCount} sliced · streak ${bestStreak}`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -372,6 +394,11 @@ export default function WordNinja() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <NotEnoughWords playable={playable} langName={meta.name} />
@@ -407,52 +434,7 @@ export default function WordNinja() {
               <span className="opacity-25">{"❤".repeat(Math.max(0, HEARTS - hearts))}</span>
             </div>
           </div>
-
-          {/* target prompt + friendly 3-second change warning */}
-          <motion.div key={targetKey} initial={{ scale: 0.92 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 320, damping: 16 }}>
-            <GlassCard
-              bright={!targetChangingSoon}
-              block={targetChangingSoon ? "pink" : undefined}
-              className={clsx(
-                "mt-3 px-4 py-2.5 text-center transition-colors duration-300",
-                targetChangingSoon && "edge-glow"
-              )}
-              aria-live="polite"
-            >
-              <div className="flex min-h-5 items-center justify-center">
-                <AnimatePresence mode="wait" initial={false}>
-                  {targetChangingSoon ? (
-                    <motion.p
-                      key={targetSeconds}
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 1.15, opacity: 0 }}
-                      className="display text-[10px] uppercase text-ink"
-                    >
-                      Next word in {targetSeconds}
-                    </motion.p>
-                  ) : (
-                    <motion.p
-                      key="instruction"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="display text-[9px] uppercase text-ink-faint"
-                    >
-                      Slash the word for…
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-              <p className="mt-0.5 text-2xl font-bold leading-tight">{target.meaning}</p>
-              <div className="tint mx-auto mt-2 h-2 w-4/5" style={{ border: "2px solid var(--outline)" }}>
-                <div
-                  ref={timerBarRef}
-                  className="h-full transition-colors duration-300"
-                  style={{ width: "100%", background: targetChangingSoon ? "var(--brand-a)" : "var(--brand-b)" }}
-                />
-              </div>
-            </GlassCard>
-          </motion.div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {/* the dojo */}
           <div
@@ -467,6 +449,17 @@ export default function WordNinja() {
             }}
             aria-label="Slash arena — swipe across matching words"
           >
+            {/* the whole arena glows warm before the target rotates, so the
+                change never sneaks up mid-swipe */}
+            <div
+              className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+              style={{
+                background:
+                  "linear-gradient(to top, color-mix(in oklab, var(--block-yellow) 55%, transparent) 0%, color-mix(in oklab, var(--block-yellow) 22%, transparent) 100%)",
+                opacity: targetChangingSoon ? 1 : 0,
+              }}
+              aria-hidden
+            />
             {redFlash && <div className="pointer-events-none absolute inset-0 z-30" style={{ background: "color-mix(in oklab, var(--bad) 30%, transparent)" }} />}
 
             {/* flying word tokens */}
@@ -526,6 +519,52 @@ export default function WordNinja() {
             )}
           </div>
 
+          {/* target prompt lives at the BOTTOM — right where thumbs and eyes rest */}
+          <motion.div key={targetKey} initial={{ scale: 0.92 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 320, damping: 16 }}>
+            <GlassCard
+              bright={!targetChangingSoon}
+              block={targetChangingSoon ? "yellow" : undefined}
+              className={clsx(
+                "mt-2 px-4 py-2.5 text-center transition-colors duration-300",
+                targetChangingSoon && "edge-glow"
+              )}
+              aria-live="polite"
+            >
+              <div className="flex min-h-5 items-center justify-center">
+                <AnimatePresence mode="wait" initial={false}>
+                  {targetChangingSoon ? (
+                    <motion.p
+                      key={targetSeconds}
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 1.15, opacity: 0 }}
+                      className="display text-[10px] uppercase text-ink"
+                    >
+                      ⚡ New word in {targetSeconds}…
+                    </motion.p>
+                  ) : (
+                    <motion.p
+                      key="instruction"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="display text-[9px] uppercase text-ink-faint"
+                    >
+                      Slash the word for…
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+              <p className="mt-0.5 text-2xl font-bold leading-tight">{target.meaning}</p>
+              <div className="tint mx-auto mt-2 h-2 w-4/5" style={{ border: "2px solid var(--outline)" }}>
+                <div
+                  ref={timerBarRef}
+                  className="h-full transition-colors duration-300"
+                  style={{ width: "100%", background: targetChangingSoon ? "var(--brand-a)" : "var(--brand-b)" }}
+                />
+              </div>
+            </GlassCard>
+          </motion.div>
+
           <p className="display mt-2 text-center text-[9px] text-ink-faint">
             STREAK {streak} 🔗 · WRONG SLASH −❤ · MISSED WORDS ONLY BREAK THE CHAIN
           </p>
@@ -533,27 +572,40 @@ export default function WordNinja() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose="sad" size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">THE BLADE RESTS</h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {slicedCount} words sliced
-          </p>
-          <p className="display mt-2 text-[11px] text-ink-faint">BEST STREAK {bestStreak} 🔗</p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ SHARPEN & RETRY
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose="sad" size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">THE BLADE RESTS</h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {slicedCount} words sliced
+            </p>
+            <p className="display mt-2 text-[11px] text-ink-faint">BEST STREAK {bestStreak} 🔗</p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ SHARPEN & RETRY
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

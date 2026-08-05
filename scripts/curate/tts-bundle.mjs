@@ -52,6 +52,11 @@ async function fetchClip(text, tl, attempt = 0) {
   }
 }
 
+/** Japanese clips are generated from kana — a bare kanji headword can be
+    misread by TTS (何 alone comes out as "nan" instead of "nani"). The
+    manifest is keyed by this same spoken text, which the client looks up. */
+const speechText = (lang, e) => (lang === "ja" && e.kana ? e.kana : e.headword);
+
 async function bundleLang(lang) {
   const tl = TL[lang];
   const entries = JSON.parse(readFileSync(join(GEN, `${lang}.json`), "utf8")).slice(0, MAX);
@@ -62,18 +67,19 @@ async function bundleLang(lang) {
   let made = 0;
   let remaining = 0;
   for (const e of entries) {
+    const text = speechText(lang, e);
     const file = join(dir, `${e.freqRank}.mp3`);
-    manifest[e.headword] = `/tts/${lang}/${e.freqRank}.mp3`;
+    manifest[text] = `/tts/${lang}/${e.freqRank}.mp3`;
     if (existsSync(file)) continue;
     try {
-      const buf = await fetchClip(e.headword, tl);
+      const buf = await fetchClip(text, tl);
       writeFileSync(file, buf);
       made++;
       if (made % 25 === 0) console.log(`  ${lang}: ${made} new clips…`);
       await sleep(THROTTLE_MS);
     } catch {
       remaining++;
-      delete manifest[e.headword]; // no clip yet → not in manifest
+      delete manifest[text]; // no clip yet → not in manifest
     }
   }
   console.log(`${lang}: ${made} new, ${Object.keys(manifest).length}/${entries.length} bundled, ${remaining} failed`);

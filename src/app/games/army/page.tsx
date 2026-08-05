@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
@@ -8,6 +8,7 @@ import { AppShell } from "@/components/AppShell";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
 import { makeQuestions } from "@/lib/gameQuestions";
@@ -48,7 +49,15 @@ interface WaveSpec {
 /** distance → vertical position (0 horizon … 1 bottom) with foreshortening */
 const proj = (z: number) => Math.pow(1 - z / FAR, 2.1);
 
-export default function WordArmy() {
+export default function WordArmyPage() {
+  return (
+    <Suspense fallback={null}>
+      <WordArmy />
+    </Suspense>
+  );
+}
+
+function WordArmy() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -74,6 +83,8 @@ export default function WordArmy() {
   const [bossHp, setBossHp] = useState(BOSS_HP);
   const [clashArmy, setClashArmy] = useState(0);
   const [won, setWon] = useState(false);
+  const challenge = useLevelChallenge("army");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const gateRef = useRef<HTMLDivElement>(null);
@@ -89,6 +100,8 @@ export default function WordArmy() {
   waveRef.current = waveIndex;
   const armyCountRef = useRef(army);
   armyCountRef.current = army;
+  const peakRef = useRef(peak);
+  peakRef.current = peak;
 
   useEffect(() => {
     if (ready && !unlock.unlocked) router.replace("/games");
@@ -120,6 +133,7 @@ export default function WordArmy() {
     setPop(null);
     setBossHp(BOSS_HP);
     setWon(false);
+    setChResult(null);
     gateZ.current = FAR;
     armyX.current = 0;
     resolving.current = false;
@@ -209,7 +223,11 @@ export default function WordArmy() {
     setTimeout(() => {
       setLaneFlash(null);
       setPop(null);
-      if (waveRef.current + 1 >= WAVES) {
+      if (phaseRef.current === "playing" && challenge.active && challenge.shouldEnd(peakRef.current)) {
+        /* map challenge: hitting the 3★ peak ends the march in triumph */
+        sfx.fanfare();
+        setPhase("over");
+      } else if (waveRef.current + 1 >= WAVES) {
         setPhase("clash");
       } else {
         setWaveIndex((i) => i + 1);
@@ -292,6 +310,7 @@ export default function WordArmy() {
         detail: `${correct}/${WAVES} gates · ${won ? "wall broken" : "wall held"}`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(peak));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -320,6 +339,11 @@ export default function WordArmy() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <div className="mt-8 w-full max-w-xs">
@@ -365,6 +389,7 @@ export default function WordArmy() {
             </div>
             <div className="glass px-4 py-2 text-brand-a">{army} ⛨</div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={peak} />}
 
           {/* prompt */}
           <GlassCard bright className="mt-3 px-4 py-2.5 text-center">
@@ -503,28 +528,41 @@ export default function WordArmy() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose={won ? "cheer" : "sad"} size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">{won ? "WALL SMASHED!" : "THE WALL HELD"}</h1>
-          <p className="mx-auto mt-3 max-w-xs text-lg leading-snug text-ink-dim">
-            {won
-              ? `${clashArmy} soldiers marched on. ${correct}/${WAVES} gates right — peak army ${peak}.`
-              : `The wall had ${bossHp} HP left. ${correct}/${WAVES} gates right — every correct gate doubles you next time.`}
-          </p>
-          {best && peak > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ MARCH AGAIN
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={peak}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose={won ? "cheer" : "sad"} size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">{won ? "WALL SMASHED!" : "THE WALL HELD"}</h1>
+            <p className="mx-auto mt-3 max-w-xs text-lg leading-snug text-ink-dim">
+              {won
+                ? `${clashArmy} soldiers marched on. ${correct}/${WAVES} gates right — peak army ${peak}.`
+                : `The wall had ${bossHp} HP left. ${correct}/${WAVES} gates right — every correct gate doubles you next time.`}
+            </p>
+            {best && peak > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ MARCH AGAIN
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

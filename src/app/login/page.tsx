@@ -7,6 +7,7 @@ import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  signInAnonymously,
   signInWithEmailAndPassword,
   signInWithPopup,
 } from "firebase/auth";
@@ -163,6 +164,23 @@ export default function LoginPage() {
                 Create account
               </GlowButton>
             </div>
+
+            <button
+              disabled={busy || !hydrated}
+              onClick={() => {
+                const auth = getFirebaseAuth();
+                if (!auth) return;
+                setBusy(true);
+                setMessage(null);
+                signInAnonymously(auth).catch((error) => {
+                  setBusy(false);
+                  setMessage(readableAuthError(error));
+                });
+              }}
+              className="pressable mt-4 block w-full text-center text-sm font-semibold text-ink-faint hover:text-brand-a disabled:opacity-40"
+            >
+              Just browsing? Continue as guest →
+            </button>
           </>
         )}
 
@@ -182,6 +200,9 @@ export default function LoginPage() {
 
 function readableAuthError(error: unknown): string {
   if (!(error instanceof Error)) return "Could not sign in. Please try again.";
+  if (error.message.includes("admin-restricted-operation")) {
+    return "Guest mode isn't switched on yet — enable the Anonymous provider in Firebase Authentication → Sign-in method.";
+  }
   return error.message
     .replace(/^Firebase: /, "")
     .replace(/\s*\(auth\/invalid-credential\)\.?$/, "")

@@ -7,6 +7,7 @@ import { clsx } from "@/lib/clsx";
 
 const tabs = [
   { href: "/home", label: "Home", icon: HomeIcon },
+  { href: "/levels", label: "Map", icon: MapIcon },
   { href: "/collection", label: "Shelf", icon: ShelfIcon },
   { href: "/games", label: "Games", icon: GameIcon },
   { href: "/profile", label: "Profile", icon: UserIcon },
@@ -33,7 +34,7 @@ export function TabBar() {
               href={tab.href}
               aria-current={active ? "page" : undefined}
               className={clsx(
-                "pressable relative flex flex-col items-center justify-center gap-0.5 rounded-full px-5 py-2.5 min-w-[72px]",
+                "pressable relative flex flex-col items-center justify-center gap-0.5 rounded-full px-4 py-2.5 min-w-[60px]",
                 active ? "text-void" : "text-ink-faint hover:text-ink-dim"
               )}
             >
@@ -56,6 +57,14 @@ export function TabBar() {
   );
 }
 
+function MapIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" />
+      <path d="M9 4v14m6-12v14" />
+    </svg>
+  );
+}
 function HomeIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

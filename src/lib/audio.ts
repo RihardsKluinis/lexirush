@@ -1,6 +1,7 @@
 "use client";
 
 import { Language, LANGUAGE_META } from "./types";
+import { entriesForLang } from "@/data/vocab";
 
 /**
  * Speech: Web Speech API with per-language locale voices.
@@ -128,10 +129,27 @@ function loadManifest(): Promise<Manifest> {
   return manifestPromise;
 }
 
-/** path to a pre-generated offline clip for this exact headword, if bundled */
-async function bundledClipUrl(text: string, lang: Language): Promise<string | null> {
+/** path to a pre-generated offline clip for this text, if bundled;
+    `alt` is a legacy manifest key to fall back to */
+async function bundledClipUrl(text: string, lang: Language, alt?: string): Promise<string | null> {
   const m = await loadManifest();
-  return m[lang]?.[text] ?? null;
+  return m[lang]?.[text] ?? (alt ? m[lang]?.[alt] ?? null : null);
+}
+
+/**
+ * TTS engines misread bare kanji: a lone 何 comes out as "nan" (or worse)
+ * instead of "nani". For Japanese, single words are spoken from their kana
+ * reading, which is unambiguous. Sentences pass through untouched — their
+ * context disambiguates readings naturally.
+ */
+let jaKanaByHeadword: Map<string, string> | null = null;
+function speechTextFor(text: string, lang: Language): string {
+  if (lang !== "ja") return text;
+  if (!jaKanaByHeadword) {
+    jaKanaByHeadword = new Map();
+    for (const e of entriesForLang("ja")) if (e.kana) jaKanaByHeadword.set(e.headword, e.kana);
+  }
+  return jaKanaByHeadword.get(text) ?? text;
 }
 
 function clipKey(lang: Language, text: string): string {
@@ -219,8 +237,12 @@ export async function prefetchOfflineAudio(headwords: { text: string; lang: Lang
 export async function speak(text: string, lang: Language, opts: SpeakOptions = {}): Promise<boolean> {
   if (typeof window === "undefined") return false;
 
+  // JA words are spoken from kana so kanji can't be misread (何 → なに)
+  const spoken = speechTextFor(text, lang);
+
   // 1. bundled native clip — best quality for JA/ZH and works fully offline
-  const bundled = await bundledClipUrl(text, lang);
+  // (legacy manifests were keyed by headword, so fall back to that key)
+  const bundled = await bundledClipUrl(spoken, lang, text);
   if (bundled && (await playClipUrl(bundled, opts))) return true;
 
   const voices = speechSupported() ? await loadVoices() : [];
@@ -229,7 +251,7 @@ export async function speak(text: string, lang: Language, opts: SpeakOptions = {
   // 2. No usable on-device voice? Fetch a native one from the server. This is
   // the normal path for Japanese/Chinese on machines with no CJK voice pack.
   if (!voice && (lang !== "fr" || voices.length === 0)) {
-    if (await speakViaNetwork(text, lang, opts)) return true;
+    if (await speakViaNetwork(spoken, lang, opts)) return true;
     if (!speechSupported()) return false;
     // network failed — fall through to whatever local voice exists (an
     // accented French read still beats silence)
@@ -248,7 +270,7 @@ export async function speak(text: string, lang: Language, opts: SpeakOptions = {
   synth.cancel();
   await new Promise((r) => setTimeout(r, 40));
 
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(spoken);
   if (voice) {
     u.voice = voice;
     u.lang = voice.lang;

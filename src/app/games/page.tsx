@@ -19,7 +19,7 @@ import {
   scoresToday,
   totalArcadePoints,
 } from "@/lib/arcade";
-import { albumProgress, PULL_COST } from "@/lib/gacha";
+import { albumProgress, COLLECTIONS, PULL_COST, unlockedCollections } from "@/lib/gacha";
 import { LANGUAGE_META } from "@/lib/types";
 import { todayKey } from "@/lib/random";
 import { sfx } from "@/lib/audio";
@@ -176,7 +176,7 @@ export default function GamesHub() {
         );
       })()}
 
-      {/* ── pip gacha ── */}
+      {/* ── the gacha corner ── */}
       <Link href="/games/gacha" className="block">
         <GlassCard block="coral" glow className="pressable mb-4 p-5">
           <div className="flex items-center gap-4">
@@ -185,9 +185,10 @@ export default function GamesHub() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="display text-[9px] uppercase">Spend your coins</p>
-              <p className="display mt-0.5 text-sm leading-relaxed">PIP GACHA</p>
+              <p className="display mt-0.5 text-sm leading-relaxed">THE GACHA CORNER</p>
               <p className="mt-0.5 text-sm text-ink-dim">
-                🪙 {coins} coins · album {album.owned}/{album.total}
+                🪙 {coins} coins · {unlockedMachines(stickers)} of {COLLECTIONS.length} machines on · stickers{" "}
+                {album.owned}/{album.total}
                 {coins >= PULL_COST ? " · a crank is ready!" : ""}
               </p>
             </div>
@@ -209,6 +210,10 @@ export default function GamesHub() {
       </p>
     </AppShell>
   );
+}
+
+function unlockedMachines(stickers: Record<string, number>): number {
+  return unlockedCollections(stickers).length;
 }
 
 function GameTile({ game, locked, isFeatured }: { game: ArcadeGameMeta; locked: boolean; isFeatured: boolean }) {

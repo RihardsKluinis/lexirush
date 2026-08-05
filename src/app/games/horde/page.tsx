@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
 import { AppShell } from "@/components/AppShell";
 import { GlowButton } from "@/components/ui/GlowButton";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { sfx } from "@/lib/audio";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { makeQuestions } from "@/lib/gameQuestions";
@@ -55,6 +56,14 @@ const EMPTY_HUD: HudState = {
 };
 
 export default function HordeRushPage() {
+  return (
+    <Suspense fallback={null}>
+      <HordeRush />
+    </Suspense>
+  );
+}
+
+function HordeRush() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const reduceMotion = useReducedMotion();
@@ -75,6 +84,8 @@ export default function HordeRushPage() {
   const [hud, setHud] = useState<HudState>(EMPTY_HUD);
   const [result, setResult] = useState<RunResult | null>(null);
   const [wasBest, setWasBest] = useState(false);
+  const challenge = useLevelChallenge("horde");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Engine | null>(null);
   const draggingRef = useRef(false);
@@ -90,11 +101,21 @@ export default function HordeRushPage() {
     prevBestRef.current = best?.score ?? 0;
     setResult(null);
     setWasBest(false);
+    setChResult(null);
     setHud(EMPTY_HUD);
     setPaused(false);
     setRunKey((k) => k + 1);
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(hud.score)) {
+      sfx.fanfare();
+      engineRef.current?.endRun();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hud.score, phase, challenge.active]);
 
   useEffect(() => {
     if (phase !== "run" || !canvasRef.current) return;
@@ -115,6 +136,7 @@ export default function HordeRushPage() {
           detail: `stage ${res.stage} · ${res.correct}/${res.correct + res.wrong} gates · horde ${res.peak}`,
           at: Date.now(),
         });
+        if (challenge.active) setChResult(challenge.finish(res.score));
       },
     });
     engineRef.current = engine;
@@ -167,6 +189,11 @@ export default function HordeRushPage() {
             <p className="display mt-5 text-[10px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score.toLocaleString()}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <div className="glass mt-7 w-full max-w-sm p-5 text-left">
@@ -242,6 +269,7 @@ export default function HordeRushPage() {
               {hud.score.toLocaleString()}
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={hud.score} />}
 
           <div className="relative min-h-0 flex-1 overflow-hidden border-[3px] border-[var(--outline)] bg-void shadow-[0_6px_0_var(--outline)]">
             <canvas
@@ -309,61 +337,74 @@ export default function HordeRushPage() {
         </div>
       )}
 
-      {phase === "over" && result && (
-        <div className="flex min-h-[75dvh] flex-col items-center justify-center py-8 text-center">
-          <div className="relative">
-            <HordeMark defeated />
-            <span className="pop-text absolute -right-6 -top-2 rotate-6 text-sm">
-              {result.defeat === "wall" ? "WALLED!" : result.defeat === "gate" ? "GATE TRAP!" : "WIPED!"}
-            </span>
+      {phase === "over" && result &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex min-h-[75dvh] flex-col items-center justify-center gap-4 py-8 text-center">
+            <HordeMark defeated={chResult.stars === 0} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={result.score}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={startRun}
+            />
           </div>
-          {wasBest && <p className="pop-text score-bump mt-4 text-base">★ NEW BEST! ★</p>}
-          <p className="display mt-5 text-[10px] tracking-[0.2em] text-ink-faint">FINAL SCORE</p>
-          <p className="display score-bump mt-1 text-4xl text-brand-b">{result.score.toLocaleString()}</p>
-          {result.defeat === "wall" && result.wallStart > 0 && result.wallRemaining <= Math.ceil(result.wallStart * 0.2) && (
-            <p className="display mt-3 text-[10px] text-brand-a">
-              SO CLOSE — THE WALL HAD ONLY {result.wallRemaining} LEFT!
-            </p>
-          )}
-          <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 text-left">
-            <ResultStat label="STAGE REACHED" value={result.stage.toString()} />
-            <ResultStat label="PEAK HORDE" value={result.peak.toString()} good />
-            <ResultStat label="GATES CORRECT" value={`${result.correct}/${result.correct + result.wrong}`} good />
-            <ResultStat label="BEST STREAK" value={result.bestStreak > 0 ? `🔥${result.bestStreak}` : "—"} />
-            <ResultStat label="REDS BLASTED" value={result.kills.toString()} />
-            <ResultStat label="GEMS GRABBED" value={result.gems.toString()} good />
-          </div>
-          {result.answers.length > 0 && (
-            <div className="glass mt-4 w-full max-w-sm p-4 text-left">
-              <p className="display text-[8px] text-ink-faint">WORDS DRILLED THIS RUN</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {result.answers.map((a, i) => (
-                  <span
-                    key={i}
-                    className={clsx(
-                      "border-2 border-[var(--outline)] px-2 py-0.5 text-[11px]",
-                      a.ok ? "bg-[rgba(124,232,160,0.16)] text-brand-c" : "bg-[rgba(255,93,93,0.16)] text-bad"
-                    )}
-                  >
-                    {a.ok ? "✓" : "✗"} {a.prompt}
-                  </span>
-                ))}
-              </div>
+        ) : (
+          <div className="flex min-h-[75dvh] flex-col items-center justify-center py-8 text-center">
+            <div className="relative">
+              <HordeMark defeated />
+              <span className="pop-text absolute -right-6 -top-2 rotate-6 text-sm">
+                {result.defeat === "wall" ? "WALLED!" : result.defeat === "gate" ? "GATE TRAP!" : "WIPED!"}
+              </span>
             </div>
-          )}
-          <p className="display mt-4 text-[10px] text-brand-c">+{result.xp} RUN XP COLLECTED</p>
-          <div className="mt-7 flex w-full max-w-sm flex-col gap-4">
-            <GlowButton size="lg" full onClick={startRun}>
-              ▶ CHARGE AGAIN
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                BACK TO ARCADE
+            {wasBest && <p className="pop-text score-bump mt-4 text-base">★ NEW BEST! ★</p>}
+            <p className="display mt-5 text-[10px] tracking-[0.2em] text-ink-faint">FINAL SCORE</p>
+            <p className="display score-bump mt-1 text-4xl text-brand-b">{result.score.toLocaleString()}</p>
+            {result.defeat === "wall" && result.wallStart > 0 && result.wallRemaining <= Math.ceil(result.wallStart * 0.2) && (
+              <p className="display mt-3 text-[10px] text-brand-a">
+                SO CLOSE — THE WALL HAD ONLY {result.wallRemaining} LEFT!
+              </p>
+            )}
+            <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 text-left">
+              <ResultStat label="STAGE REACHED" value={result.stage.toString()} />
+              <ResultStat label="PEAK HORDE" value={result.peak.toString()} good />
+              <ResultStat label="GATES CORRECT" value={`${result.correct}/${result.correct + result.wrong}`} good />
+              <ResultStat label="BEST STREAK" value={result.bestStreak > 0 ? `🔥${result.bestStreak}` : "—"} />
+              <ResultStat label="REDS BLASTED" value={result.kills.toString()} />
+              <ResultStat label="GEMS GRABBED" value={result.gems.toString()} good />
+            </div>
+            {result.answers.length > 0 && (
+              <div className="glass mt-4 w-full max-w-sm p-4 text-left">
+                <p className="display text-[8px] text-ink-faint">WORDS DRILLED THIS RUN</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {result.answers.map((a, i) => (
+                    <span
+                      key={i}
+                      className={clsx(
+                        "border-2 border-[var(--outline)] px-2 py-0.5 text-[11px]",
+                        a.ok ? "bg-[rgba(124,232,160,0.16)] text-brand-c" : "bg-[rgba(255,93,93,0.16)] text-bad"
+                      )}
+                    >
+                      {a.ok ? "✓" : "✗"} {a.prompt}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="display mt-4 text-[10px] text-brand-c">+{result.xp} RUN XP COLLECTED</p>
+            <div className="mt-7 flex w-full max-w-sm flex-col gap-4">
+              <GlowButton size="lg" full onClick={startRun}>
+                ▶ CHARGE AGAIN
               </GlowButton>
-            </Link>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  BACK TO ARCADE
+                </GlowButton>
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        ))}
     </AppShell>
   );
 }

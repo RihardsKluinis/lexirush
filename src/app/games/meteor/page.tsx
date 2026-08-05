@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
 import { PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
 import { GameQuestion, makeQuestions } from "@/lib/gameQuestions";
@@ -33,7 +34,15 @@ const RESOLVE_PAUSE = 520;
 
 type Phase = "menu" | "run" | "over";
 
-export default function MeteorGuard() {
+export default function MeteorGuardPage() {
+  return (
+    <Suspense fallback={null}>
+      <MeteorGuard />
+    </Suspense>
+  );
+}
+
+function MeteorGuard() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -58,6 +67,8 @@ export default function MeteorGuard() {
   const [wrongPicked, setWrongPicked] = useState<number[]>([]);
   const [boom, setBoom] = useState<null | { xPct: number; yPx: number; text: string; good: boolean }>(null);
   const [shake, setShake] = useState(false);
+  const challenge = useLevelChallenge("meteor");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const meteorRef = useRef<HTMLDivElement>(null);
@@ -101,8 +112,18 @@ export default function MeteorGuard() {
     setZapped(0);
     setWrongPicked([]);
     setBoom(null);
+    setChResult(null);
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      sfx.fanfare();
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   const advance = (nextShields: number) => {
     nextTimer.current = setTimeout(() => {
@@ -217,6 +238,7 @@ export default function MeteorGuard() {
         detail: `${zapped} meteors zapped`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -241,6 +263,11 @@ export default function MeteorGuard() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <NotEnoughWords playable={playable} langName={meta.name} />
@@ -276,6 +303,7 @@ export default function MeteorGuard() {
               <span className="opacity-25">{"🛡".repeat(Math.max(0, SHIELDS - shields))}</span>
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {/* sky */}
           <div
@@ -378,26 +406,39 @@ export default function MeteorGuard() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose="sad" size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">THE CITY FELL!</h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {zapped} meteors zapped
-          </p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ REBUILD & DEFEND
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "sad"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose="sad" size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">THE CITY FELL!</h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {zapped} meteors zapped
+            </p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ REBUILD & DEFEND
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

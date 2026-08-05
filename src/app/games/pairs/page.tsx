@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
@@ -40,7 +41,15 @@ interface Card {
   side: "word" | "meaning";
 }
 
-export default function PairQuest() {
+export default function PairQuestPage() {
+  return (
+    <Suspense fallback={null}>
+      <PairQuest />
+    </Suspense>
+  );
+}
+
+function PairQuest() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -68,6 +77,8 @@ export default function PairQuest() {
   const [timeBonus, setTimeBonus] = useState(0);
   const [lastMatch, setLastMatch] = useState<{ entryId: string; text: string; key: number } | null>(null);
   const [mismatch, setMismatch] = useState(false);
+  const challenge = useLevelChallenge("pairs");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const locked = useRef(false);
   const flipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -120,6 +131,7 @@ export default function PairQuest() {
     setElapsed(0);
     setFinalScore(0);
     setTimeBonus(0);
+    setChResult(null);
     locked.current = false;
     setPhase("peek");
     setTimeout(() => {
@@ -189,6 +201,15 @@ export default function PairQuest() {
     setTimeout(() => setPhase("over"), 700);
   };
 
+  /* map challenge: hitting the 3★ score ends the run in triumph (finish plays the fanfare) */
+  useEffect(() => {
+    if (phase === "play" && challenge.active && matched.size < pairCount && challenge.shouldEnd(points)) {
+      locked.current = true;
+      finish(points);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
+
   /* score recording */
   const recordedRef = useRef(false);
   useEffect(() => {
@@ -201,6 +222,7 @@ export default function PairQuest() {
         detail: `${pairCount} pairs · ${elapsed}s · ${mistakes} misses`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(finalScore));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -227,6 +249,11 @@ export default function PairQuest() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <NotEnoughWords playable={playable} langName={meta.name} />
@@ -259,6 +286,7 @@ export default function PairQuest() {
             </div>
             <div className="glass px-4 py-2 text-ink-dim">{elapsed}s</div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {phase === "peek" && (
             <p className="pop-text display mt-3 text-center text-sm">MEMORIZE! 👀</p>
@@ -336,29 +364,42 @@ export default function PairQuest() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose="cheer" size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">ALL PAIRS FOUND!</h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{finalScore} PTS</span> · {pairCount} pairs in {elapsed}s
-          </p>
-          <p className="display mt-2 text-[11px] text-ink-faint">
-            {timeBonus > 0 ? `⏱ TIME BONUS +${timeBonus}` : `${mistakes} misses — tighter next time!`}
-          </p>
-          {best && finalScore > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ SHUFFLE AGAIN
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={finalScore}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose="cheer" size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">ALL PAIRS FOUND!</h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{finalScore} PTS</span> · {pairCount} pairs in {elapsed}s
+            </p>
+            <p className="display mt-2 text-[11px] text-ink-faint">
+              {timeBonus > 0 ? `⏱ TIME BONUS +${timeBonus}` : `${mistakes} misses — tighter next time!`}
+            </p>
+            {best && finalScore > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ SHUFFLE AGAIN
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

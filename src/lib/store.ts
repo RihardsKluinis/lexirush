@@ -8,6 +8,8 @@ import {
   GAME_UNLOCK,
   GameScore,
   Language,
+  LevelProgress,
+  LevelsState,
   ReviewResult,
   ScriptPref,
   UserProfile,
@@ -16,6 +18,9 @@ import {
 } from "./types";
 import { applyReviewToProgress, isDue, newWordProgress, sortDue } from "./srs";
 import { todayKey } from "./random";
+import { levelSpec, starReward, starsFor } from "./levels";
+import { STREAK_MILESTONES, dayKeyOffset, graceAvailable } from "./streaks";
+import { MAX_COPIES } from "./gacha";
 
 export interface DayStats {
   learned: number;
@@ -37,6 +42,8 @@ export interface LexiState {
   coins: number;
   /** gacha sticker collection: sticker id → copies owned */
   stickers: Record<string, number>;
+  /** level-map progress per language */
+  levels: LevelsState;
   hydrated: boolean;
 
   markHydrated: () => void;
@@ -58,6 +65,10 @@ export interface LexiState {
   claimQuest: (day: string, questId: string, xp: number) => void;
   /** one gacha crank: spend coins, bank the sticker; duplicates pay XP */
   redeemPull: (cost: number, stickerId: string, dupXp: number) => void;
+  /** a finished level-map run: bumps attempts, banks stars/score, pays star-delta rewards */
+  recordLevelRun: (lang: Language, index: number, score: number) => void;
+  /** open a streak milestone chest (no-op unless earned and unclaimed) */
+  claimStreakMilestone: (days: number) => void;
   addXp: (amount: number) => void;
   resetAllData: () => void;
 }
@@ -65,9 +76,22 @@ export interface LexiState {
 function touchDay(profile: UserProfile): UserProfile {
   const today = todayKey();
   if (profile.lastActiveDay === today) return profile;
-  const yesterday = todayKey(new Date(Date.now() - 86_400_000));
-  const streakDays = profile.lastActiveDay === yesterday ? profile.streakDays + 1 : 1;
-  return { ...profile, lastActiveDay: today, streakDays };
+  const yesterday = dayKeyOffset(-1);
+  const dayBefore = dayKeyOffset(-2);
+
+  if (profile.lastActiveDay === yesterday) {
+    return { ...profile, lastActiveDay: today, streakDays: profile.streakDays + 1 };
+  }
+
+  // cozy grace: one quiet day per week is quietly forgiven — the streak
+  // holds and the missed day is remembered as "graced" for the calendar
+  if (profile.lastActiveDay === dayBefore && profile.streakDays > 0 && graceAvailable(profile, today)) {
+    const graced = [...(profile.streakGraceDays ?? []), yesterday].slice(-20);
+    return { ...profile, lastActiveDay: today, streakDays: profile.streakDays + 1, streakGraceDays: graced };
+  }
+
+  // a fresh streak starts — milestone chests become earnable again
+  return { ...profile, lastActiveDay: today, streakDays: 1, streakMilestonesClaimed: [] };
 }
 
 function bumpDay(days: Record<string, DayStats>, patch: Partial<DayStats>): Record<string, DayStats> {
@@ -96,6 +120,7 @@ export const useLexi = create<LexiState>()(
       questsClaimed: {},
       coins: 0,
       stickers: {},
+      levels: {},
       hydrated: false,
 
       markHydrated: () => set({ hydrated: true }),
@@ -235,16 +260,62 @@ export const useLexi = create<LexiState>()(
       redeemPull: (cost, stickerId, dupXp) =>
         set((s) => {
           if (s.coins < cost) return s;
-          const isDup = (s.stickers[stickerId] ?? 0) > 0;
+          const had = s.stickers[stickerId] ?? 0;
+          const isDup = had > 0;
           return {
             coins: s.coins - cost,
-            stickers: { ...s.stickers, [stickerId]: (s.stickers[stickerId] ?? 0) + 1 },
+            // hard ceiling: the roll already rerolls capped stickers away,
+            // but never store past MAX_COPIES even if one slips through
+            stickers: { ...s.stickers, [stickerId]: Math.min(MAX_COPIES, had + 1) },
             ...(isDup
               ? {
                   profile: touchDay({ ...s.profile, xp: s.profile.xp + dupXp }),
                   days: bumpDay(s.days, { xp: dupXp }),
                 }
               : {}),
+          };
+        }),
+
+      recordLevelRun: (lang, index, score) =>
+        set((s) => {
+          const spec = levelSpec(lang, index);
+          const prev: LevelProgress = s.levels[lang]?.[index] ?? { stars: 0, bestScore: 0, attempts: 0, completedAt: 0 };
+          const stars = starsFor(spec, score);
+          const improved = stars > prev.stars;
+          const next: LevelProgress = {
+            stars: improved ? stars : prev.stars,
+            bestScore: Math.max(prev.bestScore, score),
+            attempts: prev.attempts + 1,
+            completedAt: prev.completedAt || (stars >= 1 ? Date.now() : 0),
+          };
+          const langLevels = { ...(s.levels[lang] ?? {}), [index]: next };
+          if (!improved) return { levels: { ...s.levels, [lang]: langLevels } };
+
+          const per = starReward(spec.tier);
+          const starDelta = stars - prev.stars;
+          const coins = per.coins * starDelta;
+          const xp = per.xp * starDelta;
+          return {
+            levels: { ...s.levels, [lang]: langLevels },
+            coins: s.coins + coins,
+            profile: touchDay({ ...s.profile, xp: s.profile.xp + xp }),
+            days: bumpDay(s.days, { xp }),
+          };
+        }),
+
+      claimStreakMilestone: (days) =>
+        set((s) => {
+          const m = STREAK_MILESTONES.find((x) => x.days === days);
+          const claimed = s.profile.streakMilestonesClaimed ?? [];
+          if (!m || s.profile.streakDays < days || claimed.includes(days)) return s;
+          return {
+            coins: s.coins + m.coins,
+            profile: touchDay({
+              ...s.profile,
+              xp: s.profile.xp + m.xp,
+              streakMilestonesClaimed: [...claimed, days],
+            }),
+            days: bumpDay(s.days, { xp: m.xp }),
           };
         }),
 
@@ -255,7 +326,7 @@ export const useLexi = create<LexiState>()(
         })),
 
       resetAllData: () =>
-        set({ profile: DEFAULT_PROFILE, progress: {}, sketched: {}, scores: [], days: {}, questsClaimed: {}, coins: 0, stickers: {} }),
+        set({ profile: DEFAULT_PROFILE, progress: {}, sketched: {}, scores: [], days: {}, questsClaimed: {}, coins: 0, stickers: {}, levels: {} }),
     }),
     {
       name: "lexirush:v1",
@@ -269,6 +340,7 @@ export const useLexi = create<LexiState>()(
         questsClaimed: s.questsClaimed,
         coins: s.coins,
         stickers: s.stickers,
+        levels: s.levels,
       }),
     }
   )

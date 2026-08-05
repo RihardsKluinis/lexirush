@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { AccountLinkCard } from "@/components/AccountLinkCard";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WordRow } from "@/components/WordRow";
@@ -64,6 +65,9 @@ export default function ProfilePage() {
           </div>
         </div>
       </GlassCard>
+
+      {/* guest → account upgrade (or synced state) */}
+      <AccountLinkCard />
 
       {/* per-language shelves */}
       <section className="mt-5">

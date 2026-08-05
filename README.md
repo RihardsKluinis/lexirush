@@ -16,8 +16,13 @@ own shelf**.
 
 | Area | What's inside |
 | --- | --- |
-| **Onboarding** | Language, pace and name in a 3-step retro flow |
-| **Home** | "Today's ledger" (pieces collected today, days running — no goal rings or guilt), two direct actions (New words / Practice), shelf teaser, playroom |
+| **Intro** | A skippable ~30-second in-app cinematic (six Framer Motion scenes) that tours collecting, the level road, the arcade, the gacha corner and streaks — on the landing page and the first visit |
+| **Onboarding** | Try-first: an invisible **anonymous Firebase account** is minted on entry (no sign-up wall). Flow: intro → language → pace → **already-know check** (tap familiar words straight onto the shelf) → **collect your first 3 words** → name → **play map level 1**. Guests upgrade to Google/email later from Profile with zero data loss (account linking keeps the uid) |
+| **Level map** | "The Word Road" (`/levels`): **every collected word opens 5 level nodes**; each node is one of the 11 arcade games in a finite challenge form — 1★/2★/3★ score targets per node, difficulty tiers per 15-node world, and **hitting the 3★ score ends the run on the spot**. Nodes are sequential and word-gated, so the road itself keeps asking for the next word. Free play stays untouched alongside |
+| **Gacha corner** | Four capsule machines, one sticker collection each (Pip Life → Neon Nights → World Tour → Cosmic Pips). **Completing an album powers on the next machine**; no sticker can pass **4 copies** — the roll rerolls capped stickers away so an album never stalls |
+| **Streaks** | Cozy, no-guilt: a growing flame (Sprout → Comet), **milestone chests** at 3/7/14/30/60/100 days paying coins + XP, an 8-week calendar, and **umbrella grace** — one quiet day a week is quietly forgiven |
+| **Stuck tracker** | Lightweight events (`users/{uid}/events`) + local stall detection → **"get unstuck" nudges** on Home (word-locked road, bounced level, tricky-word pile, backlog, welcome-back); owner dashboard at **`/admin`** with funnel, road progress, stall signals and most-failed words |
+| **Home** | "Today's ledger" (pieces collected today — no goal rings or guilt), streak card, get-unstuck nudge, Word Road card, two direct actions (New words / Practice), shelf teaser, playroom |
 | **Learning content** | 100 hand-curated "actually useful first" words per language with topic tags and frequency ranks; every entry has meaning, POS, rank, difficulty, IPA / kana + romaji / pinyin, an original example sentence with translation and word-by-word tappable breakdown |
 | **Learn flow** | Continuous one-by-one browsing: word card → sentence with tap-to-inspect tokens → **Add to shelf** or **Already know →** (straight to inventory, no near-term reviews) → optional doodle hint → **Finish for now** always at the bottom |
 | **Collection** | The "shelf": your full word inventory with pastel product cards and filters (in rotation / on the shelf / tricky) |
@@ -78,22 +83,34 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 ## Enabling Firebase (optional cloud sync)
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com/) and register a **Web app**.
-2. Enable **Authentication → Email/Password** and **Google**, then create a **Cloud Firestore** database.
-3. In Firestore Rules, publish owner-only access for each learner document:
+2. Enable **Authentication → Email/Password**, **Google** and **Anonymous** (anonymous powers the try-first onboarding — guests get an invisible account that later *links* to Google/email without losing progress), then create a **Cloud Firestore** database.
+3. In Firestore Rules, publish owner-only access for each learner document plus its analytics events. The `isAppOwner()` UID list grants *you* read access for the `/admin` dashboard — put the same UIDs in `NEXT_PUBLIC_OWNER_UIDS`:
 
 ```txt
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAppOwner() {
+      return request.auth != null && request.auth.uid in ['YOUR_FIREBASE_UID'];
+    }
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isAppOwner();
+      match /events/{eventId} {
+        allow read, create: if request.auth != null && request.auth.uid == userId;
+        allow read: if isAppOwner();
+      }
+    }
+    // collection-group read for the dashboard's event funnel
+    match /{path=**}/events/{eventId} {
+      allow read: if isAppOwner();
     }
   }
 }
 ```
 
-4. Copy `.env.example` to `.env.local`, then add the public Firebase web-app configuration from **Project settings → Your apps**.
-5. Add the same `NEXT_PUBLIC_FIREBASE_*` values in Vercel before deploying. Add the deployed domain to Firebase Authentication's authorized domains.
+4. Copy `.env.example` to `.env.local`, then add the public Firebase web-app configuration from **Project settings → Your apps**. Add your own UID to `NEXT_PUBLIC_OWNER_UIDS` to unlock `/admin` (visit `/admin` while signed in to see your UID).
+5. Add the same `NEXT_PUBLIC_FIREBASE_*` (and `NEXT_PUBLIC_OWNER_UIDS`) values in Vercel before deploying. Add the deployed domain to Firebase Authentication's authorized domains.
 
 Account data remains local-first and syncs after sign-in. Firebase's free Spark plan supports Authentication and Firestore for small tests. Sketches remain in IndexedDB because Firebase Cloud Storage requires a billing-enabled plan.
 
@@ -141,21 +158,30 @@ topics, browsing and SRS pick them up automatically (`packOf()` groups by 100).
 ```
 src/
   app/                      # App Router pages
-    page.tsx                # cinematic landing
-    onboarding/             # 3-step setup
-    home/                   # dashboard
+    page.tsx                # landing + 30-sec tour
+    onboarding/             # try-first flow: intro → language → pace → know-check → first 3 words → level 1
+    home/                   # dashboard (streak card, nudges, Word Road card)
+    levels/                 # the Word Road level map
+    streak/                 # streak room: flame, chests, calendar, umbrella grace
+    admin/                  # owner stuck-tracker dashboard (UID-gated)
     language/[lang]/        # hub · topics/[topic] · packs/[pack]
     learn/[lang]/           # word-intro flow + sketch canvas
     review/[lang]/          # SRS session runner (7 modes)
-    games/                  # hub · tower · army
+    games/                  # hub · 11 cabinets, each with free play + ?level= challenge mode
+      gacha/                # machine hall · [collection]/ machines
     profile/ settings/ attribution/
-  components/               # glass UI kit (Aurora, GlassCard, GlowButton, TabBar…)
+  components/               # glass UI kit + IntroCinematic, LevelChallenge, StreakCard, AccountLinkCard…
   data/vocab/               # curated packs + typed loader & distractor picker
   lib/
     types.ts                # domain model + language/topic registries
+    levels.ts               # Word Road engine: node gen, star targets, worlds, rewards
+    streaks.ts              # milestones, flame stages, calendar, umbrella grace
+    stuck.ts                # local stall detection → get-unstuck nudges
+    analytics.ts            # batched event log → users/{uid}/events
+    gacha.ts                # sticker collections, sequential machines, 4×-cap reroll
     srs.ts                  # adaptive scheduler (SM-2 core, confidence/speed blend)
     answers.ts              # per-language normalization (romaji→kana, pinyin tones)
-    audio.ts                # Web Speech + synthesized SFX (no audio assets)
+    audio.ts                # native clips + Web Speech (JA words spoken from kana) + synthesized SFX
     store.ts                # persisted Zustand store + selectors
     sketches.ts             # IndexedDB sketches (device-local on the free plan)
     firebase/               # optional Firebase client + Firestore sync
@@ -208,8 +234,8 @@ No Firebase values are required for an anonymous, device-local test. HTTPS on Ve
 
 - Packs 2+ per language via the ingestion pipeline (curation-reviewed)
 - Commissioned native audio with license metadata per clip
-- Anonymous → magic-link account upgrade path
 - Leaderboards for the daily Tower challenge
+- More gacha collections beyond Cosmic Pips
 
 ---
 

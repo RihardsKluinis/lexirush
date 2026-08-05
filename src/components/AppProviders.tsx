@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import { useLexi } from "@/lib/store";
 import { configureSfx, primeAudio } from "@/lib/audio";
 import { startSync } from "@/lib/firebase/sync";
+import { startAnalytics } from "@/lib/analytics";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const soundEnabled = useLexi((s) => s.profile.soundEnabled);
@@ -16,6 +17,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     void Promise.resolve(useLexi.persist.rehydrate()).then(() => {
       useLexi.getState().markHydrated();
       startSync();
+      startAnalytics();
     });
   }, []);
 

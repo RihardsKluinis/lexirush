@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
 import { GameQuestion, makeQuestions } from "@/lib/gameQuestions";
@@ -29,7 +30,15 @@ const WRONG_PENALTY = 3;
 
 type Phase = "menu" | "run" | "over";
 
-export default function WordBlitz() {
+export default function WordBlitzPage() {
+  return (
+    <Suspense fallback={null}>
+      <WordBlitz />
+    </Suspense>
+  );
+}
+
+function WordBlitz() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -53,6 +62,8 @@ export default function WordBlitz() {
   const [timeLeft, setTimeLeft] = useState(RUN_SECONDS);
   const [shake, setShake] = useState(false);
   const [pop, setPop] = useState<string | null>(null);
+  const challenge = useLevelChallenge("blitz");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const timeRef = useRef(RUN_SECONDS);
   const lastTickSec = useRef(RUN_SECONDS);
@@ -76,11 +87,21 @@ export default function WordBlitz() {
     setBestCombo(0);
     setAnswered(0);
     setPop(null);
+    setChResult(null);
     timeRef.current = RUN_SECONDS;
     lastTickSec.current = RUN_SECONDS;
     setTimeLeft(RUN_SECONDS);
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      sfx.fanfare();
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   /* the clock — 10Hz so the bar drains smoothly and penalties feel instant */
   useEffect(() => {
@@ -160,6 +181,7 @@ export default function WordBlitz() {
         detail: `${answered} answered · best combo ${bestCombo}`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -187,6 +209,11 @@ export default function WordBlitz() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <NotEnoughWords playable={playable} langName={meta.name} />
@@ -246,6 +273,7 @@ export default function WordBlitz() {
             </span>
             <span>{fever ? <span className="hype-text">🔥 FEVER ×2 🔥</span> : `FEVER AT ${FEVER_AT}`}</span>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {/* prompt */}
           <GlassCard bright className={clsx("relative mt-4 px-4 py-8 text-center", fever && "fever-glow")}>
@@ -282,27 +310,40 @@ export default function WordBlitz() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose={points > (best?.score ?? 0) ? "cheer" : "happy"} size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">TIME&apos;S UP!</h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {answered} answered
-          </p>
-          <p className="display mt-2 text-[11px] text-ink-faint">BEST COMBO {bestCombo} 🔗</p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ ONE MORE MINUTE
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose={points > (best?.score ?? 0) ? "cheer" : "happy"} size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">TIME&apos;S UP!</h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {answered} answered
+            </p>
+            <p className="display mt-2 text-[11px] text-ink-faint">BEST COMBO {bestCombo} 🔗</p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ ONE MORE MINUTE
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

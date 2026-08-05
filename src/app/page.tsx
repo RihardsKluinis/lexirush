@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Mascot } from "@/components/Mascot";
+import { IntroCinematic } from "@/components/IntroCinematic";
 import { useLexi } from "@/lib/store";
+import { logEvent } from "@/lib/analytics";
 import { clsx } from "@/lib/clsx";
 
 const rise = {
@@ -34,8 +37,19 @@ const STARTERS = [
 export default function Landing() {
   const onboarded = useLexi((s) => s.profile.onboarded);
   const hydrated = useLexi((s) => s.hydrated);
-  const cta = hydrated && onboarded ? "/home" : "/login";
+  const [tour, setTour] = useState(false);
+  // try-first: START goes straight to onboarding — a guest account is
+  // minted invisibly; sign-in stays available for returning collectors
+  const cta = hydrated && onboarded ? "/home" : "/onboarding";
   const accountHref = hydrated && onboarded ? "/home" : "/login";
+
+  useEffect(() => {
+    logEvent("visit_landing");
+  }, []);
+
+  if (tour) {
+    return <IntroCinematic onDone={() => setTour(false)} />;
+  }
 
   return (
     <main className="mx-auto w-full max-w-5xl px-5 pt-[calc(20px+env(safe-area-inset-top))] pb-14">
@@ -66,7 +80,7 @@ export default function Landing() {
               Collect the French, Japanese and Mandarin words you&apos;ll actually use — one by one, at your own pace,
               with little games to keep them yours.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={cta}
                 className="pressable display inline-flex items-center gap-2 px-7 py-3.5 text-[11px]"
@@ -79,7 +93,14 @@ export default function Landing() {
               >
                 {onboarded ? "▶ CONTINUE" : "▶ START COLLECTING"}
               </Link>
+              <button
+                onClick={() => setTour(true)}
+                className="pressable display inline-flex items-center gap-2 rounded-full border-[1.5px] border-glass-border bg-glass px-6 py-3.5 text-[10px] text-brand-a hover:bg-[var(--block-pink)]"
+              >
+                🎬 THE 30-SEC TOUR
+              </button>
             </div>
+            <p className="mt-3 text-xs text-ink-faint">No account needed — jump in, save later.</p>
           </GlassCard>
         </motion.div>
 

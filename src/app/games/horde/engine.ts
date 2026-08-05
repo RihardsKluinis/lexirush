@@ -71,6 +71,8 @@ export interface Engine {
   destroy: () => void;
   setAim: (ratio: number) => void;
   setPaused: (paused: boolean) => void;
+  /** end the run now through the normal onOver path (map-challenge triumph) */
+  endRun: () => void;
 }
 
 export type Segment = "march" | "clash" | "stagebreak";
@@ -333,7 +335,8 @@ export function createEngine({
   onOver: (result: RunResult) => void;
 }): Engine {
   const rawCtx = canvas.getContext("2d");
-  if (!rawCtx) return { destroy: () => undefined, setAim: () => undefined, setPaused: () => undefined };
+  if (!rawCtx)
+    return { destroy: () => undefined, setAim: () => undefined, setPaused: () => undefined, endRun: () => undefined };
   const ctx: CanvasRenderingContext2D = rawCtx;
 
   /* palette + fonts pulled from the live theme so the canvas always
@@ -510,6 +513,11 @@ export function createEngine({
     },
     setPaused: (p) => {
       sim.paused = p;
+    },
+    endRun: () => {
+      if (sim.ended || stopped) return;
+      sim.ended = true;
+      finishRun();
     },
     destroy: () => {
       if (stopped) return;

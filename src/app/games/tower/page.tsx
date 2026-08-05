@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -10,6 +10,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { AudioButton } from "@/components/AudioButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
 import { PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
 import { GameQuestion, makeQuestions } from "@/lib/gameQuestions";
@@ -123,7 +124,15 @@ interface Pop {
   kind: "gain" | "perfect" | "milestone";
 }
 
-export default function TowerStack() {
+export default function TowerStackPage() {
+  return (
+    <Suspense fallback={null}>
+      <TowerStack />
+    </Suspense>
+  );
+}
+
+function TowerStack() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -151,6 +160,8 @@ export default function TowerStack() {
   const [shake, setShake] = useState(false);
   const [endReason, setEndReason] = useState<EndReason>("wrong");
   const [missed, setMissed] = useState<VocabEntry | null>(null);
+  const challenge = useLevelChallenge("tower");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const sliderRef = useRef<SVGGElement>(null);
   const raf = useRef(0);
@@ -199,9 +210,20 @@ export default function TowerStack() {
     setWave(null);
     setShake(false);
     setMissed(null);
+    setChResult(null);
     resolving.current = false;
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      sfx.fanfare();
+      setEndReason("cleared");
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   /* the glide never stops until you answer. speed does NOT scale with height —
      it scales with how long you've been staring at the current word, so
@@ -377,6 +399,7 @@ export default function TowerStack() {
         detail: `${slabs.length - 1} high${mode === "daily" ? " · daily" : ""}`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -404,6 +427,11 @@ export default function TowerStack() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <div className="mt-8 w-full max-w-xs">
@@ -457,6 +485,7 @@ export default function TowerStack() {
               ⛰ {level * 4}m
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {/* prompt */}
           <GlassCard bright className={clsx("mt-3 px-4 py-2.5 text-center", fever && "fever-glow")}>
@@ -611,46 +640,59 @@ export default function TowerStack() {
       )}
 
       {/* ── game over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose={endReason === "cleared" ? "cheer" : "sad"} size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">
-            {endReason === "wrong" ? "WRONG WORD!" : endReason === "missdrop" ? "SLAB LOST!" : "DECK CLEARED!"}
-          </h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {slabs.length - 1} layers · ⛰ {(slabs.length - 1) * 4}m
-          </p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-
-          {missed && (
-            <GlassCard className="mt-6 w-full max-w-sm p-5 text-left">
-              <p className="display text-[9px] uppercase text-ink-faint">The word that got you</p>
-              <div className="mt-2 flex items-center gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className={clsx("text-2xl font-bold", meta.fontClass)}>{missed.headword}</p>
-                  <p className="text-base text-ink-dim">{missed.meaning}</p>
-                </div>
-                <AudioButton text={missed.headword} lang={lang} size="sm" slowToggle={false} />
-              </div>
-              <p className={clsx("mt-3 tint px-3 py-2 text-base leading-snug", meta.fontClass)}>
-                {missed.example.text}
-                <span className="mt-0.5 block text-sm text-ink-faint">{missed.example.translation}</span>
-              </p>
-            </GlassCard>
-          )}
-
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={() => start(mode)}>
-              ▶ RUN IT BACK
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={() => start(mode)}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose={endReason === "cleared" ? "cheer" : "sad"} size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">
+              {endReason === "wrong" ? "WRONG WORD!" : endReason === "missdrop" ? "SLAB LOST!" : "DECK CLEARED!"}
+            </h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {slabs.length - 1} layers · ⛰ {(slabs.length - 1) * 4}m
+            </p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+
+            {missed && (
+              <GlassCard className="mt-6 w-full max-w-sm p-5 text-left">
+                <p className="display text-[9px] uppercase text-ink-faint">The word that got you</p>
+                <div className="mt-2 flex items-center gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className={clsx("text-2xl font-bold", meta.fontClass)}>{missed.headword}</p>
+                    <p className="text-base text-ink-dim">{missed.meaning}</p>
+                  </div>
+                  <AudioButton text={missed.headword} lang={lang} size="sm" slowToggle={false} />
+                </div>
+                <p className={clsx("mt-3 tint px-3 py-2 text-base leading-snug", meta.fontClass)}>
+                  {missed.example.text}
+                  <span className="mt-0.5 block text-sm text-ink-faint">{missed.example.translation}</span>
+                </p>
+              </GlassCard>
+            )}
+
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={() => start(mode)}>
+                ▶ RUN IT BACK
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

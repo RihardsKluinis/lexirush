@@ -1,13 +1,20 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { AppShell } from "@/components/AppShell";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { StreakCard } from "@/components/StreakCard";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, dueWords, gamesUnlocked, learnedCount, shelvedCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import { LANGUAGE_META, LANGUAGES } from "@/lib/types";
+import { LEVELS_PER_WORD, levelSpec, mapSummary } from "@/lib/levels";
+import { gameMeta } from "@/lib/arcade";
+import { detectNudges } from "@/lib/stuck";
+import { logEvent } from "@/lib/analytics";
+import { flameStage } from "@/lib/streaks";
 import { todayKey } from "@/lib/random";
 import { clsx } from "@/lib/clsx";
 import { Mascot } from "@/components/Mascot";
@@ -18,20 +25,38 @@ export default function HomePage() {
   const progress = useLexi((s) => s.progress);
   const days = useLexi((s) => s.days);
   const scores = useLexi((s) => s.scores);
+  const levels = useLexi((s) => s.levels);
   const setLastActiveLang = useLexi((s) => s.setLastActiveLang);
+
+  const lang = profile.lastActiveLang;
+  const total = entriesForLang(lang).length;
+  const nudges = ready
+    ? detectNudges({ lang, profile, progress, levels, vocabTotal: total })
+    : [];
+  const nudge = nudges[0] ?? null;
+
+  // one "shown" event per nudge per day — enough signal, no spam
+  useEffect(() => {
+    if (!nudge) return;
+    const key = `lexirush:nudge:${nudge.id}:${todayKey()}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    logEvent("nudge_shown", { lang, data: { nudge: nudge.id } });
+  }, [nudge, lang]);
 
   if (!ready) return <ShellSkeleton />;
 
-  const lang = profile.lastActiveLang;
   const meta = LANGUAGE_META[lang];
   const today = days[todayKey()] ?? { learned: 0, reviews: 0, xp: 0 };
   const due = dueWords(progress, lang);
   const collected = learnedCount(progress, lang);
   const onShelf = shelvedCount(progress, lang);
-  const total = entriesForLang(lang).length;
   const unlock = gamesUnlocked(progress, lang);
   const towerBest = bestScore(scores, "tower");
   const armyBest = bestScore(scores, "army");
+  const summary = mapSummary(levels[lang], collected, total);
+  const nextGame = gameMeta(levelSpec(lang, summary.next).game);
+  const stage = flameStage(profile.streakDays);
 
   return (
     <AppShell accentClass={meta.accentClass}>
@@ -41,7 +66,9 @@ export default function HomePage() {
           <p className="text-base text-ink-faint">{greeting()},</p>
           <h1 className="display truncate text-lg text-brand-a leading-relaxed">{profile.name || "Learner"}</h1>
           {profile.streakDays > 1 && (
-            <p className="display mt-1 text-[9px] text-brand-b">★ {profile.streakDays} DAYS RUNNING</p>
+            <p className="display mt-1 text-[9px] text-brand-b">
+              {stage.emoji} {profile.streakDays} DAYS RUNNING
+            </p>
           )}
         </div>
         <Mascot size={64} />
@@ -97,6 +124,31 @@ export default function HomePage() {
         </GlassCard>
       </motion.div>
 
+      {/* streak */}
+      <div className="mt-4">
+        <StreakCard />
+      </div>
+
+      {/* get-unstuck nudge */}
+      {nudge && (
+        <Link
+          href={nudge.href}
+          className="mt-4 block"
+          onClick={() => logEvent("nudge_followed", { lang, data: { nudge: nudge.id } })}
+        >
+          <GlassCard block="yellow" className="pressable flex items-center gap-4 p-4">
+            <span className="text-2xl" aria-hidden>
+              {nudge.icon}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="display text-[11px] leading-relaxed">{nudge.title}</p>
+              <p className="mt-0.5 text-xs text-ink-dim">{nudge.body}</p>
+            </div>
+            <span className="display shrink-0 text-[9px] text-brand-a">{nudge.cta} →</span>
+          </GlassCard>
+        </Link>
+      )}
+
       {/* the two actions */}
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Link href={`/learn/${lang}`}>
@@ -126,6 +178,30 @@ export default function HomePage() {
           </GlassCard>
         </Link>
       </div>
+
+      {/* the word road */}
+      <Link href="/levels" className="mt-4 block">
+        <GlassCard block="blue" className="pressable flex items-center gap-4 p-5">
+          <span className="text-3xl" aria-hidden>
+            {summary.nextState === "open" ? nextGame.emoji : "🗺️"}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="display text-xs leading-relaxed">THE WORD ROAD</p>
+            <p className="text-xs text-ink-dim">
+              {collected < 3
+                ? `opens at 3 words — every word lays ${LEVELS_PER_WORD} levels`
+                : summary.nextState === "open"
+                  ? `level ${summary.next + 1} ready: ${nextGame.title} · ⭐ ${summary.stars}`
+                  : `${summary.wordsNeeded} ${summary.wordsNeeded === 1 ? "word" : "words"} to open level ${
+                      summary.next + 1
+                    } · ⭐ ${summary.stars}`}
+            </p>
+          </div>
+          <span className="text-brand-a" aria-hidden>
+            →
+          </span>
+        </GlassCard>
+      </Link>
 
       {/* collection teaser */}
       <Link href="/collection" className="mt-4 block">

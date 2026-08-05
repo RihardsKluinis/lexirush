@@ -52,7 +52,9 @@ export function ExampleSentences({ entry, compact = false }: { entry: VocabEntry
                       key={tokenIndex}
                       onClick={() => {
                         setSelected(selected?.token === token ? null : { token, exampleIndex });
-                        void speak(token.surface, entry.lang);
+                        // ja: speak the token's contextual kana reading — 何 is
+                        // なん in「何ですか」even though the word alone is なに
+                        void speak(entry.lang === "ja" && token.reading ? token.reading : token.surface, entry.lang);
                       }}
                       className={clsx("rounded-lg px-1 py-0.5 font-medium transition-colors", selected?.token === token ? "card-accent" : "hover:bg-[var(--block-pink)]")}
                     >

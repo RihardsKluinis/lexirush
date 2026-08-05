@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { AppShell } from "@/components/AppShell";
 import { GlowButton } from "@/components/ui/GlowButton";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { entriesForLang } from "@/data/vocab";
 import { sfx } from "@/lib/audio";
 import { useRequireOnboarding } from "@/lib/hooks";
@@ -192,6 +193,8 @@ interface Simulation {
 interface Engine {
   destroy: () => void;
   setAim: (ratio: number) => void;
+  /** end the run through the normal game-over path (map-challenge triumph) */
+  endRun: () => void;
 }
 
 const EMPTY_HUD: HudState = {
@@ -213,6 +216,14 @@ const BOSS_NAMES = ["PRISM WARDEN", "INK COLOSSUS", "VOID ARCHIVIST"];
 const GOOD_COLORS = ["#36d9ff", "#ffd24a", "#ff9ad5"];
 
 export default function LexiBlasterPage() {
+  return (
+    <Suspense fallback={null}>
+      <LexiBlaster />
+    </Suspense>
+  );
+}
+
+function LexiBlaster() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const reduceMotion = useReducedMotion();
@@ -236,6 +247,8 @@ export default function LexiBlasterPage() {
   const [target, setTarget] = useState<VocabEntry | null>(null);
   const [hud, setHud] = useState<HudState>(EMPTY_HUD);
   const [result, setResult] = useState<RunResult | null>(null);
+  const challenge = useLevelChallenge("cannon");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Engine | null>(null);
   const draggingRef = useRef(false);
@@ -248,11 +261,21 @@ export default function LexiBlasterPage() {
     if (pool.length < 2) return;
     sfx.tick();
     setResult(null);
+    setChResult(null);
     setHud(EMPTY_HUD);
     setTarget(null);
     setRunKey((key) => key + 1);
     setPhase("run");
   }, [pool.length]);
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(hud.score)) {
+      sfx.fanfare();
+      engineRef.current?.endRun();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hud.score, phase, challenge.active]);
 
   useEffect(() => {
     if (phase !== "run" || !canvasRef.current || pool.length < 2) return;
@@ -273,6 +296,7 @@ export default function LexiBlasterPage() {
           detail: `${nextResult.kills} blasted · ${nextResult.correct}/${nextResult.correct + nextResult.wrong || 0} gates · sector ${nextResult.sector}`,
           at: Date.now(),
         });
+        if (challenge.active) setChResult(challenge.finish(nextResult.score));
       },
     });
     engineRef.current = engine;
@@ -280,6 +304,7 @@ export default function LexiBlasterPage() {
       engine.destroy();
       engineRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, runKey, pool, reduceMotion, recordScore, lang]);
 
   const quitRun = () => {
@@ -316,6 +341,11 @@ export default function LexiBlasterPage() {
             <p className="display mt-5 text-[10px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score.toLocaleString()}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <div className="glass mt-7 w-full max-w-sm p-5 text-left">
@@ -383,6 +413,7 @@ export default function LexiBlasterPage() {
               {hud.score.toLocaleString()}
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={hud.score} />}
 
           <div className="relative min-h-0 flex-1 overflow-hidden border-[3px] border-[var(--outline)] bg-[#0d0820] shadow-[0_6px_0_var(--outline)]">
             <canvas
@@ -419,33 +450,46 @@ export default function LexiBlasterPage() {
         </div>
       )}
 
-      {phase === "over" && result && (
-        <div className="flex min-h-[75dvh] flex-col items-center justify-center py-8 text-center">
-          <div className="relative">
-            <BlasterMark defeated />
-            <span className="pop-text absolute -right-7 -top-2 rotate-6 text-sm">SYSTEM DOWN</span>
+      {phase === "over" && result &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex min-h-[75dvh] flex-col items-center justify-center gap-4 py-8 text-center">
+            <BlasterMark defeated={chResult.stars === 0} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={result.score}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={startRun}
+            />
           </div>
-          <p className="display mt-6 text-[10px] tracking-[0.2em] text-ink-faint">FINAL SCORE</p>
-          <p className="display score-bump mt-1 text-4xl text-brand-b">{result.score.toLocaleString()}</p>
-          <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 text-left">
-            <ResultStat label="SECTOR REACHED" value={result.sector.toString()} />
-            <ResultStat label="ENEMIES BLASTED" value={result.kills.toString()} />
-            <ResultStat label="GATES CORRECT" value={result.correct.toString()} good />
-            <ResultStat label="GATES MISSED" value={result.wrong.toString()} />
-          </div>
-          <p className="display mt-4 text-[10px] text-brand-c">+{result.xp} RUN XP COLLECTED</p>
-          <div className="mt-8 flex w-full max-w-sm flex-col gap-4">
-            <GlowButton size="lg" full onClick={startRun}>
-              ▶ REBOOT RUN
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                BACK TO ARCADE
+        ) : (
+          <div className="flex min-h-[75dvh] flex-col items-center justify-center py-8 text-center">
+            <div className="relative">
+              <BlasterMark defeated />
+              <span className="pop-text absolute -right-7 -top-2 rotate-6 text-sm">SYSTEM DOWN</span>
+            </div>
+            <p className="display mt-6 text-[10px] tracking-[0.2em] text-ink-faint">FINAL SCORE</p>
+            <p className="display score-bump mt-1 text-4xl text-brand-b">{result.score.toLocaleString()}</p>
+            <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3 text-left">
+              <ResultStat label="SECTOR REACHED" value={result.sector.toString()} />
+              <ResultStat label="ENEMIES BLASTED" value={result.kills.toString()} />
+              <ResultStat label="GATES CORRECT" value={result.correct.toString()} good />
+              <ResultStat label="GATES MISSED" value={result.wrong.toString()} />
+            </div>
+            <p className="display mt-4 text-[10px] text-brand-c">+{result.xp} RUN XP COLLECTED</p>
+            <div className="mt-8 flex w-full max-w-sm flex-col gap-4">
+              <GlowButton size="lg" full onClick={startRun}>
+                ▶ REBOOT RUN
               </GlowButton>
-            </Link>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  BACK TO ARCADE
+                </GlowButton>
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        ))}
     </AppShell>
   );
 }
@@ -532,7 +576,7 @@ function createEngine({
   onOver: (result: RunResult) => void;
 }): Engine {
   const context = canvas.getContext("2d");
-  if (!context) return { destroy: () => undefined, setAim: () => undefined };
+  if (!context) return { destroy: () => undefined, setAim: () => undefined, endRun: () => undefined };
 
   const firstTarget = pool[Math.floor(Math.random() * pool.length)];
   const sim: Simulation = {
@@ -615,10 +659,10 @@ function createEngine({
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
 
-  const finish = () => {
+  const finish = (victory = false) => {
     if (sim.ended) return;
     sim.ended = true;
-    sfx.collapse();
+    if (!victory) sfx.collapse();
     onOver({
       score: Math.round(sim.score),
       xp: sim.xp,
@@ -649,6 +693,7 @@ function createEngine({
     setAim: (ratio) => {
       sim.aimX = Math.max(sim.w * 0.1, Math.min(sim.w * 0.9, ratio * sim.w));
     },
+    endRun: () => finish(true),
     destroy: () => {
       if (stopped) return;
       stopped = true;

@@ -297,6 +297,12 @@ export interface UserProfile {
   onboarded: boolean;
   /** how target words are displayed per language */
   scriptPref?: ScriptPref;
+  /** the ~30s intro cinematic has been watched (or skipped) */
+  introSeen?: boolean;
+  /** missed days quietly forgiven by streak grace (YYYY-MM-DD, most recent last) */
+  streakGraceDays?: string[];
+  /** streak milestone chests already opened (their day thresholds) */
+  streakMilestonesClaimed?: number[];
 }
 
 export const DEFAULT_PROFILE: UserProfile = {
@@ -311,6 +317,9 @@ export const DEFAULT_PROFILE: UserProfile = {
   effectsVolume: 0.8,
   onboarded: false,
   scriptPref: DEFAULT_SCRIPT,
+  introSeen: false,
+  streakGraceDays: [],
+  streakMilestonesClaimed: [],
 };
 
 /** XP → level: level n needs n*100 XP beyond the previous */
@@ -327,3 +336,18 @@ export function levelFromXp(xp: number): { level: number; into: number; needed: 
 /** games open as soon as there's anything to play with — 2 collected words
     in the active language; no review requirement */
 export const GAME_UNLOCK = { wordsLearned: 2 };
+
+/* ── level map progress ─────────────────────────────────────── */
+
+export interface LevelProgress {
+  /** best star result (0 = attempted, never cleared) */
+  stars: 0 | 1 | 2 | 3;
+  bestScore: number;
+  /** total runs on this node, wins and losses */
+  attempts: number;
+  /** epoch ms of first clear (0 while uncleared) */
+  completedAt: number;
+}
+
+/** per-language map progress, keyed by node index */
+export type LevelsState = Partial<Record<Language, Record<number, LevelProgress>>>;

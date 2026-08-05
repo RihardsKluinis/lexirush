@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
@@ -8,6 +8,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
 import { PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
@@ -110,7 +111,15 @@ function buildRounds(pool: VocabEntry[], pref: ScriptPref, rand: () => number = 
   return rounds;
 }
 
-export default function SpellForge() {
+export default function SpellForgePage() {
+  return (
+    <Suspense fallback={null}>
+      <SpellForge />
+    </Suspense>
+  );
+}
+
+function SpellForge() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -134,6 +143,8 @@ export default function SpellForge() {
   const [completed, setCompleted] = useState(0);
   const [wrongTile, setWrongTile] = useState<number | null>(null);
   const [reveal, setReveal] = useState<null | { gained: number; perfect: boolean }>(null);
+  const challenge = useLevelChallenge("spell");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const roundStart = useRef(0);
   const roundWrong = useRef(false);
@@ -173,10 +184,21 @@ export default function SpellForge() {
     setCompleted(0);
     setWrongTile(null);
     setReveal(null);
+    setChResult(null);
     roundStart.current = performance.now();
     roundWrong.current = false;
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      if (advanceTimer.current) clearTimeout(advanceTimer.current);
+      sfx.fanfare();
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   const round = rounds[roundIdx];
 
@@ -239,6 +261,7 @@ export default function SpellForge() {
         detail: `${completed}/${rounds.length || ROUNDS} forged`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -261,6 +284,11 @@ export default function SpellForge() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 || forgeable < 1 ? (
             <div className="mt-8 w-full max-w-xs">
@@ -310,6 +338,7 @@ export default function SpellForge() {
               <span className="opacity-25">{"❤".repeat(Math.max(0, HEARTS - hearts))}</span>
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           {/* blueprint */}
           <GlassCard bright className="relative mt-3 px-4 py-4 text-center">
@@ -383,28 +412,41 @@ export default function SpellForge() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose={completed >= rounds.length && rounds.length > 0 ? "cheer" : "sad"} size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">
-            {completed >= rounds.length && rounds.length > 0 ? "SHIFT COMPLETE!" : "THE FORGE COOLED"}
-          </h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {completed}/{rounds.length} words forged
-          </p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ NEXT SHIFT
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "sad"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose={completed >= rounds.length && rounds.length > 0 ? "cheer" : "sad"} size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">
+              {completed >= rounds.length && rounds.length > 0 ? "SHIFT COMPLETE!" : "THE FORGE COOLED"}
+            </h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {completed}/{rounds.length} words forged
+            </p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ NEXT SHIFT
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }

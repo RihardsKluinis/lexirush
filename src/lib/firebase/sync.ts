@@ -4,7 +4,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { getFirebaseAuth, getFirebaseDb } from "./client";
 import { useLexi, type DayStats, type LexiState } from "../store";
-import { DEFAULT_PROFILE, type GameScore, type UserProfile, type WordProgress } from "../types";
+import { DEFAULT_PROFILE, type GameScore, type LevelsState, type UserProfile, type WordProgress } from "../types";
 
 /**
  * Local state is always used immediately. Once signed in, a single owner-only
@@ -20,6 +20,7 @@ interface CloudSnapshot {
   questsClaimed?: Record<string, string[]>;
   coins?: number;
   stickers?: Record<string, number>;
+  levels?: LevelsState;
   updatedAt?: number;
 }
 
@@ -94,7 +95,7 @@ export async function pushAll(): Promise<void> {
 
   const s = useLexi.getState();
   const snapshot: CloudSnapshot = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     profile: s.profile,
     progress: s.progress,
     scores: s.scores,
@@ -102,6 +103,7 @@ export async function pushAll(): Promise<void> {
     questsClaimed: s.questsClaimed,
     coins: s.coins,
     stickers: s.stickers,
+    levels: s.levels,
     updatedAt: Date.now(),
   };
 
@@ -163,6 +165,7 @@ function applyCloudSnapshot(remote: CloudSnapshot, useLocalFallback: boolean): v
         questsClaimed: {},
         coins: 0,
         stickers: {},
+        levels: {} as LevelsState,
       };
   const next: Partial<LexiState> = {
     profile: remote.profile ?? fallback.profile,
@@ -172,6 +175,7 @@ function applyCloudSnapshot(remote: CloudSnapshot, useLocalFallback: boolean): v
     questsClaimed: remote.questsClaimed ?? fallback.questsClaimed,
     coins: typeof remote.coins === "number" ? remote.coins : fallback.coins,
     stickers: remote.stickers ?? fallback.stickers,
+    levels: remote.levels ?? fallback.levels,
   };
 
   useLexi.setState(next);

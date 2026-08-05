@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
@@ -8,6 +8,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
+import { ChallengeBanner, ChallengeChip, ChallengeFinish, ChallengeResult, useLevelChallenge } from "@/components/LevelChallenge";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
@@ -69,7 +70,15 @@ function radiusFor(label: string, gold: boolean): number {
   return Math.min(46, Math.max(30, 22 + [...label].length * 3));
 }
 
-export default function WordDrop() {
+export default function WordDropPage() {
+  return (
+    <Suspense fallback={null}>
+      <WordDrop />
+    </Suspense>
+  );
+}
+
+function WordDrop() {
   const ready = useRequireOnboarding();
   const router = useRouter();
   const progress = useLexi((s) => s.progress);
@@ -99,6 +108,8 @@ export default function WordDrop() {
   const [danger, setDanger] = useState(false);
   const [shake, setShake] = useState(false);
   const [lineFrac, setLineFrac] = useState(BASE_LINE_FRAC);
+  const challenge = useLevelChallenge("drop");
+  const [chResult, setChResult] = useState<ChallengeFinish | null>(null);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const aimRef = useRef<HTMLDivElement>(null);
@@ -193,10 +204,20 @@ export default function WordDrop() {
     setDanger(false);
     setShake(false);
     setLineFrac(BASE_LINE_FRAC);
+    setChResult(null);
     setCurrent(rollBubble());
     setNext(rollBubble());
     setPhase("run");
   };
+
+  /* map challenge: hitting the 3★ score ends the run in triumph */
+  useEffect(() => {
+    if (phase === "run" && challenge.active && challenge.shouldEnd(points)) {
+      sfx.fanfare();
+      setPhase("over");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [points, phase, challenge.active]);
 
   const addFx = (x: number, y: number, text: string) => {
     const item = { key: fxKey.current++, x, y, text };
@@ -471,6 +492,7 @@ export default function WordDrop() {
         detail: `${merges} merges`,
         at: Date.now(),
       });
+      if (challenge.active) setChResult(challenge.finish(points));
     }
     if (phase !== "over") recordedRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -495,6 +517,11 @@ export default function WordDrop() {
             <p className="display mt-4 text-[11px] text-ink-faint">
               BEST <span className="text-brand-b">{best.score}</span> · {best.detail}
             </p>
+          )}
+          {challenge.active && challenge.spec && (
+            <div className="mt-5 w-full max-w-xs">
+              <ChallengeBanner spec={challenge.spec} />
+            </div>
           )}
           {playable < 2 ? (
             <NotEnoughWords playable={playable} langName={meta.name} />
@@ -535,6 +562,7 @@ export default function WordDrop() {
               </span>
             </div>
           </div>
+          {challenge.active && challenge.spec && <ChallengeChip spec={challenge.spec} score={points} />}
 
           <div className="mt-2 flex items-center gap-2 text-[9px] text-ink-faint">
             <span className="display shrink-0">JAR PRESSURE</span>
@@ -622,26 +650,39 @@ export default function WordDrop() {
       )}
 
       {/* ── over ── */}
-      {phase === "over" && (
-        <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-          <Mascot pose="sad" size={80} />
-          <h1 className="display mt-5 text-xl text-brand-a">THE JAR OVERFLOWED!</h1>
-          <p className="mt-3 text-lg text-ink-dim">
-            <span className="display text-brand-b">{points} PTS</span> · {merges} pairs merged
-          </p>
-          {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
-          <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
-            <GlowButton size="lg" full onClick={start}>
-              ▶ FRESH JAR
-            </GlowButton>
-            <Link href="/games">
-              <GlowButton variant="glass" full>
-                ARCADE
-              </GlowButton>
-            </Link>
+      {phase === "over" &&
+        (challenge.active && challenge.spec && chResult ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
+            <Mascot pose={chResult.stars > 0 ? "cheer" : "happy"} size={80} />
+            <ChallengeResult
+              spec={challenge.spec}
+              lang={challenge.lang}
+              score={points}
+              result={chResult}
+              isFirstWin={challenge.isFirstWin}
+              onRetry={start}
+            />
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <Mascot pose="sad" size={80} />
+            <h1 className="display mt-5 text-xl text-brand-a">THE JAR OVERFLOWED!</h1>
+            <p className="mt-3 text-lg text-ink-dim">
+              <span className="display text-brand-b">{points} PTS</span> · {merges} pairs merged
+            </p>
+            {best && points > best.score && <p className="pop-text display mt-2 text-[11px]">NEW BEST!</p>}
+            <div className="mt-8 flex w-full max-w-xs flex-col gap-4">
+              <GlowButton size="lg" full onClick={start}>
+                ▶ FRESH JAR
+              </GlowButton>
+              <Link href="/games">
+                <GlowButton variant="glass" full>
+                  ARCADE
+                </GlowButton>
+              </Link>
+            </div>
+          </div>
+        ))}
     </AppShell>
   );
 }
