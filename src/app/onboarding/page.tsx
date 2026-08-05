@@ -7,6 +7,7 @@ import { Language, LANGUAGE_META, LANGUAGES } from "@/lib/types";
 import { useLexi } from "@/lib/store";
 import { clsx } from "@/lib/clsx";
 import { sfx } from "@/lib/audio";
+import { useRequireAuth } from "@/lib/hooks";
 
 const GOALS = [
   { words: 3, label: "Browsing", blurb: "a few pieces now and then" },
@@ -16,6 +17,7 @@ const GOALS = [
 
 export default function Onboarding() {
   const router = useRouter();
+  const authenticated = useRequireAuth();
   const completeOnboarding = useLexi((s) => s.completeOnboarding);
   const [step, setStep] = useState(0);
   const [lang, setLang] = useState<Language | null>(null);
@@ -35,6 +37,8 @@ export default function Onboarding() {
     }
     setStep((s) => s + 1);
   };
+
+  if (!authenticated) return null;
 
   return (
     <div className={clsx("relative flex-1", accentClass)}>
@@ -175,8 +179,7 @@ export default function Onboarding() {
                     className="w-full rounded-[24px] border-[1.5px] border-glass-border bg-glass px-6 py-5 text-lg font-semibold text-ink placeholder:text-ink-faint outline-none focus:edge-glow"
                   />
                   <p className="mt-3 px-2 text-xs text-ink-faint">
-                    Everything is stored privately on your device. Connect an account later in Settings to sync across
-                    devices.
+                    Your profile and learning progress will be saved to your signed-in account.
                   </p>
                 </motion.div>
               </Step>

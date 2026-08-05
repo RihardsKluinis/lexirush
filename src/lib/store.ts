@@ -49,6 +49,7 @@ export interface LexiState {
   applyReview: (result: ReviewResult) => void;
   setDifficult: (wordId: string, difficult: boolean) => void;
   setShelved: (wordId: string, shelved: boolean) => void;
+  setMastered: (wordId: string) => void;
   setScriptPref: (patch: Partial<ScriptPref>) => void;
   markSketched: (wordId: string) => void;
   unmarkSketched: (wordId: string) => void;
@@ -174,6 +175,26 @@ export const useLexi = create<LexiState>()(
           return { progress: { ...s.progress, [wordId]: { ...prev, shelved } } };
         }),
 
+      setMastered: (wordId) =>
+        set((s) => {
+          const prev = s.progress[wordId];
+          if (!prev) return s;
+          const now = Date.now();
+          return {
+            progress: {
+              ...s.progress,
+              [wordId]: {
+                ...prev,
+                stage: "mastered",
+                streak: Math.max(prev.streak, 4),
+                intervalMin: Math.max(prev.intervalMin, 30 * 24 * 60),
+                dueAt: now + 30 * 24 * 60 * 60_000,
+                shelved: true,
+              },
+            },
+          };
+        }),
+
       setScriptPref: (patch) =>
         set((s) => ({
           profile: { ...s.profile, scriptPref: { ...(s.profile.scriptPref ?? DEFAULT_SCRIPT), ...patch } },
@@ -260,7 +281,12 @@ export function progressForLang(progress: Record<string, WordProgress>, lang: La
 }
 
 export function dueWords(progress: Record<string, WordProgress>, lang: Language, now = Date.now()): WordProgress[] {
-  return sortDue(progressForLang(progress, lang).filter((p) => isDue(p, now)), now);
+  return sortDue(progressForLang(progress, lang).filter((p) => isActiveLearningWord(p) && isDue(p, now)), now);
+}
+
+/** Words that can appear in practice and learning games. */
+export function isActiveLearningWord(progress: WordProgress): boolean {
+  return !progress.shelved && progress.stage !== "mastered";
 }
 
 export function learnedCount(progress: Record<string, WordProgress>, lang: Language): number {
@@ -278,7 +304,7 @@ export function shelvedCount(progress: Record<string, WordProgress>, lang: Langu
 
 /** collected words that are still active in games (not shelved) */
 export function playableCount(progress: Record<string, WordProgress>, lang: Language): number {
-  return progressForLang(progress, lang).filter((p) => !p.shelved).length;
+  return progressForLang(progress, lang).filter(isActiveLearningWord).length;
 }
 
 export function masteryPercent(progress: Record<string, WordProgress>, lang: Language): number {

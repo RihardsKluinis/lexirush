@@ -257,6 +257,8 @@ export type ReviewMode =
   | "flashcard" // memory card: see the word, flip to reveal, self-rate
   | "sketch-to-english" // target word + sketch → type English
   | "sketch-to-target" // English + sketch → type target
+  | "type-target-to-english" // target word → type English
+  | "type-english-to-target" // English → type target word
   | "mc-target-to-english" // target → choose English
   | "mc-english-to-target" // English → choose target
   | "audio-identify" // hear it → pick the word
@@ -274,7 +276,7 @@ export interface ReviewResult {
 }
 
 export interface GameScore {
-  game: "tower" | "army" | "blitz" | "whack" | "meteor" | "pairs" | "spell" | "ninja" | "drop";
+  game: "tower" | "army" | "blitz" | "whack" | "meteor" | "pairs" | "spell" | "ninja" | "drop" | "cannon" | "horde";
   lang: Language;
   score: number;
   detail: string;

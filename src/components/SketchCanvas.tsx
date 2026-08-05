@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GlowButton } from "./ui/GlowButton";
 import { clsx } from "@/lib/clsx";
+import type { MemoryHint } from "@/lib/sketches";
 
 const COLORS = ["#fdf2ff", "#ff6bc1", "#7cb8ff", "#ffd24a"];
 
@@ -14,10 +15,14 @@ export function SketchCanvas({
   onSave,
   onSkip,
   initialBlob,
+  initialText = "",
+  canShare = false,
 }: {
-  onSave: (blob: Blob) => void;
+  onSave: (hint: MemoryHint, share: boolean) => void | Promise<void>;
   onSkip?: () => void;
   initialBlob?: Blob | null;
+  initialText?: string;
+  canShare?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [color, setColor] = useState(0);
@@ -25,6 +30,9 @@ export function SketchCanvas({
   const drawing = useRef(false);
   const [hasInk, setHasInk] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [text, setText] = useState(initialText);
+  const [share, setShare] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -111,26 +119,41 @@ export function SketchCanvas({
     redraw();
   };
 
+  const finishSave = async (image: Blob | null) => {
+    try {
+      setError(null);
+      await onSave({ image, text: text.trim() }, share);
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "This hint could not be saved.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const save = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     setSaving(true);
+    if (!hasInk) {
+      void finishSave(null);
+      return;
+    }
     canvas.toBlob((blob) => {
-      setSaving(false);
-      if (blob) onSave(blob);
-    }, "image/png");
+      if (blob) void finishSave(blob);
+      else setSaving(false);
+    }, "image/webp", 0.82);
   };
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-[24px] border-[1.5px] border-glass-border bg-glass-strong">
+      <div className="relative overflow-hidden rounded-[24px] border-[3px] border-brand-a bg-glass-strong edge-glow">
         <canvas
           ref={canvasRef}
           onPointerDown={start}
           onPointerMove={move}
           onPointerUp={end}
           onPointerLeave={end}
-          className="h-56 w-full touch-none cursor-crosshair"
+          className="h-64 w-full touch-none cursor-crosshair"
           aria-label="Drawing canvas for your memory hint"
         />
         {!hasInk && (
@@ -139,6 +162,18 @@ export function SketchCanvas({
           </p>
         )}
       </div>
+      <label className="mt-3 block">
+        <span className="display text-[9px] text-brand-a">TEXT MEMORY HINT</span>
+        <textarea
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          maxLength={180}
+          rows={3}
+          placeholder="Write a phrase, story, sound-alike, or anything that helps you remember…"
+          className="glass mt-2 w-full resize-none rounded-2xl px-4 py-3 text-sm leading-relaxed text-ink outline-none focus:edge-glow"
+        />
+        <span className="mt-1 block text-right text-[10px] text-ink-faint">{text.length}/180 · drawing, text, or both</span>
+      </label>
       <div className="mt-3 flex items-center gap-2">
         <div className="flex gap-1.5" role="radiogroup" aria-label="Pen color">
           {COLORS.map((c, i) => (
@@ -170,10 +205,22 @@ export function SketchCanvas({
             Skip
           </GlowButton>
         )}
-        <GlowButton full onClick={save} disabled={!hasInk || saving}>
+        <GlowButton full onClick={save} disabled={(!hasInk && !text.trim()) || saving}>
           {saving ? "Saving…" : "Save hint"}
         </GlowButton>
       </div>
+      {canShare && (
+        <label className="mt-3 flex cursor-pointer items-start gap-2 rounded-2xl tint px-4 py-3 text-xs text-ink-dim">
+          <input
+            type="checkbox"
+            checked={share}
+            onChange={(event) => setShare(event.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-[var(--acc-a)]"
+          />
+          <span>Share this hint anonymously with signed-in learners.</span>
+        </label>
+      )}
+      {error && <p role="alert" className="mt-3 text-center text-xs text-bad">{error}</p>}
     </div>
   );
 }

@@ -10,12 +10,14 @@ import { WordRow } from "@/components/WordRow";
 import { Mascot } from "@/components/Mascot";
 import { ScriptToggle } from "@/components/ScriptToggle";
 import { useRequireOnboarding } from "@/lib/hooks";
-import { useLexi } from "@/lib/store";
+import { isActiveLearningWord, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import { LANGUAGE_META, LANGUAGES } from "@/lib/types";
+import { mulberry32, shuffled } from "@/lib/random";
 import { clsx } from "@/lib/clsx";
 
 type Filter = "all" | "learning" | "shelf" | "tricky";
+type Sort = "original" | "latest" | "mastery" | "random";
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "Everything" },
@@ -24,12 +26,23 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "tricky", label: "Tricky" },
 ];
 
+const SORTS: { id: Sort; label: string }[] = [
+  { id: "original", label: "Original" },
+  { id: "latest", label: "Latest encountered" },
+  { id: "mastery", label: "Needs practice first" },
+  { id: "random", label: "Random" },
+];
+
+const STAGE_RANK = { new: 0, learning: 1, reviewing: 2, mastered: 3 } as const;
+
 export default function CollectionPage() {
   const ready = useRequireOnboarding();
   const profile = useLexi((s) => s.profile);
   const progress = useLexi((s) => s.progress);
   const setLastActiveLang = useLexi((s) => s.setLastActiveLang);
   const [filter, setFilter] = useState<Filter>("all");
+  const [sort, setSort] = useState<Sort>("original");
+  const [randomSeed, setRandomSeed] = useState(() => Date.now());
 
   if (!ready) return null;
 
@@ -41,11 +54,31 @@ export default function CollectionPage() {
 
   const filtered = collected.filter((e) => {
     const p = progress[e.id];
-    if (filter === "learning") return !p.shelved;
+    if (filter === "learning") return isActiveLearningWord(p);
     if (filter === "shelf") return p.shelved;
     if (filter === "tricky") return p.difficult;
     return true;
   });
+
+  const sorted = [...filtered];
+  if (sort === "original") sorted.sort((a, b) => a.freqRank - b.freqRank);
+  if (sort === "latest") sorted.sort((a, b) => progress[b.id].learnedAt - progress[a.id].learnedAt);
+  if (sort === "mastery") {
+    sorted.sort((a, b) => {
+      const aProgress = progress[a.id];
+      const bProgress = progress[b.id];
+      return (
+        Number(bProgress.difficult) - Number(aProgress.difficult) ||
+        STAGE_RANK[aProgress.stage] - STAGE_RANK[bProgress.stage] ||
+        aProgress.streak - bProgress.streak ||
+        aProgress.reps - bProgress.reps ||
+        aProgress.learnedAt - bProgress.learnedAt
+      );
+    });
+  }
+  if (sort === "random") {
+    sorted.splice(0, sorted.length, ...shuffled(sorted, mulberry32(randomSeed)));
+  }
 
   return (
     <AppShell accentClass={meta.accentClass}>
@@ -111,6 +144,30 @@ export default function CollectionPage() {
             ))}
           </div>
 
+          <div className="mb-4">
+            <p className="display mb-2 text-[9px] text-ink-faint">SORT SHELF</p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Sort shelf">
+              {SORTS.map((option) => (
+                <button
+                  key={option.id}
+                  onClick={() => {
+                    if (option.id === "random") setRandomSeed(Date.now());
+                    setSort(option.id);
+                  }}
+                  aria-pressed={sort === option.id}
+                  className={clsx(
+                    "pressable rounded-full border-[1.5px] px-3 py-1.5 text-[11px] font-bold",
+                    sort === option.id
+                      ? "card-accent border-glass-border"
+                      : "border-[var(--glass-border-soft)] bg-glass text-ink-dim hover:text-ink"
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {filtered.length === 0 ? (
             <GlassCard className="p-6 text-center">
               <p className="text-sm text-ink-faint">
@@ -123,7 +180,7 @@ export default function CollectionPage() {
             </GlassCard>
           ) : (
             <div className="flex flex-col gap-3">
-              {filtered.map((e, i) => (
+              {sorted.map((e, i) => (
                 <WordRow key={e.id} entry={e} progress={progress[e.id]} blockIndex={i} />
               ))}
             </div>

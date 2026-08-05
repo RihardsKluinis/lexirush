@@ -172,7 +172,7 @@ export default function WordBlitz() {
   const urgent = timeLeft <= 10;
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

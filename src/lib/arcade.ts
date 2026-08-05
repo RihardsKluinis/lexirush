@@ -111,6 +111,26 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     block: "yellow",
     isNew: true,
   },
+  {
+    id: "horde",
+    href: "/games/horde",
+    emoji: "🪖",
+    title: "Horde Rush",
+    blurb: "Mob-control bridge rush — steer a growing Pip horde, read the overhead sign and crash through the right word gate. Jackpot multipliers, barrels, and a red WALL at every stage end.",
+    hook: "Grow the horde, crush the wall",
+    block: "mint",
+    isNew: true,
+  },
+  {
+    id: "cannon",
+    href: "/games/cannon",
+    emoji: "💥",
+    title: "Lexi Blaster",
+    blurb: "Infinite word shooter — steer the Lexi Cannon, melt enemy rows, break the right translation gates and build a Pip army for escalating bosses.",
+    hook: "Blast, multiply, survive",
+    block: "lilac",
+    isNew: true,
+  },
 ];
 
 export function gameMeta(id: GameId): ArcadeGameMeta {

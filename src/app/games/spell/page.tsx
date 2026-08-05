@@ -9,7 +9,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot, PixelSparkle } from "@/components/Mascot";
 import { PixelBurst } from "@/components/Juice";
 import { useRequireOnboarding } from "@/lib/hooks";
-import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
+import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import {
   DEFAULT_SCRIPT,
@@ -141,7 +141,7 @@ export default function SpellForge() {
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const playablePool = useMemo(
-    () => entriesForLang(lang).filter((e) => progress[e.id] && !progress[e.id].shelved),
+    () => entriesForLang(lang).filter((e) => progress[e.id] && isActiveLearningWord(progress[e.id])),
     [lang, progress]
   );
   const forgeable = useMemo(
@@ -247,7 +247,7 @@ export default function SpellForge() {
   if (!ready || !unlock.unlocked) return null;
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

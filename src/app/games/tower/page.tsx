@@ -390,7 +390,7 @@ export default function TowerStack() {
   const starsShown = Math.min(STARS.length, level * 4);
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

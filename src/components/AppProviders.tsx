@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { useLexi } from "@/lib/store";
 import { configureSfx, primeAudio } from "@/lib/audio";
-import { startSync } from "@/lib/supabase/sync";
+import { startSync } from "@/lib/firebase/sync";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const soundEnabled = useLexi((s) => s.profile.soundEnabled);

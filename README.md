@@ -26,7 +26,7 @@ own shelf**.
 | **Mini-games** | Unlock at just **2 collected words** in the active language; question pools draw **exclusively from your own words** (option grid shrinks to match a tiny collection). **Tower Stack**: stack blocks, streak multipliers, seeded daily challenge, fail-state review of the missed word. **Word Army**: deterministic multiplier gates, wedge formation growth, boss-gate clash |
 | **Audio** | **Native pronunciation for every word & sentence** — an on-device Web Speech voice when available, otherwise a native clip from the `/api/tts` proxy. Japanese & Chinese speak even with no OS voice pack. Pre-generated clips (`public/tts/`) + a service-worker audio cache make it work **offline**; slow replay throughout |
 | **PWA** | Manifest + service worker (shell precache, offline review of learned words), installable on iOS/Android |
-| **Accounts (optional)** | Supabase magic-link auth, Postgres progress sync, private sketch bucket — all guarded by RLS |
+| **Accounts (optional)** | Firebase auth and Firestore sync for profile, learning progress, scores, coins, stickers, and quests; sketches stay private on each device |
 | **Accessibility** | prefers-reduced-motion respected everywhere, focus-visible rings, no color-only feedback, ARIA on interactive widgets |
 
 ## Tech stack
@@ -35,7 +35,7 @@ own shelf**.
 - **Tailwind CSS v4** with a CSS-variable design-token system (`src/app/globals.css`)
 - **Framer Motion** for UI motion; **GSAP** for game juice (shake, particles)
 - **Zustand** (persisted) for game/learning state
-- **Supabase** (optional) for auth, Postgres, and sketch storage
+- **Firebase** (optional) for auth and cross-device progress sync
 
 ## Quick start
 
@@ -53,6 +53,7 @@ progress in `localStorage`, sketches in IndexedDB.
 npm run build && npm start
 ```
 
+<!-- Legacy Supabase setup retained for migration reference.
 ## Enabling Supabase (optional cloud sync)
 
 1. Create a project at [supabase.com](https://supabase.com).
@@ -71,6 +72,30 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 4. Restart. Users can now sign in via magic link in **Settings → Account & sync**.
    Local storage stays the source of truth; the client pushes debounced snapshots
    and merges on sign-in (freshest review wins).
+
+-->
+
+## Enabling Firebase (optional cloud sync)
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com/) and register a **Web app**.
+2. Enable **Authentication → Email/Password** and **Google**, then create a **Cloud Firestore** database.
+3. In Firestore Rules, publish owner-only access for each learner document:
+
+```txt
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+4. Copy `.env.example` to `.env.local`, then add the public Firebase web-app configuration from **Project settings → Your apps**.
+5. Add the same `NEXT_PUBLIC_FIREBASE_*` values in Vercel before deploying. Add the deployed domain to Firebase Authentication's authorized domains.
+
+Account data remains local-first and syncs after sign-in. Firebase's free Spark plan supports Authentication and Firestore for small tests. Sketches remain in IndexedDB because Firebase Cloud Storage requires a billing-enabled plan.
 
 ## Content & data strategy
 
@@ -132,9 +157,8 @@ src/
     answers.ts              # per-language normalization (romaji→kana, pinyin tones)
     audio.ts                # Web Speech + synthesized SFX (no audio assets)
     store.ts                # persisted Zustand store + selectors
-    sketches.ts             # IndexedDB sketches (+ best-effort cloud upload)
-    supabase/               # optional client + push/pull sync
-supabase/migrations/        # schema + RLS + storage policies
+    sketches.ts             # IndexedDB sketches (device-local on the free plan)
+    firebase/               # optional Firebase client + Firestore sync
 scripts/ingest/             # content pipeline (see its README)
 public/sw.js                # offline service worker
 ```
@@ -148,6 +172,7 @@ type), body is DM Sans. Language accents remap `--acc-a/--acc-b/--acc-pastel` vi
 `.lang-fr` (cobalt/sky), `.lang-ja` (rose/pink), `.lang-zh` (amber/mustard) —
 components are accent-agnostic.
 
+<!-- Legacy deployment notes retained for migration reference.
 ## Deployment
 
 Works on any Node 18.18+ host with **server functions** — the app has a dynamic API
@@ -166,6 +191,18 @@ a VPS) work too: `npm run build && npm start`.
 
 **Note:** `@supabase/supabase-js` v2.110 prefers Node ≥22 (warns on 20). Use a Node 22
 build image to remove the warning.
+
+-->
+
+## Deployment
+
+Vercel is recommended because LexiRush includes the dynamic `/api/tts` route.
+
+1. Push the repository to GitHub or GitLab and import it in [Vercel](https://vercel.com).
+2. In **Settings → Environment Variables**, add every `NEXT_PUBLIC_FIREBASE_*` value from `.env.example`.
+3. Deploy, then add the resulting `*.vercel.app` hostname to Firebase Authentication's authorized domains.
+
+No Firebase values are required for an anonymous, device-local test. HTTPS on Vercel also enables PWA installation.
 
 ## Roadmap notes
 

@@ -9,7 +9,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
 import { useRequireOnboarding } from "@/lib/hooks";
-import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
+import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import { DEFAULT_SCRIPT, displayUsesCjk, displayWord, LANGUAGE_META, VocabEntry } from "@/lib/types";
 import { hashSeed, shuffled } from "@/lib/random";
@@ -21,7 +21,7 @@ import { clsx } from "@/lib/clsx";
  *
  * A physics jar. Word bubbles and meaning bubbles drop where you aim;
  * when a word touches ITS OWN translation they fuse into a gold orb
- * (+points, chain bonus). Two gold orbs touching burst and clear space.
+ * (+points, chain bonus). Three connected gold stars burst and clear space.
  * Wrong pairs just stack — and the jar keeps filling. Anything resting
  * above the line for a couple of seconds ends the run.
  */
@@ -29,10 +29,18 @@ import { clsx } from "@/lib/clsx";
 const GRAV = 1500;
 const BOUNCE = 0.25;
 const FRICTION = 0.995;
-const LINE_FRAC = 0.2; // overflow line, fraction of jar height from top
-const OVER_MS = 2200;
+const BASE_LINE_FRAC = 0.2;
+const MAX_LINE_FRAC = 0.42;
+const PRESSURE_EVERY_DROPS = 4;
+const PRESSURE_STEP = 0.025;
+const PAIR_RELIEF = 0.008;
+const BURST_RELIEF = 0.055;
+const OVER_MS = 1400;
 const CHAIN_MS = 1400;
 const RUN_ENTRIES = 6; // distinct words in play per run
+const GOLD_BURST_COUNT = 3;
+const MATCH_QUEUE_CHANCE = 0.38;
+const DROP_COOLDOWN_MS = 180;
 
 type Phase = "menu" | "run" | "over";
 
@@ -76,7 +84,7 @@ export default function WordDrop() {
   const best = bestScore(scores, "drop");
 
   const pool = useMemo(
-    () => entriesForLang(lang).filter((e) => progress[e.id] && !progress[e.id].shelved),
+    () => entriesForLang(lang).filter((e) => progress[e.id] && isActiveLearningWord(progress[e.id])),
     [lang, progress]
   );
 
@@ -90,6 +98,7 @@ export default function WordDrop() {
   const [fx, setFx] = useState<Fx[]>([]);
   const [danger, setDanger] = useState(false);
   const [shake, setShake] = useState(false);
+  const [lineFrac, setLineFrac] = useState(BASE_LINE_FRAC);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const aimRef = useRef<HTMLDivElement>(null);
@@ -100,19 +109,33 @@ export default function WordDrop() {
   const els = useRef(new Map<number, HTMLDivElement>());
   const aimX = useRef(0.5); // 0..1 across the jar
   const overflowAcc = useRef(0);
+  const pressureRef = useRef(BASE_LINE_FRAC);
+  const dropsTowardPressure = useRef(0);
+  const dropLocked = useRef(false);
+  const dropUnlockTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastMerge = useRef(0);
   const chainRef = useRef(0);
+  const burstingGold = useRef(new Set<number>());
   const runEntries = useRef<VocabEntry[]>([]);
   const bubblesRef = useRef<Bubble[]>([]);
-  bubblesRef.current = bubbles;
   const phaseRef = useRef(phase);
-  phaseRef.current = phase;
+
+  useEffect(() => {
+    bubblesRef.current = bubbles;
+    phaseRef.current = phase;
+  }, [bubbles, phase]);
 
   useEffect(() => {
     if (ready && !unlock.unlocked) router.replace("/games");
   }, [ready, unlock.unlocked, router]);
 
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      if (dropUnlockTimer.current) clearTimeout(dropUnlockTimer.current);
+    },
+    []
+  );
 
   const makeBubble = useCallback(
     (entry: VocabEntry, side: "word" | "meaning"): Bubble => ({
@@ -131,7 +154,7 @@ export default function WordDrop() {
   /** bias the queue toward completing pairs already sitting in the jar */
   const rollBubble = useCallback((): Bubble => {
     const inJar = bubblesRef.current.filter((b) => !b.gold && !b.popping);
-    if (inJar.length > 0 && Math.random() < 0.6) {
+    if (inJar.length > 0 && Math.random() < MATCH_QUEUE_CHANCE) {
       const pick = inJar[Math.floor(Math.random() * inJar.length)];
       const entry = runEntries.current.find((e) => e.id === pick.entryId);
       if (entry) return makeBubble(entry, pick.side === "word" ? "meaning" : "word");
@@ -152,9 +175,15 @@ export default function WordDrop() {
     runEntries.current = unique.slice(0, Math.max(2, Math.min(RUN_ENTRIES, unique.length)));
     bodies.current.clear();
     els.current.clear();
+    bubblesRef.current = [];
     overflowAcc.current = 0;
+    pressureRef.current = BASE_LINE_FRAC;
+    dropsTowardPressure.current = 0;
+    dropLocked.current = false;
+    if (dropUnlockTimer.current) clearTimeout(dropUnlockTimer.current);
     lastMerge.current = 0;
     chainRef.current = 0;
+    burstingGold.current.clear();
     aimX.current = 0.5;
     setBubbles([]);
     setPoints(0);
@@ -163,6 +192,7 @@ export default function WordDrop() {
     setFx([]);
     setDanger(false);
     setShake(false);
+    setLineFrac(BASE_LINE_FRAC);
     setCurrent(rollBubble());
     setNext(rollBubble());
     setPhase("run");
@@ -176,6 +206,7 @@ export default function WordDrop() {
 
   const removeBubble = (id: number, after = 0) => {
     const drop = () => {
+      burstingGold.current.delete(id);
       bodies.current.delete(id);
       els.current.delete(id);
       setBubbles((list) => list.filter((b) => b.id !== id));
@@ -184,18 +215,33 @@ export default function WordDrop() {
     else drop();
   };
 
+  const changePressure = useCallback((amount: number) => {
+    const next = Math.min(MAX_LINE_FRAC, Math.max(BASE_LINE_FRAC, pressureRef.current + amount));
+    pressureRef.current = next;
+    setLineFrac(next);
+  }, []);
+
   const dropCurrent = useCallback(() => {
     const field = fieldRef.current;
-    if (!field || !current || phaseRef.current !== "run") return;
+    if (!field || !current || !next || phaseRef.current !== "run" || dropLocked.current) return;
+    dropLocked.current = true;
+    dropUnlockTimer.current = setTimeout(() => {
+      dropLocked.current = false;
+    }, DROP_COOLDOWN_MS);
     const W = field.clientWidth;
     const r = radiusFor(current.label, false);
     const x = Math.min(W - r - 4, Math.max(r + 4, aimX.current * W));
     bodies.current.set(current.id, { x, y: r + 6, vx: 0, vy: 120, r });
     setBubbles((list) => [...list, current]);
+    dropsTowardPressure.current += 1;
+    if (dropsTowardPressure.current >= PRESSURE_EVERY_DROPS) {
+      dropsTowardPressure.current = 0;
+      changePressure(PRESSURE_STEP);
+    }
     sfx.stack();
     setCurrent(next);
     setNext(rollBubble());
-  }, [current, next, rollBubble]);
+  }, [changePressure, current, next, rollBubble]);
 
   /* physics + merges + overflow */
   useEffect(() => {
@@ -212,7 +258,7 @@ export default function WordDrop() {
       }
       const W = field.clientWidth;
       const H = field.clientHeight;
-      const lineY = H * LINE_FRAC;
+      const lineY = H * pressureRef.current;
 
       // integrate + walls
       for (const b of bodies.current.values()) {
@@ -264,8 +310,9 @@ export default function WordDrop() {
         }
       }
 
-      // merge check: one merge per frame keeps everything sane
+      // Merge one matching word pair per frame.
       const list = bubblesRef.current;
+      let mergedThisFrame = false;
       outer: for (let i = 0; i < list.length; i++) {
         for (let j = i + 1; j < list.length; j++) {
           const A = list[i];
@@ -279,8 +326,7 @@ export default function WordDrop() {
           if (Math.sqrt(dx * dx + dy * dy) > a.r + b.r + 2) continue;
 
           const isPair = !A.gold && !B.gold && A.entryId === B.entryId && A.side !== B.side;
-          const isGoldFuse = A.gold && B.gold;
-          if (!isPair && !isGoldFuse) continue;
+          if (!isPair) continue;
 
           const mx = (a.x + b.x) / 2;
           const my = (a.y + b.y) / 2;
@@ -289,40 +335,89 @@ export default function WordDrop() {
           lastMerge.current = now;
           setChain(chainRef.current);
 
-          if (isPair) {
-            const entry = runEntries.current.find((e) => e.id === A.entryId);
-            const gained = 20 + (chainRef.current - 1) * 10;
-            sfx.correct();
-            if (chainRef.current >= 2) sfx.levelUp();
-            setPoints((p) => p + gained);
-            setMerges((m) => m + 1);
-            addFx(mx, my, chainRef.current >= 2 ? `CHAIN ×${chainRef.current}! +${gained}` : `+${gained}`);
-            removeBubble(A.id);
-            removeBubble(B.id);
-            const goldBubble: Bubble = {
-              id: idRef.current++,
-              entryId: A.entryId,
-              side: "word",
-              label: entry ? displayWord(entry, scriptPref) : A.label,
-              cjk: entry ? displayUsesCjk(entry, scriptPref) : A.cjk,
-              hue: "#ffd24a",
-              gold: true,
-              popping: false,
-            };
-            bodies.current.set(goldBubble.id, { x: mx, y: my, vx: 0, vy: -140, r: radiusFor("", true) });
-            setBubbles((l) => [...l.filter((x) => x.id !== A.id && x.id !== B.id), goldBubble]);
-          } else {
-            const gained = 60 + (chainRef.current - 1) * 15;
-            sfx.fanfare();
-            setPoints((p) => p + gained);
-            addFx(mx, my, `GOLD BURST! +${gained}`);
-            setBubbles((l) =>
-              l.map((x) => (x.id === A.id || x.id === B.id ? { ...x, popping: true } : x))
-            );
-            removeBubble(A.id, 300);
-            removeBubble(B.id, 300);
-          }
+          const entry = runEntries.current.find((e) => e.id === A.entryId);
+          const gained = 20 + (chainRef.current - 1) * 10;
+          sfx.correct();
+          if (chainRef.current >= 2) sfx.levelUp();
+          setPoints((p) => p + gained);
+          setMerges((m) => m + 1);
+          changePressure(-PAIR_RELIEF);
+          addFx(mx, my, chainRef.current >= 2 ? `CHAIN ×${chainRef.current}! +${gained}` : `+${gained}`);
+          removeBubble(A.id);
+          removeBubble(B.id);
+          const goldBubble: Bubble = {
+            id: idRef.current++,
+            entryId: A.entryId,
+            side: "word",
+            label: entry ? displayWord(entry, scriptPref) : A.label,
+            cjk: entry ? displayUsesCjk(entry, scriptPref) : A.cjk,
+            hue: "#ffd24a",
+            gold: true,
+            popping: false,
+          };
+          bodies.current.set(goldBubble.id, { x: mx, y: my, vx: 0, vy: -140, r: radiusFor("", true) });
+          setBubbles((l) => [...l.filter((x) => x.id !== A.id && x.id !== B.id), goldBubble]);
+          mergedThisFrame = true;
           break outer;
+        }
+      }
+
+      // Gold stars stay in the jar until three of them form one touching cluster.
+      if (!mergedThisFrame) {
+        const gold = list.filter((bubble) => bubble.gold && !bubble.popping && !burstingGold.current.has(bubble.id));
+        const visited = new Set<number>();
+
+        for (const first of gold) {
+          if (visited.has(first.id)) continue;
+          const component: Bubble[] = [];
+          const pending = [first];
+          visited.add(first.id);
+
+          while (pending.length > 0) {
+            const candidate = pending.pop()!;
+            component.push(candidate);
+            const candidateBody = bodies.current.get(candidate.id);
+            if (!candidateBody) continue;
+
+            for (const other of gold) {
+              if (visited.has(other.id)) continue;
+              const otherBody = bodies.current.get(other.id);
+              if (!otherBody) continue;
+              const dx = otherBody.x - candidateBody.x;
+              const dy = otherBody.y - candidateBody.y;
+              if (Math.sqrt(dx * dx + dy * dy) <= candidateBody.r + otherBody.r + 2) {
+                visited.add(other.id);
+                pending.push(other);
+              }
+            }
+          }
+
+          if (component.length < GOLD_BURST_COUNT) continue;
+          const burst = component.slice(0, GOLD_BURST_COUNT);
+          const burstBodies = burst
+            .map((bubble) => bodies.current.get(bubble.id))
+            .filter((body): body is NonNullable<typeof body> => Boolean(body));
+          if (burstBodies.length < GOLD_BURST_COUNT) continue;
+
+          const mx = burstBodies.reduce((sum, body) => sum + body.x, 0) / GOLD_BURST_COUNT;
+          const my = burstBodies.reduce((sum, body) => sum + body.y, 0) / GOLD_BURST_COUNT;
+          const chained = now - lastMerge.current < CHAIN_MS;
+          chainRef.current = chained ? chainRef.current + 1 : 1;
+          lastMerge.current = now;
+          setChain(chainRef.current);
+
+          const gained = 90 + (chainRef.current - 1) * 15;
+          const burstIds = new Set(burst.map((bubble) => bubble.id));
+          burst.forEach((bubble) => burstingGold.current.add(bubble.id));
+          sfx.fanfare();
+          setPoints((p) => p + gained);
+          changePressure(-BURST_RELIEF);
+          addFx(mx, my, `3-STAR BURST! +${gained}`);
+          setBubbles((currentBubbles) =>
+            currentBubbles.map((bubble) => (burstIds.has(bubble.id) ? { ...bubble, popping: true } : bubble))
+          );
+          burst.forEach((bubble) => removeBubble(bubble.id, 300));
+          break;
         }
       }
 
@@ -384,7 +479,7 @@ export default function WordDrop() {
   if (!ready || !unlock.unlocked) return null;
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
@@ -392,8 +487,9 @@ export default function WordDrop() {
           <h1 className="display mt-5 text-2xl text-brand-a">WORD DROP</h1>
           <p className="mt-3 max-w-xs text-lg leading-snug text-ink-dim">
             A jar, gravity, and your words. Drop each bubble onto{" "}
-            <span className="text-brand-b">its own translation</span> to fuse them gold — gold orbs touching gold{" "}
-            <span className="text-brand-a">burst</span>. Wrong pairs just pile up… and the jar is only so big.
+            <span className="text-brand-b">its own translation</span> to make a gold star — connect{" "}
+            <span className="text-brand-a">three gold stars</span> to burst them. Every four drops lowers the danger
+            line; matches buy space and a 3-star burst gives the biggest relief.
           </p>
           {best && (
             <p className="display mt-4 text-[11px] text-ink-faint">
@@ -440,6 +536,19 @@ export default function WordDrop() {
             </div>
           </div>
 
+          <div className="mt-2 flex items-center gap-2 text-[9px] text-ink-faint">
+            <span className="display shrink-0">JAR PRESSURE</span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full tint">
+              <div
+                className="h-full rounded-full transition-[width] duration-300"
+                style={{
+                  width: `${((lineFrac - BASE_LINE_FRAC) / (MAX_LINE_FRAC - BASE_LINE_FRAC)) * 100}%`,
+                  background: danger ? "var(--bad)" : "linear-gradient(90deg, var(--acc-b), var(--bad))",
+                }}
+              />
+            </div>
+          </div>
+
           {/* the jar */}
           <div
             ref={fieldRef}
@@ -461,12 +570,12 @@ export default function WordDrop() {
             <div
               className={clsx("absolute inset-x-0 z-10", danger && "animate-pulse")}
               style={{
-                top: `${LINE_FRAC * 100}%`,
+                top: `${lineFrac * 100}%`,
                 borderTop: `3px dashed ${danger ? "var(--bad)" : "var(--glass-border-soft)"}`,
               }}
             />
             {danger && (
-              <p className="display absolute inset-x-0 z-10 text-center text-[9px] text-bad" style={{ top: `calc(${LINE_FRAC * 100}% + 6px)` }}>
+              <p className="display absolute inset-x-0 z-10 text-center text-[9px] text-bad" style={{ top: `calc(${lineFrac * 100}% + 6px)` }}>
                 ⚠ TOO FULL — MERGE SOMETHING!
               </p>
             )}
@@ -507,7 +616,7 @@ export default function WordDrop() {
           </div>
 
           <p className="display mt-2 text-center text-[9px] text-ink-faint">
-            WORD + ITS MEANING = GOLD · GOLD + GOLD = BURST · CHAINS PAY EXTRA
+            MATCHES PUSH THE LINE BACK · 3 CONNECTED STARS GIVE BIG RELIEF
           </p>
         </div>
       )}

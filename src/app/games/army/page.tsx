@@ -302,7 +302,7 @@ export default function WordArmy() {
   const spec = waves[waveIndex];
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase === "menu" || phase === "over"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase === "menu" || phase === "over"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

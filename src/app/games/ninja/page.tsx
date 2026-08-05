@@ -10,7 +10,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
 import { useRequireOnboarding } from "@/lib/hooks";
-import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
+import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import { DEFAULT_SCRIPT, displayUsesCjk, displayWord, LANGUAGE_META, VocabEntry } from "@/lib/types";
 import { hashSeed } from "@/lib/random";
@@ -71,7 +71,7 @@ export default function WordNinja() {
   const best = bestScore(scores, "ninja");
 
   const pool = useMemo(
-    () => entriesForLang(lang).filter((e) => progress[e.id] && !progress[e.id].shelved),
+    () => entriesForLang(lang).filter((e) => progress[e.id] && isActiveLearningWord(progress[e.id])),
     [lang, progress]
   );
 
@@ -83,6 +83,7 @@ export default function WordNinja() {
   const [slicedCount, setSlicedCount] = useState(0);
   const [target, setTarget] = useState<VocabEntry | null>(null);
   const [targetKey, setTargetKey] = useState(0); // re-animates the prompt
+  const [targetSeconds, setTargetSeconds] = useState(TARGET_MS / 1000);
   const [tokens, setTokens] = useState<Token[]>([]);
   const [fx, setFx] = useState<Fx[]>([]);
   const [shake, setShake] = useState(false);
@@ -100,18 +101,22 @@ export default function WordNinja() {
   const trail = useRef<{ x: number; y: number; t: number }[]>([]);
   const spawnAcc = useRef(0);
   const targetAcc = useRef(0);
+  const targetSecondsRef = useRef(TARGET_MS / 1000);
   const runAge = useRef(0);
   const strokeHits = useRef({ n: 0, t: 0 });
   const targetRef = useRef<VocabEntry | null>(null);
-  targetRef.current = target;
   const tokensRef = useRef<Token[]>([]);
-  tokensRef.current = tokens;
   const streakRef = useRef(0);
-  streakRef.current = streak;
   const heartsRef = useRef(HEARTS);
-  heartsRef.current = hearts;
   const phaseRef = useRef(phase);
-  phaseRef.current = phase;
+
+  useEffect(() => {
+    targetRef.current = target;
+    tokensRef.current = tokens;
+    streakRef.current = streak;
+    heartsRef.current = hearts;
+    phaseRef.current = phase;
+  }, [target, tokens, streak, hearts, phase]);
 
   const multiplier = Math.min(5, 1 + Math.floor(streak / 4));
 
@@ -128,6 +133,8 @@ export default function WordNinja() {
     setTarget(next);
     setTargetKey((k) => k + 1);
     targetAcc.current = 0;
+    targetSecondsRef.current = TARGET_MS / 1000;
+    setTargetSeconds(TARGET_MS / 1000);
     sfx.tick();
   }, [pool]);
 
@@ -138,6 +145,7 @@ export default function WordNinja() {
     trail.current = [];
     spawnAcc.current = 600; // first token almost immediately
     targetAcc.current = 0;
+    targetSecondsRef.current = TARGET_MS / 1000;
     runAge.current = 0;
     setTokens([]);
     setFx([]);
@@ -151,6 +159,7 @@ export default function WordNinja() {
     const first = pool[Math.floor(Math.random() * pool.length)];
     setTarget(first);
     setTargetKey((k) => k + 1);
+    setTargetSeconds(TARGET_MS / 1000);
     setPhase("run");
   };
 
@@ -283,6 +292,11 @@ export default function WordNinja() {
       // target rotation every 6s
       targetAcc.current += dt * 1000;
       if (targetAcc.current >= TARGET_MS) pickTarget();
+      const secondsLeft = Math.max(0, Math.ceil((TARGET_MS - targetAcc.current) / 1000));
+      if (secondsLeft !== targetSecondsRef.current) {
+        targetSecondsRef.current = secondsLeft;
+        setTargetSeconds(secondsLeft);
+      }
       if (timerBarRef.current) {
         timerBarRef.current.style.width = `${Math.max(0, 100 - (targetAcc.current / TARGET_MS) * 100)}%`;
       }
@@ -341,8 +355,10 @@ export default function WordNinja() {
 
   if (!ready || !unlock.unlocked) return null;
 
+  const targetChangingSoon = targetSeconds <= 3;
+
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
@@ -392,13 +408,48 @@ export default function WordNinja() {
             </div>
           </div>
 
-          {/* target prompt + 6s countdown */}
+          {/* target prompt + friendly 3-second change warning */}
           <motion.div key={targetKey} initial={{ scale: 0.92 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 320, damping: 16 }}>
-            <GlassCard bright className="mt-3 px-4 py-2.5 text-center">
-              <p className="display text-[9px] uppercase text-ink-faint">Slash the word for…</p>
+            <GlassCard
+              bright={!targetChangingSoon}
+              block={targetChangingSoon ? "pink" : undefined}
+              className={clsx(
+                "mt-3 px-4 py-2.5 text-center transition-colors duration-300",
+                targetChangingSoon && "edge-glow"
+              )}
+              aria-live="polite"
+            >
+              <div className="flex min-h-5 items-center justify-center">
+                <AnimatePresence mode="wait" initial={false}>
+                  {targetChangingSoon ? (
+                    <motion.p
+                      key={targetSeconds}
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 1.15, opacity: 0 }}
+                      className="display text-[10px] uppercase text-ink"
+                    >
+                      Next word in {targetSeconds}
+                    </motion.p>
+                  ) : (
+                    <motion.p
+                      key="instruction"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="display text-[9px] uppercase text-ink-faint"
+                    >
+                      Slash the word for…
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
               <p className="mt-0.5 text-2xl font-bold leading-tight">{target.meaning}</p>
               <div className="tint mx-auto mt-2 h-2 w-4/5" style={{ border: "2px solid var(--outline)" }}>
-                <div ref={timerBarRef} className="h-full" style={{ width: "100%", background: "var(--brand-b)" }} />
+                <div
+                  ref={timerBarRef}
+                  className="h-full transition-colors duration-300"
+                  style={{ width: "100%", background: targetChangingSoon ? "var(--brand-a)" : "var(--brand-b)" }}
+                />
               </div>
             </GlassCard>
           </motion.div>

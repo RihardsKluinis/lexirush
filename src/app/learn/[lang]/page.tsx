@@ -10,6 +10,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { AudioButton } from "@/components/AudioButton";
 import { SketchCanvas } from "@/components/SketchCanvas";
+import { CommunityHints } from "@/components/CommunityHints";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
@@ -21,14 +22,15 @@ import {
   Language,
   LANGUAGE_META,
   LANGUAGES,
-  SentenceToken,
   VocabEntry,
 } from "@/lib/types";
-import { saveSketch } from "@/lib/sketches";
-import { speak, sfx } from "@/lib/audio";
+import { saveHint } from "@/lib/sketches";
+import { publishSharedHint } from "@/lib/firebase/hints";
+import { sfx } from "@/lib/audio";
 import { clsx, fitWordClass } from "@/lib/clsx";
 import { Mascot } from "@/components/Mascot";
 import { ScriptToggle } from "@/components/ScriptToggle";
+import { ExampleSentences } from "@/components/ExampleSentences";
 
 export default function LearnFlow() {
   const params = useParams<{ lang: string }>();
@@ -119,6 +121,7 @@ function WordIntro({
   const learnWord = useLexi((s) => s.learnWord);
   const knowWord = useLexi((s) => s.knowWord);
   const markSketched = useLexi((s) => s.markSketched);
+  const hasPersonalHint = useLexi((s) => Boolean(s.sketched[entry.id]));
   const pref = useLexi((s) => s.profile.scriptPref) ?? DEFAULT_SCRIPT;
   const [drawing, setDrawing] = useState(false);
   const meta = LANGUAGE_META[entry.lang];
@@ -171,7 +174,9 @@ function WordIntro({
 
       {/* sentence */}
       <div className="mt-4">
-        <SentenceCard entry={entry} />
+        <GlassCard className="p-5">
+          <ExampleSentences entry={entry} />
+        </GlassCard>
       </div>
 
       {/* actions */}
@@ -203,10 +208,20 @@ function WordIntro({
             transition={{ duration: 0.3 }}
           >
             <div className="pt-2">
-              <SketchCanvas
-                onSave={async (blob) => {
-                  await saveSketch(entry.id, blob);
+              <CommunityHints
+                entry={entry}
+                hasPersonalHint={hasPersonalHint}
+                onAdopt={async (hint) => {
+                  await saveHint(entry.id, hint);
                   markSketched(entry.id);
+                }}
+              />
+              <SketchCanvas
+                canShare
+                onSave={async (hint, share) => {
+                  await saveHint(entry.id, hint);
+                  markSketched(entry.id);
+                  if (share) await publishSharedHint(entry.id, entry.lang, hint);
                   add();
                 }}
               />
@@ -219,65 +234,6 @@ function WordIntro({
 }
 
 /* ── example sentence with tappable tokens ──────────────────── */
-
-function SentenceCard({ entry }: { entry: VocabEntry }) {
-  const [selected, setSelected] = useState<SentenceToken | null>(null);
-  const meta = LANGUAGE_META[entry.lang];
-
-  return (
-    <GlassCard className="p-5">
-      <div className="flex items-start justify-between gap-3">
-        <p className={clsx("flex flex-wrap items-baseline gap-x-1 gap-y-1.5 text-xl leading-relaxed", meta.fontClass)}>
-          {entry.example.tokens.map((t, i) =>
-            t.gloss ? (
-              <button
-                key={i}
-                onClick={() => {
-                  setSelected(selected === t ? null : t);
-                  void speak(t.surface, entry.lang);
-                }}
-                className={clsx(
-                  "rounded-lg px-1 py-0.5 font-medium transition-colors",
-                  selected === t ? "card-accent" : "hover:bg-[var(--block-pink)]"
-                )}
-              >
-                {t.surface}
-              </button>
-            ) : (
-              <span key={i} className="text-ink-dim">
-                {t.surface}
-              </span>
-            )
-          )}
-        </p>
-        <AudioButton text={entry.example.text} lang={entry.lang} size="sm" slowToggle />
-      </div>
-      <p className="mt-2 text-sm text-ink-faint">{entry.example.translation}</p>
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <div className="mt-3 flex items-center gap-3 rounded-2xl tint px-4 py-3">
-              <span className={clsx("text-xl font-bold", meta.fontClass)}>{selected.surface}</span>
-              <span className="min-w-0 flex-1 text-sm text-ink-dim">
-                {selected.reading && selected.reading !== selected.surface && (
-                  <span className={clsx("mr-2 text-ink-faint", meta.fontClass)}>{selected.reading}</span>
-                )}
-                {selected.gloss}
-              </span>
-              <AudioButton text={selected.surface} lang={entry.lang} size="sm" slowToggle={false} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <p className="mt-3 px-1 text-[11px] text-ink-faint">Tap any word to inspect it</p>
-    </GlassCard>
-  );
-}
 
 /* ── session summary ────────────────────────────────────────── */
 

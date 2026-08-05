@@ -34,7 +34,8 @@ const STARTERS = [
 export default function Landing() {
   const onboarded = useLexi((s) => s.profile.onboarded);
   const hydrated = useLexi((s) => s.hydrated);
-  const cta = hydrated && onboarded ? "/home" : "/onboarding";
+  const cta = hydrated && onboarded ? "/home" : "/login";
+  const accountHref = hydrated && onboarded ? "/home" : "/login";
 
   return (
     <main className="mx-auto w-full max-w-5xl px-5 pt-[calc(20px+env(safe-area-inset-top))] pb-14">
@@ -42,7 +43,7 @@ export default function Landing() {
       <motion.div {...rise} transition={{ duration: 0.4 }} className="flex items-center justify-between">
         <span className="display text-sm text-brand-a">LEXIRUSH</span>
         <Link
-          href={cta}
+          href={accountHref}
           className="pressable rounded-full border-[1.5px] border-glass-border bg-glass px-5 py-2 text-sm font-bold text-brand-a hover:bg-[var(--block-pink)]"
         >
           {onboarded ? "Open app" : "Sign in"}

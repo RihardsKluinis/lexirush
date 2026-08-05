@@ -13,6 +13,8 @@ import {
 } from "@/lib/types";
 import { useLexi } from "@/lib/store";
 import { AudioButton } from "./AudioButton";
+import { ExampleSentences } from "./ExampleSentences";
+import { MemoryHintLibrary } from "./MemoryHintLibrary";
 import { clsx } from "@/lib/clsx";
 
 const BLOCKS = ["block-pink", "block-yellow", "block-blue", "block-lilac"] as const;
@@ -31,14 +33,16 @@ export function WordRow({
   const [open, setOpen] = useState(false);
   const pref = useLexi((s) => s.profile.scriptPref) ?? DEFAULT_SCRIPT;
   const setShelved = useLexi((s) => s.setShelved);
+  const setMastered = useLexi((s) => s.setMastered);
   const meta = LANGUAGE_META[entry.lang];
 
   const headword = displayWord(entry, pref);
   const reading = displayReading(entry, pref);
   const headFont = displayUsesCjk(entry, pref) ? meta.fontClass : "";
   const shelved = progress?.shelved ?? false;
+  const mastered = progress?.stage === "mastered";
 
-  const stageText = !progress ? "NOT COLLECTED" : shelved ? "ON THE SHELF" : "IN ROTATION";
+  const stageText = !progress ? "NOT COLLECTED" : mastered ? "MASTERED" : shelved ? "ON THE SHELF" : "IN ROTATION";
   const stageClass = shelved
     ? "bg-[rgba(26,11,36,0.24)] text-[#1a0b24]"
     : "bg-[rgba(26,11,36,0.12)] text-[#1a0b24]";
@@ -86,25 +90,16 @@ export function WordRow({
                 } as React.CSSProperties
               }
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className={clsx("text-[15px] leading-relaxed text-ink", meta.fontClass)}>{entry.example.text}</p>
-                  <p className="mt-1 text-sm text-ink-dim">{entry.example.translation}</p>
-                </div>
-                <AudioButton text={entry.example.text} lang={entry.lang} size="sm" slowToggle={false} />
+              <div className="rounded-2xl tint px-4 py-3">
+                <p className="display text-[8px] text-ink-faint">FULL MEANING</p>
+                <p className="mt-1 whitespace-normal break-words text-base font-semibold leading-relaxed text-ink">
+                  {entry.meaning}
+                </p>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {entry.example.tokens
-                  .filter((t) => t.gloss)
-                  .map((t, i) => (
-                    <span key={i} className={clsx("tint px-2.5 py-1 text-xs text-ink", meta.fontClass)} style={{ border: "2px solid var(--glass-border-soft)" }}>
-                      <span className="font-bold">{t.surface}</span>
-                      {t.reading && t.reading !== t.surface && <span className="ml-1 text-ink-faint">{t.reading}</span>}
-                      <span className="ml-1.5 text-ink-faint">· {t.gloss}</span>
-                    </span>
-                  ))}
-              </div>
+              <ExampleSentences entry={entry} compact />
+
+              <MemoryHintLibrary entry={entry} />
 
               <div className="mt-3 flex items-center gap-2">
                 <AudioButton text={entry.headword} lang={entry.lang} size="sm" slowToggle={false} />
@@ -114,18 +109,32 @@ export function WordRow({
                 </span>
               </div>
 
-              {/* shelve control */}
+              {/* learning-state controls */}
               {progress && (
-                <button
-                  onClick={() => setShelved(entry.id, !shelved)}
-                  aria-pressed={shelved}
-                  className={clsx(
-                    "pressable display mt-3 w-full px-3 py-2 text-[9px] leading-relaxed",
-                    shelved ? "card-accent" : "glass text-ink-dim hover:text-ink"
-                  )}
-                >
-                  {shelved ? "↩ TAKE OFF SHELF · BACK IN GAMES" : "📦 SHELVE IT · HIDE FROM GAMES"}
-                </button>
+                mastered ? (
+                  <div className="display mt-3 w-full px-3 py-2 text-center text-[9px] leading-relaxed card-accent">
+                    ✓ MASTERED · OUT OF LEARNING
+                  </div>
+                ) : (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => setShelved(entry.id, !shelved)}
+                      aria-pressed={shelved}
+                      className={clsx(
+                        "pressable display px-3 py-2 text-[8px] leading-relaxed",
+                        shelved ? "card-accent" : "glass text-ink-dim hover:text-ink"
+                      )}
+                    >
+                      {shelved ? "↩ UNSHELVE" : "📦 SHELVE"}
+                    </button>
+                    <button
+                      onClick={() => setMastered(entry.id)}
+                      className="pressable display glass px-3 py-2 text-[8px] leading-relaxed text-ink-dim hover:text-ink"
+                    >
+                      ✓ MARK MASTERED
+                    </button>
+                  </div>
+                )
               )}
             </div>
           </motion.div>

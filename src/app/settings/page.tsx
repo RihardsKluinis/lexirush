@@ -1,6 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from "firebase/auth";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -8,7 +16,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useRequireOnboarding } from "@/lib/hooks";
 import { useLexi } from "@/lib/store";
-import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
+import { firebaseConfigured, getFirebaseAuth } from "@/lib/firebase/client";
 import { ScriptToggle } from "@/components/ScriptToggle";
 import { prefetchOfflineAudio, sfx } from "@/lib/audio";
 import { getEntry } from "@/data/vocab";
@@ -24,8 +32,17 @@ export default function SettingsPage() {
   const [name, setName] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [authMsg, setAuthMsg] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [offline, setOffline] = useState<{ done: number; total: number; busy: boolean } | null>(null);
+
+  useEffect(() => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    return onAuthStateChanged(auth, (user) => setAccountEmail(user?.email ?? null));
+  }, []);
 
   if (!ready) return null;
 
@@ -41,11 +58,58 @@ export default function SettingsPage() {
     setOffline({ done: n, total: cjkCollected.length, busy: false });
   };
 
+  /* Legacy Supabase magic-link flow; retained only as migration reference.
   const sendMagicLink = async () => {
     const supabase = getSupabase();
     if (!supabase || !email.includes("@")) return;
     const { error } = await supabase.auth.signInWithOtp({ email });
     setAuthMsg(error ? `Could not send link: ${error.message}` : "Check your inbox for a sign-in link ✉️");
+  };
+  */
+
+  const authenticate = async (mode: "sign-in" | "sign-up") => {
+    const auth = getFirebaseAuth();
+    if (!auth || !email.includes("@") || password.length < 6) return;
+    setAuthBusy(true);
+    setAuthMsg(null);
+    try {
+      if (mode === "sign-up") {
+        await createUserWithEmailAndPassword(auth, email, password);
+        setAuthMsg("Account created — your progress is now backed up.");
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        setAuthMsg("Signed in — syncing your progress.");
+      }
+      setPassword("");
+    } catch (error) {
+      const message = error instanceof Error ? error.message.replace(/^Firebase: /, "") : "Could not sign in.";
+      setAuthMsg(message);
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const signOutAccount = async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    await signOut(auth);
+    setAuthMsg("Signed out. This device keeps its local progress.");
+  };
+
+  const authenticateWithGoogle = async () => {
+    const auth = getFirebaseAuth();
+    if (!auth) return;
+    setAuthBusy(true);
+    setAuthMsg(null);
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+      setAuthMsg("Signed in with Google — syncing your progress.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message.replace(/^Firebase: /, "") : "Could not sign in with Google.";
+      setAuthMsg(message);
+    } finally {
+      setAuthBusy(false);
+    }
   };
 
   return (
@@ -167,6 +231,7 @@ export default function SettingsPage() {
       </Section>
 
       {/* account / sync */}
+      {/*
       <Section title="Account & sync">
         {supabaseConfigured() ? (
           <>
@@ -195,6 +260,20 @@ export default function SettingsPage() {
           </p>
         )}
       </Section>
+      */}
+      <FirebaseAccountPanel
+        configured={firebaseConfigured()}
+        accountEmail={accountEmail}
+        email={email}
+        password={password}
+        busy={authBusy}
+        message={authMsg}
+        onEmailChange={setEmail}
+        onPasswordChange={setPassword}
+        onAuthenticate={authenticate}
+        onGoogleAuthenticate={authenticateWithGoogle}
+        onSignOut={signOutAccount}
+      />
 
       {/* data */}
       <Section title="Data">
@@ -240,6 +319,102 @@ export default function SettingsPage() {
         <p className="mt-4 text-center text-[11px] text-ink-faint">LexiRush · made with 🖤 for language nerds</p>
       </Section>
     </AppShell>
+  );
+}
+
+function FirebaseAccountPanel({
+  configured,
+  accountEmail,
+  email,
+  password,
+  busy,
+  message,
+  onEmailChange,
+  onPasswordChange,
+  onAuthenticate,
+  onGoogleAuthenticate,
+  onSignOut,
+}: {
+  configured: boolean;
+  accountEmail: string | null;
+  email: string;
+  password: string;
+  busy: boolean;
+  message: string | null;
+  onEmailChange: (email: string) => void;
+  onPasswordChange: (password: string) => void;
+  onAuthenticate: (mode: "sign-in" | "sign-up") => Promise<void>;
+  onGoogleAuthenticate: () => Promise<void>;
+  onSignOut: () => Promise<void>;
+}) {
+  const valid = email.includes("@") && password.length >= 6;
+
+  return (
+    <Section title="Account & sync">
+      {!configured ? (
+        <p className="text-xs leading-relaxed text-ink-faint">
+          Cloud sync is not configured in this deployment. Your progress and sketches are stored privately on this
+          device. Add the Firebase values from <code className="rounded tint px-1">.env.example</code> to enable
+          progress sync.
+        </p>
+      ) : accountEmail ? (
+        <div>
+          <p className="text-xs text-ink-faint">
+            Signed in as {accountEmail}. Your profile, learning progress, scores, coins, stickers, and quests sync across
+            your devices.
+          </p>
+          <GlowButton variant="glass" full size="sm" className="mt-3" onClick={() => void onSignOut()}>
+            Sign out
+          </GlowButton>
+        </div>
+      ) : (
+        <div>
+          <p className="text-xs text-ink-faint">Create an account to back up learning progress and sync it across devices.</p>
+          <GlowButton
+            variant="glass"
+            full
+            size="sm"
+            className="mt-3"
+            onClick={() => void onGoogleAuthenticate()}
+            disabled={busy}
+          >
+            Continue with Google
+          </GlowButton>
+          <div className="my-3 flex items-center gap-2 text-[11px] font-semibold text-ink-faint">
+            <span className="h-px flex-1 bg-[var(--outline)]" />
+            or use email
+            <span className="h-px flex-1 bg-[var(--outline)]" />
+          </div>
+          <div className="mt-3 space-y-2">
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => onEmailChange(event.target.value)}
+              placeholder="you@example.com"
+              autoComplete="email"
+              className="glass w-full rounded-full px-5 py-3 text-sm outline-none focus:edge-glow"
+            />
+            <input
+              type="password"
+              value={password}
+              onChange={(event) => onPasswordChange(event.target.value)}
+              placeholder="Password (at least 6 characters)"
+              autoComplete="current-password"
+              className="glass w-full rounded-full px-5 py-3 text-sm outline-none focus:edge-glow"
+            />
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <GlowButton variant="glass" size="sm" onClick={() => void onAuthenticate("sign-in")} disabled={busy || !valid}>
+              Sign in
+            </GlowButton>
+            <GlowButton size="sm" onClick={() => void onAuthenticate("sign-up")} disabled={busy || !valid}>
+              Create account
+            </GlowButton>
+          </div>
+        </div>
+      )}
+      {message && <p className="mt-2 text-xs text-ink-dim">{message}</p>}
+    </Section>
   );
 }
 

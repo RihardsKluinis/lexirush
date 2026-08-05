@@ -10,7 +10,7 @@ import { GlowButton } from "@/components/ui/GlowButton";
 import { Mascot } from "@/components/Mascot";
 import { FloatText, PixelBurst } from "@/components/Juice";
 import { useRequireOnboarding } from "@/lib/hooks";
-import { bestScore, gamesUnlocked, playableCount, useLexi } from "@/lib/store";
+import { bestScore, gamesUnlocked, isActiveLearningWord, playableCount, useLexi } from "@/lib/store";
 import { entriesForLang } from "@/data/vocab";
 import { DEFAULT_SCRIPT, displayUsesCjk, displayWord, LANGUAGE_META } from "@/lib/types";
 import { shuffled } from "@/lib/random";
@@ -88,7 +88,7 @@ export default function PairQuest() {
 
   const start = () => {
     // one entry per distinct meaning so no two face-up meanings collide
-    const pool = entriesForLang(lang).filter((e) => progress[e.id] && !progress[e.id].shelved);
+    const pool = entriesForLang(lang).filter((e) => progress[e.id] && isActiveLearningWord(progress[e.id]));
     const seen = new Set<string>();
     const unique = shuffled(pool).filter((e) => {
       if (seen.has(e.meaning)) return false;
@@ -212,7 +212,7 @@ export default function PairQuest() {
   const inRound = phase === "peek" || phase === "play";
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={!inRound}>
+    <AppShell accentClass={meta.accentClass} tabs={!inRound} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

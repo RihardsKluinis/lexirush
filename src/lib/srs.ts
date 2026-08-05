@@ -87,8 +87,11 @@ export function applyReviewToProgress(p: WordProgress, r: ReviewResult): WordPro
     next.intervalMin = Math.round(p.intervalMin * next.ease * damp);
     if (r.confidence === 0) next.intervalMin = Math.round(p.intervalMin * 1.2);
     next.intervalMin = clamp(next.intervalMin, 1 * DAY, 180 * DAY);
-    if (next.intervalMin >= MASTERY_INTERVAL && next.streak >= 4) next.stage = "mastered";
-    else next.stage = "reviewing";
+    if (next.intervalMin >= MASTERY_INTERVAL && next.streak >= 4) {
+      next.stage = "mastered";
+      // Mastered words leave the active learning rotation automatically.
+      next.shelved = true;
+    } else next.stage = "reviewing";
     // a difficult word that hits a healthy streak sheds the flag
     if (next.difficult && next.streak >= 4) next.difficult = false;
   }

@@ -24,6 +24,7 @@ import { LANGUAGE_META } from "@/lib/types";
 import { todayKey } from "@/lib/random";
 import { sfx } from "@/lib/audio";
 import { clsx } from "@/lib/clsx";
+import { ScriptToggle } from "@/components/ScriptToggle";
 
 export default function GamesHub() {
   const ready = useRequireOnboarding();
@@ -66,6 +67,7 @@ export default function GamesHub() {
         title="The arcade"
         subtitle={`Playing in ${meta.name} — only words from your shelf`}
         backHref="/home"
+        right={<ScriptToggle lang={lang} size="sm" />}
       />
 
       {/* ── arcade rank + wallet ── */}

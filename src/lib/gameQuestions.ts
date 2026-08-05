@@ -1,6 +1,7 @@
 import { entriesForLang } from "@/data/vocab";
 import { DEFAULT_SCRIPT, displayUsesCjk, displayWord, Language, ScriptPref, VocabEntry, WordProgress } from "./types";
 import { shuffled } from "./random";
+import { isActiveLearningWord } from "./store";
 
 export interface GameOption {
   label: string;
@@ -36,8 +37,8 @@ export function makeQuestions(
   rand: () => number = Math.random,
   pref: ScriptPref = DEFAULT_SCRIPT
 ): GameQuestion[] {
-  // only collected words that aren't shelved (parked as "already known")
-  const pool = entriesForLang(lang).filter((e) => progress[e.id] && !progress[e.id].shelved);
+  // only collected words still in the active learning rotation
+  const pool = entriesForLang(lang).filter((e) => progress[e.id] && isActiveLearningWord(progress[e.id]));
   if (pool.length < 2) return [];
 
   const cjk = pool.length > 0 && displayUsesCjk(pool[0], pref);

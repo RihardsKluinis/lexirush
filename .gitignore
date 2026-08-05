@@ -29,6 +29,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.next-dev.*.log
+
+# local Firebase CLI cache
+/.firebase-npm-cache/
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -44,3 +48,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

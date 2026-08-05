@@ -227,7 +227,7 @@ export default function MeteorGuard() {
   const q = questions.length > 0 ? questions[qIndex % questions.length] : null;
 
   return (
-    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"}>
+    <AppShell accentClass={meta.accentClass} tabs={phase !== "run"} scriptLang={lang}>
       {/* ── menu ── */}
       {phase === "menu" && (
         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">

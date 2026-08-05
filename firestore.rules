@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validSharedHint() {
+      return request.resource.data.keys().hasOnly([
+          'wordId', 'lang', 'authorId', 'imageDataUrl', 'text', 'createdAt'
+        ])
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.wordId is string
+        && request.resource.data.wordId.size() > 0
+        && request.resource.data.wordId.size() <= 120
+        && request.resource.data.lang in ['fr', 'ja', 'zh']
+        && request.resource.data.imageDataUrl is string
+        && request.resource.data.imageDataUrl.size() <= 380000
+        && (request.resource.data.imageDataUrl == ''
+          || request.resource.data.imageDataUrl.matches('^data:image/(webp|png|jpeg);base64,.*$'))
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 180
+        && (request.resource.data.imageDataUrl.size() > 0 || request.resource.data.text.size() > 0)
+        && request.resource.data.createdAt is int;
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /sharedHints/{hintId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && validSharedHint();
+      allow update: if request.auth != null
+        && resource.data.authorId == request.auth.uid
+        && validSharedHint();
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+
+    match /hintReports/{reportId} {
+      allow read: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['hintId', 'reporterId', 'createdAt'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.hintId is string
+        && request.resource.data.hintId.size() > 0
+        && request.resource.data.createdAt is int;
+      allow update, delete: if false;
+    }
+  }
+}

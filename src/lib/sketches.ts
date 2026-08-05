@@ -1,18 +1,14 @@
 "use client";
 
-/**
- * Private memory-hint sketches.
- *
- * Always stored locally in IndexedDB (works offline, zero setup).
- * When Supabase is configured and the user is signed in, sketches are
- * additionally uploaded to the private `sketches` storage bucket under
- * `${userId}/${wordId}.png` — RLS policies restrict access to the owner.
- */
-
-import { getSupabase } from "./supabase/client";
+/** Personal memory hints are stored locally. Legacy image-only hints remain readable. */
 
 const DB_NAME = "lexirush";
 const STORE = "sketches";
+
+export interface MemoryHint {
+  image: Blob | null;
+  text: string;
+}
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -25,30 +21,42 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function saveSketch(wordId: string, blob: Blob): Promise<void> {
+export async function saveHint(wordId: string, hint: MemoryHint): Promise<void> {
   const db = await openDb();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put(blob, wordId);
+    tx.objectStore(STORE).put({ image: hint.image, text: hint.text.trim().slice(0, 180) }, wordId);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
-  // best-effort cloud copy
-  void uploadSketchToCloud(wordId, blob);
 }
 
-export async function getSketch(wordId: string): Promise<Blob | null> {
+export async function getHint(wordId: string): Promise<MemoryHint | null> {
   try {
     const db = await openDb();
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readonly");
       const req = tx.objectStore(STORE).get(wordId);
-      req.onsuccess = () => resolve((req.result as Blob) ?? null);
+      req.onsuccess = () => {
+        const value = req.result as Blob | MemoryHint | undefined;
+        if (!value) resolve(null);
+        else if (value instanceof Blob) resolve({ image: value, text: "" });
+        else resolve({ image: value.image instanceof Blob ? value.image : null, text: value.text ?? "" });
+      };
       req.onerror = () => reject(req.error);
     });
   } catch {
     return null;
   }
+}
+
+/** Compatibility helpers for older image-only call sites. */
+export async function saveSketch(wordId: string, blob: Blob): Promise<void> {
+  await saveHint(wordId, { image: blob, text: "" });
+}
+
+export async function getSketch(wordId: string): Promise<Blob | null> {
+  return (await getHint(wordId))?.image ?? null;
 }
 
 export async function deleteSketch(wordId: string): Promise<void> {
@@ -59,18 +67,4 @@ export async function deleteSketch(wordId: string): Promise<void> {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
-}
-
-async function uploadSketchToCloud(wordId: string, blob: Blob) {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) return;
-    const { data } = await supabase.auth.getUser();
-    if (!data.user) return;
-    await supabase.storage
-      .from("sketches")
-      .upload(`${data.user.id}/${wordId}.png`, blob, { upsert: true, contentType: "image/png" });
-  } catch {
-    // offline or unconfigured — local copy remains the source of truth
-  }
 }

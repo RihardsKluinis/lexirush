@@ -45,6 +45,7 @@ export default function PipGacha() {
   if (!ready) return null;
   const album = albumProgress(stickers);
   const canPull = coins >= PULL_COST && stage === "idle";
+  const wonCount = won ? (stickers[won.id] ?? 0) : 0;
 
   const crank = () => {
     if (!canPull) return;
@@ -172,6 +173,15 @@ export default function PipGacha() {
                 >
                   {won.emoji}
                 </div>
+                {wonCount > 1 && (
+                  <span
+                    className="display absolute -right-3 -top-3 rounded-full bg-void px-2.5 py-1 text-[11px] text-brand-b"
+                    style={{ border: "2px solid var(--outline)", boxShadow: "0 3px 0 var(--outline)" }}
+                    aria-label={`${wonCount} copies collected`}
+                  >
+                    {wonCount}×
+                  </span>
+                )}
               </div>
               <p className={clsx("display mt-3 text-[11px]", won.rarity === "legendary" ? "hype-text" : won.rarity === "epic" ? "pop-text" : "")}>
                 {RARITY[won.rarity].label}
@@ -208,7 +218,8 @@ export default function PipGacha() {
             return (
               <div
                 key={s.id}
-                title={owned ? `${s.name} · ${RARITY[s.rarity].label}` : "???"}
+                title={owned ? `${s.name} · ${RARITY[s.rarity].label} · ${count} ${count === 1 ? "copy" : "copies"}` : "???"}
+                aria-label={owned ? `${s.name}, ${count} ${count === 1 ? "copy" : "copies"}` : "Uncollected sticker"}
                 className={clsx("relative flex aspect-square flex-col items-center justify-center", s.rarity === "legendary" && owned && "fever-glow")}
                 style={{
                   background: owned ? RARITY[s.rarity].color : "var(--void-3)",
@@ -218,8 +229,12 @@ export default function PipGacha() {
               >
                 <span className="text-2xl">{owned ? s.emoji : "❓"}</span>
                 {count > 1 && (
-                  <span className="display absolute right-0.5 top-0.5 text-[9px]" style={{ color: owned ? "var(--ink-on-block)" : undefined }}>
-                    ×{count}
+                  <span
+                    className="display absolute -right-1.5 -top-1.5 rounded-full bg-void px-1.5 py-1 text-[8px] leading-none text-brand-b"
+                    style={{ border: "2px solid var(--outline)" }}
+                    aria-hidden
+                  >
+                    {count}×
                   </span>
                 )}
               </div>
