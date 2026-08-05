@@ -116,7 +116,7 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     href: "/games/horde",
     emoji: "🪖",
     title: "Horde Rush",
-    blurb: "Mob-control bridge rush — steer a growing Pip horde, read the overhead sign and crash through the right word gate. Jackpot multipliers, barrels, and a red WALL at every stage end.",
+    blurb: "Mob-control bridge rush — steer your Pip horde through the right word gate. The WALL at each stage end forgives exactly one miss; shoot gun crates and crowned brutes between gates.",
     hook: "Grow the horde, crush the wall",
     block: "mint",
     isNew: true,

@@ -12,14 +12,25 @@ import { sfx } from "@/lib/audio";
  * final result once the horde is wiped). Palette and fonts are read
  * from the live CSS theme at init so the canvas always matches the
  * app's pixel-night skin.
+ *
+ * Balance model — words are the ONLY way the horde grows:
+ *   correct gate  → +G(stage) pips, flat, no multipliers
+ *   wrong gate    → −1.5·G pips (guessing has negative expected value)
+ *   gun crates    → weapon level (fire rate), never pips
+ *   the WALL      → sized from the stage-start army assuming a perfect
+ *                   stage minus exactly one miss: 0 misses clears with
+ *                   margin, 1 miss barely clears (if you also shoot
+ *                   well), 2+ misses cannot win.
  */
 
-export const START_ARMY = 5;
-export const WORD_GATES_PER_STAGE = 3;
+export const START_ARMY = 6;
+export const WORD_GATES_PER_STAGE = 4;
 const MAX_ARMY = 999;
-const MAX_RENDERED = 46;
+const MAX_RENDERED = 40;
 const FEVER_SECONDS = 8;
-const CLASH_GAP = 46;
+const CLASH_GAP = 52;
+/** the wall can be shot down only this far before contact */
+const WALL_PREKILL_RATIO = 0.22;
 
 export interface HudState {
   army: number;
@@ -66,7 +77,7 @@ export type Segment = "march" | "clash" | "stagebreak";
 
 /* ── pixel sprite grids (shared with the page's menu artwork) ──
    O outline · H helmet · L helmet shine · P body · W eye white
-   B pupil/brow · K blush · F foot · Y barrel · D dark band · G gem */
+   B pupil/brow · K blush/crown gold · F foot · Y crate · D dark · G gem */
 
 export const ALLY_BODY = [
   "...OOOOOO...",
@@ -92,21 +103,23 @@ export const ENEMY_BODY = [
   ".OPPPPPPPPO.",
   "..OPPPPPPO..",
 ];
+/** boss = enemy body wearing a gold crown */
+const BOSS_CROWN = [".K.K.KK.K.K.", ".KKKKKKKKKK."];
 export const LEGS_A = "..OFO..OFO..";
 export const LEGS_B = "...OFOOFO...";
 
-const BARREL_GRID = [
-  ".OOOOOOOOOO.",
-  "OYYDYYYYDYYO",
-  "OYYDYYYYDYYO",
+/** gun crate: lilac box, cross brace, gold pistol glyph */
+const CRATE_GRID = [
   "OOOOOOOOOOOO",
-  "OYDYYYYYYDYO",
-  "OYDYYYYYYDYO",
-  "OYDYYYYYYDYO",
+  "OLLLLLLLLLLO",
+  "OLDLLLLLLDLO",
+  "OLLDGGGGLLLO",
+  "OLLLGGDDDLLO",
+  "OLLLGGLLLLLO",
+  "OLLDGGLLLDLO",
+  "OLDLLLLLLLDO",
+  "OLLLLLLLLLLO",
   "OOOOOOOOOOOO",
-  "OYYDYYYYDYYO",
-  "OYYDYYYYDYYO",
-  ".OOOOOOOOOO.",
 ];
 const GEM_GRID = ["...O...", "..OGO..", ".OGGGO.", "OGGWGGO", ".OGGGO.", "..OGO..", "...O..."];
 
@@ -128,8 +141,9 @@ export const ENEMY_COLORS: Record<string, string> = {
   P: "#ff5d5d",
   W: "#fdf2ff",
   B: "#1a0b24",
+  K: "#ffd24a",
 };
-const BARREL_COLORS: Record<string, string> = { O: "#0a0518", Y: "#ffd24a", D: "#b8891f" };
+const CRATE_COLORS: Record<string, string> = { O: "#0a0518", L: "#c39bff", D: "#7a5fae", G: "#ffd24a" };
 const GEM_COLORS: Record<string, string> = { O: "#0a0518", G: "#7ce8c3", W: "#fdf2ff" };
 
 /* ── internal data model ──────────────────────────────────── */
@@ -154,18 +168,7 @@ interface WordGateEnt {
   dead?: boolean;
 }
 
-interface NumGateEnt {
-  id: number;
-  y: number;
-  speed: number;
-  lane: number; // x-center ratio across the road
-  amount: number;
-  good: boolean;
-  resolved: boolean;
-  dead?: boolean;
-}
-
-interface BarrelEnt {
+interface CrateEnt {
   id: number;
   x: number;
   y: number;
@@ -178,13 +181,11 @@ interface BarrelEnt {
 interface EnemyEnt {
   id: number;
   x: number;
-  originX: number;
   y: number;
   speed: number;
   hp: number;
   maxHp: number;
-  variant: 0 | 1 | 2; // small · brute · giant
-  sway: number;
+  variant: 0 | 1 | 2; // line grunt · brute · crowned boss
   hitFlash: number;
   dead?: boolean;
 }
@@ -203,6 +204,7 @@ interface WallEnt {
   count: number;
   start: number;
   hpBuffer: number;
+  prekilled: number;
   jitter: number[];
 }
 
@@ -252,9 +254,9 @@ interface Echo {
 }
 
 type SpawnEvent =
-  | { t: number; kind: "squad"; size: 0 | 1 }
-  | { t: number; kind: "barrel"; lane: number }
-  | { t: number; kind: "wordgate" | "plusgate" | "minusgate" | "giant" | "wall" };
+  | { t: number; kind: "line"; variant: 0 | 1; count: number }
+  | { t: number; kind: "crate"; lane: number }
+  | { t: number; kind: "wordgate" | "boss" | "wall" };
 
 interface Simulation {
   w: number;
@@ -269,6 +271,7 @@ interface Simulation {
   aimX: number;
   army: number;
   peak: number;
+  stageStartArmy: number;
   /* meta */
   score: number;
   xp: number;
@@ -299,8 +302,7 @@ interface Simulation {
   nextId: number;
   /* entities */
   wordGates: WordGateEnt[];
-  numGates: NumGateEnt[];
-  barrels: BarrelEnt[];
+  crates: CrateEnt[];
   enemies: EnemyEnt[];
   gems2: GemEnt[];
   wall: WallEnt | null;
@@ -364,18 +366,26 @@ export function createEngine({
   const allyB = bakeSprite([...ALLY_BODY, LEGS_B], ALLY_COLORS);
   const enemyA = bakeSprite([...ENEMY_BODY, LEGS_A], ENEMY_COLORS);
   const enemyB = bakeSprite([...ENEMY_BODY, LEGS_B], ENEMY_COLORS);
-  const giantColors = { ...ENEMY_COLORS, H: "#b8891f", L: "#ffd24a" };
-  const giantA = bakeSprite([...ENEMY_BODY, LEGS_A], giantColors);
-  const giantB = bakeSprite([...ENEMY_BODY, LEGS_B], giantColors);
-  const barrelSprite = bakeSprite(BARREL_GRID, BARREL_COLORS);
+  const bossA = bakeSprite([...BOSS_CROWN, ...ENEMY_BODY, LEGS_A], ENEMY_COLORS);
+  const bossB = bakeSprite([...BOSS_CROWN, ...ENEMY_BODY, LEGS_B], ENEMY_COLORS);
+  const crateSprite = bakeSprite(CRATE_GRID, CRATE_COLORS);
   const gemSprite = bakeSprite(GEM_GRID, GEM_COLORS);
 
+  /* sprite scales — chunky, phone-readable */
+  const ALLY_SCALE = 3.6;
+  const GRUNT_SCALE = 4.2;
+  const BRUTE_SCALE = 5.4;
+  const BOSS_SCALE = 8.4;
+  const CRATE_SCALE = 4.2;
+  const WALL_SCALE = 3.2;
+  const GATE_H = 56;
+
   /* crowd formation: sunflower spiral, leader in front */
-  const SLOTS: { x: number; y: number }[] = [{ x: 0, y: -6 }];
+  const SLOTS: { x: number; y: number }[] = [{ x: 0, y: -8 }];
   for (let i = 1; i < MAX_RENDERED + 18; i++) {
-    const r = 8.6 * Math.sqrt(i);
+    const r = 10.4 * Math.sqrt(i);
     const a = i * 2.399963;
-    SLOTS.push({ x: Math.cos(a) * r * 1.35, y: 6 + Math.sin(a) * r * 0.86 });
+    SLOTS.push({ x: Math.cos(a) * r * 1.35, y: 8 + Math.sin(a) * r * 0.86 });
   }
   const starPts = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), p: Math.random() * 6 }));
 
@@ -402,6 +412,7 @@ export function createEngine({
     aimX: 0,
     army: START_ARMY,
     peak: START_ARMY,
+    stageStartArmy: START_ARMY,
     score: 0,
     xp: 0,
     stage: 1,
@@ -429,8 +440,7 @@ export function createEngine({
     flash: 0,
     nextId: 1,
     wordGates: [],
-    numGates: [],
-    barrels: [],
+    crates: [],
     enemies: [],
     gems2: [],
     wall: null,
@@ -526,7 +536,7 @@ export function createEngine({
     return roadR() - roadL();
   }
   function crowdY() {
-    return sim.h - 116;
+    return sim.h - 124;
   }
   function roadSpeed() {
     return Math.min(238, 148 + 11 * (sim.stage - 1));
@@ -539,7 +549,7 @@ export function createEngine({
   }
   function fireInterval() {
     const feverMul = sim.fever > 0 ? 0.6 : 1;
-    return 0.115 * feverMul * Math.pow(0.92, sim.weapon);
+    return 0.115 * feverMul * Math.pow(0.9, sim.weapon);
   }
   function estimateDps() {
     const k = clamp(Math.round(renderedCount() * 0.5), 1, 12);
@@ -549,29 +559,40 @@ export function createEngine({
     return 1 + 0.35 * (sim.stage - 1);
   }
   function crowdRadius() {
-    return 16 + 4.4 * Math.sqrt(renderedCount());
+    return 18 + 5 * Math.sqrt(renderedCount());
   }
   function scoreGain(base: number) {
     sim.score += Math.round(base * (sim.fever > 0 ? 2 : 1));
   }
 
+  /** flat pips for a correct gate — the ONLY army growth in the game */
+  function gateGain() {
+    return 6 + 2 * sim.stage;
+  }
+  /** flat pips lost on a wrong gate — guessing must not pay */
+  function gateLoss() {
+    return Math.round(gateGain() * 1.5);
+  }
+  /** combat-loss budget the wall math assumes for this stage */
+  function combatBudget() {
+    return 4 + 2 * sim.stage;
+  }
+
   function buildStageScript(stage: number): SpawnEvent[] {
     const events: SpawnEvent[] = [
-      { t: 1.1, kind: "squad", size: 0 },
-      { t: 2.9, kind: "barrel", lane: 0.3 },
-      { t: 2.95, kind: "barrel", lane: 0.7 },
-      { t: 4.9, kind: "wordgate" },
-      { t: 7.6, kind: "plusgate" },
-      { t: 8.9, kind: "squad", size: 0 },
-      { t: 10.7, kind: "minusgate" },
-      { t: 12.1, kind: "squad", size: stage >= 2 ? 1 : 0 },
-      { t: 13.9, kind: "wordgate" },
-      { t: 16.6, kind: "barrel", lane: 0.5 },
-      { t: 17.9, kind: "squad", size: 1 },
-      stage >= 2 ? { t: 19.6, kind: "giant" } : { t: 19.6, kind: "squad", size: 1 },
-      { t: 21.9, kind: "wordgate" },
-      { t: 24.6, kind: "squad", size: 0 },
-      { t: 26.6, kind: "wall" },
+      { t: 1.6, kind: "line", variant: 0, count: 5 },
+      { t: 4.2, kind: "wordgate" },
+      { t: 7.4, kind: "crate", lane: Math.random() < 0.5 ? 0.3 : 0.7 },
+      { t: 8.8, kind: "line", variant: 0, count: stage >= 2 ? 6 : 5 },
+      { t: 11.2, kind: "wordgate" },
+      stage >= 2
+        ? { t: 14.2, kind: "line", variant: 1, count: 3 }
+        : { t: 14.2, kind: "line", variant: 0, count: 5 },
+      { t: 16.4, kind: "wordgate" },
+      stage >= 2 ? { t: 19.2, kind: "boss" } : { t: 19.2, kind: "line", variant: 1, count: 2 },
+      { t: 21.6, kind: "wordgate" },
+      { t: 24.2, kind: "line", variant: 0, count: stage >= 3 ? 6 : 5 },
+      { t: 26.4, kind: "wall" },
     ];
     return events;
   }
@@ -678,6 +699,7 @@ export function createEngine({
     sim.eventIndex = 0;
     sim.events = buildStageScript(sim.stage);
     sim.gateNumber = 1;
+    sim.stageStartArmy = sim.army;
     addFloater(sim.w / 2, sim.h * 0.35, `STAGE ${sim.stage}`, PAL.brandB, true);
     sfx.levelUp();
   }
@@ -685,52 +707,54 @@ export function createEngine({
   /* ── spawning ────────────────────────────────────────────── */
 
   function spawnEvent(ev: SpawnEvent) {
-    if (ev.kind === "squad") spawnSquad(ev.size);
-    if (ev.kind === "barrel") spawnBarrel(ev.lane);
+    if (ev.kind === "line") spawnLine(ev.variant, ev.count);
+    if (ev.kind === "crate") spawnCrate(ev.lane);
     if (ev.kind === "wordgate") spawnWordGate();
-    if (ev.kind === "plusgate") spawnNumGate(true);
-    if (ev.kind === "minusgate") spawnNumGate(false);
-    if (ev.kind === "giant") spawnGiant();
+    if (ev.kind === "boss") spawnBoss();
     if (ev.kind === "wall") spawnWall();
   }
 
-  function spawnSquad(size: 0 | 1) {
-    const lanes = shuffled([0.18, 0.3, 0.42, 0.54, 0.66, 0.8]);
-    const smalls = size === 0 ? 3 + Math.floor(Math.random() * 3) : 2;
-    const brutes = size === 1 ? 1 + (sim.stage >= 3 && Math.random() < 0.5 ? 1 : 0) : 0;
-    let li = 0;
-    for (let i = 0; i < smalls; i++) spawnEnemy(lanes[li++ % lanes.length], 0);
-    for (let i = 0; i < brutes; i++) spawnEnemy(lanes[li++ % lanes.length], 1);
+  /** a straight rank of enemies marching down in formation — no wiggle */
+  function spawnLine(variant: 0 | 1, count: number) {
+    const speed = roadSpeed() * (variant === 1 ? 1.05 : 1.18);
+    const hp = variant === 1 ? dmgScale() * 7 : dmgScale() * 2;
+    for (let i = 0; i < count; i++) {
+      sim.enemies.push({
+        id: sim.nextId++,
+        x: roadL() + (roadW() / (count + 1)) * (i + 1),
+        y: -50,
+        speed,
+        hp,
+        maxHp: hp,
+        variant,
+        hitFlash: 0,
+      });
+    }
   }
 
-  function spawnEnemy(lane: number, variant: 0 | 1 | 2) {
-    const hp = variant === 2 ? estimateDps() * 2.0 : variant === 1 ? dmgScale() * 7 : dmgScale() * 2;
-    const x = roadL() + roadW() * lane;
+  /** the crowned mid-stage boss: slow, huge, expensive to ignore */
+  function spawnBoss() {
+    const hp = estimateDps() * 3.0;
     sim.enemies.push({
       id: sim.nextId++,
-      x,
-      originX: x,
-      y: variant === 2 ? -80 : -40 - Math.random() * 50,
-      speed: roadSpeed() * (variant === 2 ? 0.82 : 1.22) + Math.random() * 18,
+      x: roadL() + roadW() * 0.5,
+      y: -110,
+      speed: roadSpeed() * 0.6,
       hp,
       maxHp: hp,
-      variant,
-      sway: Math.random() * Math.PI * 2,
+      variant: 2,
       hitFlash: 0,
     });
+    addFloater(sim.w / 2, sim.h * 0.3, "CROWNED BRUTE!", PAL.brandB, true);
+    sfx.wrong();
   }
 
-  function spawnGiant() {
-    spawnEnemy(0.35 + Math.random() * 0.3, 2);
-    sfx.tick();
-  }
-
-  function spawnBarrel(lane: number) {
-    const hp = estimateDps() * 1.4;
-    sim.barrels.push({
+  function spawnCrate(lane: number) {
+    const hp = estimateDps() * 1.1;
+    sim.crates.push({
       id: sim.nextId++,
-      x: roadL() + roadW() * lane + (Math.random() - 0.5) * 24,
-      y: -40,
+      x: roadL() + roadW() * lane,
+      y: -46,
       speed: roadSpeed() * 1.02,
       hp,
       maxHp: hp,
@@ -748,7 +772,7 @@ export function createEngine({
     const flip = Math.random() < 0.5;
     sim.wordGates.push({
       id: sim.nextId++,
-      y: -150,
+      y: -170,
       speed: roadSpeed(),
       prompt: q.prompt,
       promptCjk: promptNeedsCjk(q),
@@ -766,32 +790,27 @@ export function createEngine({
     return q.promptTarget && /[　-鿿＀-￯]/.test(q.prompt);
   }
 
-  function spawnNumGate(good: boolean) {
-    const amount = good ? 4 + 2 * sim.stage : 8 + 4 * sim.stage;
-    sim.numGates.push({
-      id: sim.nextId++,
-      y: -60,
-      speed: roadSpeed(),
-      lane: Math.random() < 0.5 ? 0.27 : 0.73,
-      amount,
-      good,
-      resolved: false,
-    });
-  }
-
+  /**
+   * The stage exam. Sized from the army you ENTERED the stage with,
+   * assuming perfect play minus exactly one miss (and a combat-loss
+   * budget), then padded by the shootable fraction. Outcomes:
+   *   0 misses → clear with margin · 1 miss → barely (shoot well!)
+   *   2+ misses → the wall wins.
+   */
   function spawnWall() {
-    const base = Math.round(12 + 14 * (sim.stage - 1) + sim.army * 0.62);
-    const count = sim.stage === 1 ? Math.min(base, 26) : Math.max(base, Math.round(sim.army * 0.5));
-    const capped = clamp(count, 12, 900);
+    const oneErrorArmy =
+      sim.stageStartArmy + (WORD_GATES_PER_STAGE - 1) * gateGain() - gateLoss() - combatBudget() - 2;
+    const count = clamp(Math.ceil(Math.max(8, oneErrorArmy) * (1 + WALL_PREKILL_RATIO)), 10, 900);
     sim.wall = {
-      y: -140,
+      y: -160,
       speed: roadSpeed() * 0.78,
-      count: capped,
-      start: capped,
+      count,
+      start: count,
       hpBuffer: 0,
+      prekilled: 0,
       jitter: Array.from({ length: 48 }, () => (Math.random() - 0.5) * 7),
     };
-    addFloater(sim.w / 2, sim.h * 0.3, `THE WALL — ${capped} REDS`, PAL.bad, true);
+    addFloater(sim.w / 2, sim.h * 0.3, `THE WALL — ${count} REDS`, PAL.bad, true);
     sfx.wrong();
   }
 
@@ -807,7 +826,7 @@ export function createEngine({
       for (let s = 0; s < shots; s++) {
         const slot = SLOTS[Math.floor(Math.random() * rendered)];
         const bx = sim.crowdX + slot.x;
-        const by = crowdY() + slot.y * 0.72 - 14;
+        const by = crowdY() + slot.y * 0.72 - 16;
         sim.bullets.push({
           x: bx,
           y: by,
@@ -832,24 +851,24 @@ export function createEngine({
       }
 
       let hitEnemy: EnemyEnt | null = null;
-      let hitBarrel: BarrelEnt | null = null;
+      let hitCrate: CrateEnt | null = null;
       let bestDy = Number.POSITIVE_INFINITY;
       for (const e of sim.enemies) {
         if (e.dead) continue;
-        const rx = e.variant === 2 ? 40 : e.variant === 1 ? 26 : 20;
-        const ry = e.variant === 2 ? 38 : e.variant === 1 ? 26 : 20;
+        const rx = e.variant === 2 ? 52 : e.variant === 1 ? 34 : 26;
+        const ry = e.variant === 2 ? 52 : e.variant === 1 ? 32 : 25;
         const dy = Math.abs(e.y - b.y);
         if (Math.abs(e.x - b.x) <= rx && dy <= ry && dy < bestDy) {
           hitEnemy = e;
-          hitBarrel = null;
+          hitCrate = null;
           bestDy = dy;
         }
       }
-      for (const bar of sim.barrels) {
-        if (bar.dead) continue;
-        const dy = Math.abs(bar.y - b.y);
-        if (Math.abs(bar.x - b.x) <= 24 && dy <= 20 && dy < bestDy) {
-          hitBarrel = bar;
+      for (const crate of sim.crates) {
+        if (crate.dead) continue;
+        const dy = Math.abs(crate.y - b.y);
+        if (Math.abs(crate.x - b.x) <= 27 && dy <= 23 && dy < bestDy) {
+          hitCrate = crate;
           hitEnemy = null;
           bestDy = dy;
         }
@@ -863,34 +882,29 @@ export function createEngine({
         if (hitEnemy.hp <= 0) killEnemy(hitEnemy);
         continue;
       }
-      if (hitBarrel) {
+      if (hitCrate) {
         b.dead = true;
-        hitBarrel.hp -= b.dmg;
+        hitCrate.hp -= b.dmg;
         burst(b.x, b.y, PAL.brandB, 2);
-        if (hitBarrel.hp <= 0) breakBarrel(hitBarrel);
+        if (hitCrate.hp <= 0) breakCrate(hitCrate);
         continue;
       }
-      if (wall && b.y <= wall.y + 70 && b.y >= wall.y - 40) {
+      if (wall && b.y <= wall.y + 80 && b.y >= wall.y - 40) {
         b.dead = true;
-        wall.hpBuffer += b.dmg;
-        const perPip = dmgScale() * 1.35;
-        while (wall.hpBuffer >= perPip && wall.count > 0) {
-          wall.hpBuffer -= perPip;
-          wall.count -= 1;
-          sim.kills += 1;
-          scoreGain(Math.round(8 * stageMult()));
-          burst(b.x, wall.y + 40 + Math.random() * 26, PAL.bad, 4);
-        }
-        if (wall.count <= 0 && sim.segment === "march") {
-          // shot the whole wall down before contact — instant clear
-          scoreGain(300 * sim.stage + sim.army * 12);
-          sim.xp += 20;
-          addFloater(sim.w / 2, sim.h * 0.4, "WALL SHREDDED!", PAL.brandB, true);
-          confetti();
-          sfx.fanfare();
-          sim.wall = null;
-          sim.segment = "stagebreak";
-          sim.segmentTime = 0;
+        const prekillCap = Math.ceil(wall.start * WALL_PREKILL_RATIO);
+        if (wall.prekilled < prekillCap) {
+          wall.hpBuffer += b.dmg;
+          const perPip = dmgScale() * 1.35;
+          while (wall.hpBuffer >= perPip && wall.count > 0 && wall.prekilled < prekillCap) {
+            wall.hpBuffer -= perPip;
+            wall.count -= 1;
+            wall.prekilled += 1;
+            sim.kills += 1;
+            scoreGain(Math.round(8 * stageMult()));
+            burst(b.x, wall.y + 40 + Math.random() * 26, PAL.bad, 4);
+          }
+        } else {
+          burst(b.x, wall.y + 60, PAL.blockLilac, 1);
         }
       }
     }
@@ -902,35 +916,32 @@ export function createEngine({
     e.dead = true;
     sim.kills += 1;
     scoreGain(Math.round(12 * stageMult() * (e.variant + 1)));
-    burst(e.x, e.y, e.variant === 2 ? PAL.brandB : PAL.bad, 8 + e.variant * 6);
+    burst(e.x, e.y, e.variant === 2 ? PAL.brandB : PAL.bad, 8 + e.variant * 8);
     if (e.variant === 2) {
       sim.xp += 15;
-      addFloater(e.x, e.y - 24, "GIANT DOWN!", PAL.brandB, true);
+      scoreGain(500);
+      addFloater(e.x, e.y - 30, "BRUTE DOWN +500", PAL.brandB, true);
       sfx.levelUp();
-      sim.gems2.push({ id: sim.nextId++, x: e.x, y: e.y, speed: roadSpeed() * 0.9 });
+      sim.gems2.push({ id: sim.nextId++, x: e.x - 20, y: e.y, speed: roadSpeed() * 0.9 });
+      sim.gems2.push({ id: sim.nextId++, x: e.x + 20, y: e.y, speed: roadSpeed() * 0.9 });
     } else if (Math.random() < 0.2) {
       sim.gems2.push({ id: sim.nextId++, x: e.x, y: e.y, speed: roadSpeed() * 0.9 });
     }
     if (e.variant > 0) sfx.pop();
   }
 
-  function breakBarrel(bar: BarrelEnt) {
-    if (bar.dead) return;
-    bar.dead = true;
-    burst(bar.x, bar.y, PAL.brandB, 14);
+  function breakCrate(crate: CrateEnt) {
+    if (crate.dead) return;
+    crate.dead = true;
+    burst(crate.x, crate.y, PAL.brandB, 16);
     sfx.stack();
-    const roll = Math.random();
-    if (roll < 0.5) {
-      const gain = 5 + 2 * sim.stage;
-      growArmy(gain);
-      addFloater(bar.x, bar.y, `+${gain} PIPS`, PAL.brandC, true);
-    } else if (roll < 0.8) {
-      scoreGain(45 * Math.round(stageMult() * 2));
-      addFloater(bar.x, bar.y, "★ COINS", PAL.brandB, true);
-    } else {
-      sim.weapon = Math.min(5, sim.weapon + 1);
-      addFloater(bar.x, bar.y, "RAPID FIRE!", PAL.brandA, true);
+    if (sim.weapon < 6) {
+      sim.weapon += 1;
+      addFloater(crate.x, crate.y, `GUN UP! LV${sim.weapon + 1}`, PAL.brandA, true);
       sfx.levelUp();
+    } else {
+      scoreGain(200);
+      addFloater(crate.x, crate.y, "MAXED +200", PAL.brandB, true);
     }
   }
 
@@ -943,57 +954,28 @@ export function createEngine({
     for (const g of sim.wordGates) {
       g.y += g.speed * dt;
       g.flash = Math.max(0, g.flash - dt);
-      if (!g.resolved && g.y >= cy - 30) resolveWordGate(g);
+      if (!g.resolved && g.y >= cy - 34) resolveWordGate(g);
       if (g.y > sim.h + 80) g.dead = true;
     }
     sim.wordGates = sim.wordGates.filter((g) => !g.dead);
 
-    for (const n of sim.numGates) {
-      n.y += n.speed * dt;
-      if (!n.resolved && n.y >= cy - 24) {
-        n.resolved = true;
-        const laneX = roadL() + roadW() * n.lane;
-        if (Math.abs(sim.crowdX - laneX) < roadW() * 0.24 + cr * 0.4) {
-          if (n.good) {
-            growArmy(n.amount);
-            scoreGain(30);
-            addFloater(laneX, cy - 60, `+${n.amount}`, PAL.brandC, true);
-            sfx.correct();
-          } else {
-            damageArmy(n.amount);
-            addFloater(laneX, cy - 60, `−${n.amount}`, PAL.bad, true);
-          }
-        }
-      }
-      if (n.y > sim.h + 60) n.dead = true;
+    for (const crate of sim.crates) {
+      crate.y += crate.speed * dt;
+      // an unopened crate simply rolls past — the lost gun is the penalty
+      if (crate.y > sim.h + 50) crate.dead = true;
     }
-    sim.numGates = sim.numGates.filter((n) => !n.dead);
-
-    for (const bar of sim.barrels) {
-      bar.y += bar.speed * dt;
-      if (bar.y >= cy - 26 && Math.abs(bar.x - sim.crowdX) < cr + 20) {
-        bar.dead = true;
-        const dmg = 3 + sim.stage;
-        damageArmy(dmg);
-        addFloater(bar.x, cy - 50, `SQUASH −${dmg}`, PAL.bad, true);
-        burst(bar.x, cy - 30, PAL.brandB, 10);
-      }
-      if (bar.y > sim.h + 50) bar.dead = true;
-    }
-    sim.barrels = sim.barrels.filter((b) => !b.dead);
+    sim.crates = sim.crates.filter((c) => !c.dead);
 
     for (const e of sim.enemies) {
       e.y += e.speed * dt;
-      e.sway += dt * (1.6 + e.variant * 0.3);
-      e.x = e.originX + Math.sin(e.sway) * (8 + e.variant * 5);
       e.hitFlash = Math.max(0, e.hitFlash - dt);
-      if (e.y >= cy - 22 && Math.abs(e.x - sim.crowdX) < cr + (e.variant === 2 ? 34 : 16)) {
+      if (e.y >= cy - 26 && Math.abs(e.x - sim.crowdX) < cr + (e.variant === 2 ? 44 : 20)) {
         e.dead = true;
         const dmg = e.variant === 2 ? 12 : e.variant === 1 ? 5 : 2;
         damageArmy(dmg);
         burst(e.x, cy - 20, PAL.bad, 12);
-        addFloater(e.x, cy - 54, `−${dmg}`, PAL.bad);
-      } else if (e.y > sim.h + 60) {
+        addFloater(e.x, cy - 58, `−${dmg}`, PAL.bad);
+      } else if (e.y > sim.h + 70) {
         e.dead = true;
       }
     }
@@ -1011,7 +993,7 @@ export function createEngine({
         sim.gems += 1;
         sim.xp += 3;
         scoreGain(25);
-        addFloater(sim.crowdX, cy - 60, "+GEM", PAL.brandC);
+        addFloater(sim.crowdX, cy - 62, "+GEM", PAL.brandC);
         sfx.pop();
       }
       if (gem.y > sim.h + 40) gem.dead = true;
@@ -1035,42 +1017,29 @@ export function createEngine({
       sim.streak += 1;
       sim.bestStreak = Math.max(sim.bestStreak, sim.streak);
       if (sim.streak >= 3) {
-        if (sim.fever <= 0) addFloater(sim.crowdX, crowdY() - 120, "FEVER MODE!", PAL.brandA, true);
+        if (sim.fever <= 0) addFloater(sim.crowdX, crowdY() - 130, "FEVER MODE!", PAL.brandA, true);
         sim.fever = FEVER_SECONDS;
       }
+      const gain = gateGain();
+      growArmy(gain);
+      // score jackpots keep the slot-machine sparkle without touching balance
       const roll = Math.random();
-      let label: string;
-      if (roll < 0.45) {
-        const gain = Math.max(sim.army < 6 ? 10 : 0, 8 + 2 * sim.stage);
-        growArmy(gain);
-        label = `+${gain}`;
-      } else if (roll < 0.8) {
-        growArmy(sim.army);
-        label = "×2";
-      } else if (roll < 0.94) {
-        growArmy(sim.army * 2);
-        label = "×3";
-      } else if (roll < 0.99) {
-        growArmy(sim.army * 4);
-        label = "×5 JACKPOT";
-        sfx.levelUp();
-      } else {
-        growArmy(sim.army * 9);
-        label = "×10 MEGA!";
-        sfx.levelUp();
-      }
+      const jackpot = roll < 0.04 ? 5 : roll < 0.2 ? 2 : 1;
+      const points = Math.round(150 * stageMult() * (1 + 0.25 * Math.min(sim.streak - 1, 8)) * jackpot);
+      scoreGain(points);
       sim.xp += 8;
-      scoreGain(Math.round(150 * stageMult() * (1 + 0.25 * Math.min(sim.streak - 1, 8))));
-      addFloater(sim.crowdX, crowdY() - 90, `${label}  CORRECT!`, PAL.good, true);
+      const label = jackpot > 1 ? `+${gain}  SCORE ×${jackpot}!` : `+${gain}  CORRECT!`;
+      addFloater(sim.crowdX, crowdY() - 96, label, PAL.good, true);
       burst(sim.crowdX, crowdY() - 40, PAL.good, 22);
       confettiSmall(sim.crowdX, crowdY() - 60);
       sfx.correct();
+      if (jackpot > 1) sfx.levelUp();
       sim.echo = {
         prompt: g.prompt,
         promptCjk: g.promptCjk,
         picked: picked.label,
         pickedCjk: picked.cjk,
-        modifier: label,
+        modifier: `+${gain} PIPS${jackpot > 1 ? ` · SCORE ×${jackpot}` : ""}`,
         ok: true,
         life: 1.7,
       };
@@ -1078,11 +1047,10 @@ export function createEngine({
       sim.wrong += 1;
       sim.streak = 0;
       sim.fever = 0;
-      const before = sim.army;
-      const after = Math.floor(before * 0.55);
+      const loss = Math.min(sim.army, gateLoss());
       sim.shake = 1;
       sim.flash = 1;
-      addFloater(sim.crowdX, crowdY() - 90, `−${before - after}  WRONG`, PAL.bad, true);
+      addFloater(sim.crowdX, crowdY() - 96, `−${loss}  WRONG`, PAL.bad, true);
       burst(sim.crowdX, crowdY() - 40, PAL.bad, 20);
       sfx.wrong();
       sim.echo = {
@@ -1090,16 +1058,16 @@ export function createEngine({
         promptCjk: g.promptCjk,
         picked: picked.label,
         pickedCjk: picked.cjk,
-        modifier: `−${before - after}`,
+        modifier: `−${loss} PIPS`,
         ok: false,
         life: 1.7,
       };
-      if (after < 1) {
+      sim.army -= loss;
+      if (sim.army < 1) {
         sim.army = 0;
         wipe("gate");
         return;
       }
-      sim.army = after;
     }
   }
 
@@ -1256,8 +1224,7 @@ export function createEngine({
     ctx.translate(Math.round(sx), Math.round(sy));
 
     drawWorld();
-    drawNumGates();
-    drawBarrels();
+    drawCrates();
     drawEnemies();
     drawWall();
     drawGems();
@@ -1321,23 +1288,17 @@ export function createEngine({
       }
     }
 
-    // road slab
+    // clean road slab — just the deck and a soft edge line, no clutter
     ctx.fillStyle = PAL.outline;
     ctx.fillRect(Math.round(roadL()) - 7, -20, Math.round(roadW()) + 14, h + 40);
     ctx.fillStyle = PAL.void3;
     ctx.fillRect(Math.round(roadL()), -20, Math.round(roadW()), h + 40);
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = PAL.blockLilac;
+    ctx.fillRect(Math.round(roadL()) + 2, -20, 2, h + 40);
+    ctx.fillRect(Math.round(roadR()) - 4, -20, 2, h + 40);
+    ctx.globalAlpha = 1;
 
-    // transverse planks
-    ctx.fillStyle = PAL.void2;
-    for (let y = -64 + sim.roadScroll; y < h + 64; y += 64) {
-      ctx.fillRect(Math.round(roadL()), Math.round(y), Math.round(roadW()), 3);
-    }
-    // center dashes
-    ctx.fillStyle = "rgba(253,242,255,0.22)";
-    const mid = Math.round((roadL() + roadR()) / 2);
-    for (let y = -48 + sim.roadScroll; y < h + 48; y += 64) {
-      ctx.fillRect(mid - 3, Math.round(y), 6, 30);
-    }
     // rails
     ctx.fillStyle = PAL.blockPink;
     for (let y = -90 + (sim.towerScroll % 92); y < h + 92; y += 92) {
@@ -1397,7 +1358,6 @@ export function createEngine({
   }
 
   function drawWordGates() {
-    const gateH = 46;
     for (const g of sim.wordGates) {
       const midGap = 5;
       const lx = roadL() + 4;
@@ -1412,19 +1372,19 @@ export function createEngine({
 
       // gantry posts + crossbar carrying the word sign
       if (!g.resolved) {
-        const signY = g.y - 58;
+        const signY = g.y - 66;
         ctx.fillStyle = PAL.outline;
-        ctx.fillRect(Math.round(roadL()) - 4, Math.round(signY) - 4, 8, 58 + gateH);
-        ctx.fillRect(Math.round(roadR()) - 4, Math.round(signY) - 4, 8, 58 + gateH);
+        ctx.fillRect(Math.round(roadL()) - 4, Math.round(signY) - 4, 8, 66 + GATE_H);
+        ctx.fillRect(Math.round(roadR()) - 4, Math.round(signY) - 4, 8, 66 + GATE_H);
         ctx.fillRect(Math.round(roadL()), Math.round(signY), Math.round(roadW()), 7);
         ctx.fillStyle = PAL.blockLilac;
-        ctx.fillRect(Math.round(roadL()) - 2, Math.round(signY) - 2, 4, 54 + gateH);
-        ctx.fillRect(Math.round(roadR()) - 2, Math.round(signY) - 2, 4, 54 + gateH);
+        ctx.fillRect(Math.round(roadL()) - 2, Math.round(signY) - 2, 4, 62 + GATE_H);
+        ctx.fillRect(Math.round(roadR()) - 2, Math.round(signY) - 2, 4, 62 + GATE_H);
 
-        const promptSize = fitSize(g.prompt, roadW() * 0.62, 19, g.promptCjk);
-        const panelW = Math.min(roadW() - 30, ctx.measureText(g.prompt).width + 46);
-        panel((sim.w - panelW) / 2, signY - 16, panelW, 34, PAL.glassStrong);
-        pixelText(g.prompt, sim.w / 2, signY + 2, promptSize, PAL.brandB, g.promptCjk, false);
+        const promptSize = fitSize(g.prompt, roadW() * 0.62, 22, g.promptCjk);
+        const panelW = Math.min(roadW() - 30, ctx.measureText(g.prompt).width + 52);
+        panel((sim.w - panelW) / 2, signY - 18, panelW, 40, PAL.glassStrong);
+        pixelText(g.prompt, sim.w / 2, signY + 3, promptSize, PAL.brandB, g.promptCjk, false);
       }
 
       for (const side of ["left", "right"] as const) {
@@ -1432,45 +1392,41 @@ export function createEngine({
         const x = side === "left" ? lx : rx;
         const faded = g.resolved && g.chosen !== side;
         ctx.globalAlpha = faded ? 0.4 : 1;
-        panel(x, g.y, halfW, gateH, sideFill(side, opt));
-        const size = fitSize(opt.label, halfW - 18, 17, opt.cjk);
-        pixelText(opt.label, x + halfW / 2, g.y + gateH / 2 + 1, size, faded ? PAL.ink : PAL.inkOnBlock, opt.cjk, false);
+        panel(x, g.y, halfW, GATE_H, sideFill(side, opt));
+        const size = fitSize(opt.label, halfW - 20, 19, opt.cjk);
+        pixelText(opt.label, x + halfW / 2, g.y + GATE_H / 2 + 1, size, faded ? PAL.ink : PAL.inkOnBlock, opt.cjk, false);
         ctx.globalAlpha = 1;
       }
 
       if (!g.resolved && !reduceMotion && Math.floor(sim.now * 2.6) % 2 === 0) {
         ctx.strokeStyle = PAL.brandB;
         ctx.lineWidth = 2;
-        ctx.strokeRect(Math.round(lx) + 1, Math.round(g.y) + 1, Math.round(halfW) - 2, gateH - 2);
-        ctx.strokeRect(Math.round(rx) + 1, Math.round(g.y) + 1, Math.round(halfW) - 2, gateH - 2);
+        ctx.strokeRect(Math.round(lx) + 1, Math.round(g.y) + 1, Math.round(halfW) - 2, GATE_H - 2);
+        ctx.strokeRect(Math.round(rx) + 1, Math.round(g.y) + 1, Math.round(halfW) - 2, GATE_H - 2);
       }
       if (g.flash > 0) {
         ctx.globalAlpha = g.flash * 0.5;
         ctx.fillStyle = g.chosen && (g.chosen === "left" ? g.left : g.right).correct ? PAL.good : PAL.bad;
-        ctx.fillRect(Math.round(roadL()), Math.round(g.y) - 6, Math.round(roadW()), gateH + 12);
+        ctx.fillRect(Math.round(roadL()), Math.round(g.y) - 6, Math.round(roadW()), GATE_H + 12);
         ctx.globalAlpha = 1;
       }
     }
   }
 
-  function drawNumGates() {
-    for (const n of sim.numGates) {
-      const gw = roadW() / 2 - 26;
-      const x = roadL() + roadW() * n.lane - gw / 2;
-      panel(x, n.y, gw, 38, n.good ? PAL.blockBlue : PAL.blockCoral);
-      pixelText(`${n.good ? "+" : "−"}${n.amount}`, x + gw / 2, n.y + 20, 18, PAL.inkOnBlock, false, false);
-    }
-  }
-
-  function drawBarrels() {
-    for (const bar of sim.barrels) {
-      const scale = 3.4;
-      const bw = 12 * scale;
-      const bh = 11 * scale;
-      shadow(bar.x, bar.y + bh / 2, bw * 0.7);
-      ctx.drawImage(barrelSprite, Math.round(bar.x - bw / 2), Math.round(bar.y - bh / 2), bw, bh);
-      const shots = clamp(Math.ceil(bar.hp / dmgScale()), 1, 99);
-      pixelText(String(shots), bar.x, bar.y, 15, PAL.ink);
+  function drawCrates() {
+    for (const crate of sim.crates) {
+      const cw = 12 * CRATE_SCALE;
+      const ch = 10 * CRATE_SCALE;
+      shadow(crate.x, crate.y + ch / 2, cw * 0.7);
+      ctx.drawImage(crateSprite, Math.round(crate.x - cw / 2), Math.round(crate.y - ch / 2), cw, ch);
+      const shots = clamp(Math.ceil(crate.hp / dmgScale()), 1, 99);
+      pixelText(String(shots), crate.x, crate.y - ch / 2 - 12, 16, PAL.brandB);
+      // little pulse so it reads as a pickup
+      if (!reduceMotion && Math.floor(sim.now * 3) % 2 === 0) {
+        ctx.strokeStyle = PAL.brandB;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(Math.round(crate.x - cw / 2) - 3, Math.round(crate.y - ch / 2) - 3, cw + 6, ch + 6);
+      }
     }
   }
 
@@ -1481,10 +1437,11 @@ export function createEngine({
   function drawEnemies() {
     const sorted = [...sim.enemies].sort((a, b) => a.y - b.y);
     for (const e of sorted) {
-      const scale = e.variant === 2 ? 7 : e.variant === 1 ? 4.2 : 3;
-      const spr = walkFrame(e.id) ? (e.variant === 2 ? giantA : enemyA) : e.variant === 2 ? giantB : enemyB;
+      const scale = e.variant === 2 ? BOSS_SCALE : e.variant === 1 ? BRUTE_SCALE : GRUNT_SCALE;
+      const rows = e.variant === 2 ? 13 : 11;
+      const spr = walkFrame(e.id) ? (e.variant === 2 ? bossA : enemyA) : e.variant === 2 ? bossB : enemyB;
       const ew = 12 * scale;
-      const eh = 11 * scale;
+      const eh = rows * scale;
       shadow(e.x, e.y + eh / 2, ew * 0.66);
       ctx.drawImage(spr, Math.round(e.x - ew / 2), Math.round(e.y - eh / 2), ew, eh);
       if (e.hitFlash > 0) {
@@ -1496,9 +1453,9 @@ export function createEngine({
       if (e.variant > 0) {
         const ratio = clamp(e.hp / e.maxHp, 0, 1);
         ctx.fillStyle = PAL.outline;
-        ctx.fillRect(Math.round(e.x - ew / 2), Math.round(e.y + eh / 2 + 3), ew, 5);
-        ctx.fillStyle = PAL.bad;
-        ctx.fillRect(Math.round(e.x - ew / 2) + 1, Math.round(e.y + eh / 2 + 4), Math.round((ew - 2) * ratio), 3);
+        ctx.fillRect(Math.round(e.x - ew / 2), Math.round(e.y + eh / 2 + 3), ew, 6);
+        ctx.fillStyle = e.variant === 2 ? PAL.brandB : PAL.bad;
+        ctx.fillRect(Math.round(e.x - ew / 2) + 1, Math.round(e.y + eh / 2 + 4), Math.round((ew - 2) * ratio), 4);
       }
     }
   }
@@ -1506,9 +1463,8 @@ export function createEngine({
   function drawWall() {
     const wall = sim.wall;
     if (!wall) return;
-    const scale = 2.6;
-    const ew = 12 * scale;
-    const eh = 11 * scale;
+    const ew = 12 * WALL_SCALE;
+    const eh = 11 * WALL_SCALE;
     const perRow = Math.max(4, Math.floor(roadW() / (ew + 6)));
     const sprites = Math.min(40, wall.count);
     const rows = Math.ceil(sprites / perRow);
@@ -1524,14 +1480,14 @@ export function createEngine({
       }
     }
     const label = String(wall.count);
-    const pw = Math.max(64, label.length * 18 + 30);
-    panel(sim.w / 2 - pw / 2, wall.y - eh - 26, pw, 34, PAL.blockCoral);
-    pixelText(label, sim.w / 2, wall.y - eh - 8, 20, PAL.inkOnBlock, false, false);
+    const pw = Math.max(72, label.length * 20 + 34);
+    panel(sim.w / 2 - pw / 2, wall.y - eh - 30, pw, 38, PAL.blockCoral);
+    pixelText(label, sim.w / 2, wall.y - eh - 10, 22, PAL.inkOnBlock, false, false);
   }
 
   function drawGems() {
     for (const gem of sim.gems2) {
-      const s = 3;
+      const s = 3.6;
       ctx.drawImage(
         gemSprite,
         Math.round(gem.x - 3.5 * s),
@@ -1548,9 +1504,9 @@ export function createEngine({
     const order = SLOTS.slice(0, rendered)
       .map((slot, i) => ({ slot, i }))
       .sort((a, b) => a.slot.y - b.slot.y);
-    shadow(sim.crowdX, cy + 20, crowdRadius() * 1.7);
+    shadow(sim.crowdX, cy + 22, crowdRadius() * 1.7);
     for (const { slot, i } of order) {
-      const scale = i === 0 ? 3.4 : 3;
+      const scale = i === 0 ? ALLY_SCALE * 1.15 : ALLY_SCALE;
       const pw = 12 * scale;
       const ph = 11 * scale;
       const bob = Math.sin(sim.now * 9 + i * 1.7) * 2;
@@ -1560,14 +1516,14 @@ export function createEngine({
     }
     // count chip under the horde
     const label = String(sim.army);
-    const pw2 = Math.max(46, label.length * 14 + 22);
-    panel(sim.crowdX - pw2 / 2, cy + crowdRadius() * 0.72 + 10, pw2, 26, PAL.glassStrong);
-    pixelText(label, sim.crowdX, cy + crowdRadius() * 0.72 + 24, 15, PAL.brandC, false, false);
+    const pw2 = Math.max(52, label.length * 16 + 26);
+    panel(sim.crowdX - pw2 / 2, cy + crowdRadius() * 0.72 + 12, pw2, 30, PAL.glassStrong);
+    pixelText(label, sim.crowdX, cy + crowdRadius() * 0.72 + 28, 17, PAL.brandC, false, false);
     // muzzle flashes
     ctx.fillStyle = PAL.brandB;
     for (const m of sim.muzzles) {
-      ctx.fillRect(Math.round(m.x) - 1, Math.round(m.y) - 4, 3, 9);
-      ctx.fillRect(Math.round(m.x) - 4, Math.round(m.y) - 1, 9, 3);
+      ctx.fillRect(Math.round(m.x) - 1, Math.round(m.y) - 5, 3, 10);
+      ctx.fillRect(Math.round(m.x) - 5, Math.round(m.y) - 1, 11, 3);
     }
   }
 
@@ -1575,9 +1531,9 @@ export function createEngine({
     for (const b of sim.bullets) {
       const color = sim.fever > 0 ? [PAL.brandA, PAL.brandB, PAL.brandC][b.tint] : PAL.brandB;
       ctx.fillStyle = color;
-      ctx.fillRect(Math.round(b.x) - 1, Math.round(b.y) - 4, 3, 8);
+      ctx.fillRect(Math.round(b.x) - 1, Math.round(b.y) - 5, 3, 10);
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(Math.round(b.x), Math.round(b.y) - 2, 1, 4);
+      ctx.fillRect(Math.round(b.x), Math.round(b.y) - 3, 1, 5);
     }
   }
 
@@ -1594,7 +1550,7 @@ export function createEngine({
   function drawFloaters() {
     for (const f of sim.floaters) {
       ctx.globalAlpha = clamp(f.life * 1.6, 0, 1);
-      pixelText(f.text, f.x, f.y, f.big ? 19 : 14, f.color);
+      pixelText(f.text, f.x, f.y, f.big ? 20 : 15, f.color);
       ctx.globalAlpha = 1;
     }
   }
@@ -1604,12 +1560,12 @@ export function createEngine({
     if (!e) return;
     ctx.globalAlpha = clamp(e.life, 0, 1);
     const text = `${e.prompt} → ${e.picked}`;
-    const size = fitSize(text, sim.w * 0.7, 14, e.promptCjk || e.pickedCjk);
+    const size = fitSize(text, sim.w * 0.7, 15, e.promptCjk || e.pickedCjk);
     const pw = clamp(ctx.measureText(text).width + 60, 150, sim.w - 24);
     const y = 52;
-    panel(sim.w / 2 - pw / 2, y, pw, 42, PAL.glassStrong, e.ok ? PAL.good : PAL.bad);
-    pixelText(text, sim.w / 2, y + 15, size, e.ok ? PAL.good : PAL.bad, e.promptCjk || e.pickedCjk, false);
-    pixelText(e.modifier, sim.w / 2, y + 32, 11, e.ok ? PAL.brandC : PAL.bad, false, false);
+    panel(sim.w / 2 - pw / 2, y, pw, 44, PAL.glassStrong, e.ok ? PAL.good : PAL.bad);
+    pixelText(text, sim.w / 2, y + 16, size, e.ok ? PAL.good : PAL.bad, e.promptCjk || e.pickedCjk, false);
+    pixelText(e.modifier, sim.w / 2, y + 33, 12, e.ok ? PAL.brandC : PAL.bad, false, false);
     ctx.globalAlpha = 1;
   }
 

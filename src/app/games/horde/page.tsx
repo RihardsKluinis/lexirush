@@ -155,13 +155,13 @@ export default function HordeRushPage() {
           <h1 className="display mt-2 text-3xl text-brand-a">HORDE RUSH</h1>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-dim">
             March your Pip horde up the neon bridge. Every overhead sign flashes a word — crash through the gate that
-            matches it. Right gate multiplies the horde, wrong gate melts it, and a red WALL waits at the end of every
-            stage. Outnumber it or get washed off the bridge.
+            matches it. Correct grows the horde, wrong melts it, and the red WALL at each stage end is sized to your
+            answers: one miss is survivable, two is fatal. Shoot the crates for guns and drop the crowned brutes.
           </p>
           <div className="mt-5 grid w-full max-w-sm grid-cols-3 gap-2 text-left">
-            <BriefingCard top="READ THE SIGN" bottom="then pick a gate" color="var(--brand-b)" />
-            <BriefingCard top="×2 ×5 ×10" bottom="jackpot gates" color="var(--brand-a)" />
-            <BriefingCard top="THE WALL" bottom="outnumber it" color="var(--block-coral)" />
+            <BriefingCard top="READ THE SIGN" bottom="4 gates a stage" color="var(--brand-b)" />
+            <BriefingCard top="ONE MISS MAX" bottom="per wall — or wiped" color="var(--block-coral)" />
+            <BriefingCard top="SHOOT CRATES" bottom="for gun upgrades" color="var(--brand-a)" />
           </div>
           {best && (
             <p className="display mt-5 text-[10px] text-ink-faint">
