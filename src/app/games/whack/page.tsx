@@ -25,8 +25,8 @@ import { clsx } from "@/lib/clsx";
  * matches it — most rounds several pop up, so a good round is 2–4
  * bonks. When the clock drains the word changes (the board glows to
  * announce it). Streaks stack the multiplier, 8+ sets the board ON
- * FIRE for double points. Sleeping never hurts — only bonking the
- * WRONG Pip costs a heart (of three).
+ * FIRE for double points. Two ways to lose a heart (of three): bonk
+ * the WRONG Pip, or sleep through a whole word without a single bonk.
  */
 
 const HOLES = 9;
@@ -102,6 +102,8 @@ function WhackAWord() {
   streakRef.current = streak;
   const heartsRef = useRef(HEARTS);
   heartsRef.current = hearts;
+  const roundHitsRef = useRef(0);
+  roundHitsRef.current = roundHits;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
@@ -233,7 +235,24 @@ function WhackAWord() {
     }, 100);
     const roundTimer = setTimeout(() => {
       if (phaseRef.current !== "run") return;
-      sfx.tick();
+      if (roundHitsRef.current === 0) {
+        // slept through the whole word — that costs a heart
+        sfx.wrong();
+        const nextHearts = heartsRef.current - 1;
+        setHearts(nextHearts);
+        setStreak(0);
+        setShake(true);
+        setTimeout(() => setShake(false), 350);
+        if (nextHearts <= 0) {
+          overTimer.current = setTimeout(() => {
+            sfx.collapse();
+            setPhase("over");
+          }, 500);
+          return;
+        }
+      } else {
+        sfx.tick();
+      }
       setRoundNum((n) => n + 1); // the word changes — board glow already warned
     }, ROUND_MS);
 
@@ -275,8 +294,8 @@ function WhackAWord() {
           <p className="mt-3 max-w-xs text-lg leading-snug text-ink-dim">
             One word rules the board for <span className="text-brand-b">6 seconds</span> — bonk every Pip that matches
             it, then the word changes (the board glows first). 8 straight sets it{" "}
-            <span className="hype-text display text-sm">ON FIRE ×2</span>. Only a{" "}
-            <span className="text-bad">wrong bonk</span> costs a heart.
+            <span className="hype-text display text-sm">ON FIRE ×2</span>. A <span className="text-bad">wrong bonk</span>{" "}
+            costs a heart — and so does <span className="text-bad">skipping a word entirely</span>.
           </p>
           {best && (
             <p className="display mt-4 text-[11px] text-ink-faint">
@@ -404,10 +423,12 @@ function WhackAWord() {
             })}
           </div>
 
-          <p className={clsx("display mt-2 text-center text-[9px]", onFire ? "hype-text" : "text-ink-faint")}>
+          <p className={clsx("display mt-2 text-center text-[9px]", onFire ? "hype-text" : roundHits === 0 && roundLeft < ROUND_MS / 2 ? "text-bad" : "text-ink-faint")}>
             {onFire
               ? `🔥 ON FIRE ×2 — STREAK ${streak} 🔥`
-              : `WORD ${roundNum + 1} · ${roundHits} BONKED THIS ROUND · STREAK ${streak} 🔗 · ${FIRE_AT} = ON FIRE`}
+              : roundHits === 0
+                ? `WORD ${roundNum + 1} · NO BONKS YET — A SKIPPED WORD COSTS ❤`
+                : `WORD ${roundNum + 1} · ${roundHits} BONKED · STREAK ${streak} 🔗 · ${FIRE_AT} = ON FIRE`}
           </p>
         </div>
       )}

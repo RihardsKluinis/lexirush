@@ -306,6 +306,62 @@ svg {
   }
 }
 
+/* ── the Word Road: techno islands ──────────────────────────── */
+
+@keyframes isle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.isle-bob {
+  animation: isle-bob 5.2s ease-in-out infinite;
+}
+
+@keyframes beam-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.beam-flow {
+  animation: beam-flow 1.1s linear infinite;
+}
+
+@keyframes beacon-blink {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  80%,
+  92% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.beacon-blink {
+  animation: beacon-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-b) 65%, transparent), 0 4px 0 0 var(--outline);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 12px color-mix(in oklab, var(--brand-b) 0%, transparent), 0 4px 0 0 var(--outline);
+    transform: scale(1.05);
+  }
+}
+.node-pulse {
+  animation: node-pulse 1.8s ease-out infinite;
+}
+
 /* ── scrollbars ─────────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
